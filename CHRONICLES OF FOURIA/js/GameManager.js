@@ -123,6 +123,9 @@ this.uiManager.showBattleScreen();
 // 背景を描画
 this.battleRenderer.setBackground(map.id);
 
+       // 弓兵を描画
+this.battleRenderer.drawArcher();
+
 // 敵画像を描画
 this.battleRenderer.drawEnemy(this.currentEnemy);
 
