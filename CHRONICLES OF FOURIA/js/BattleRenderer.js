@@ -259,7 +259,7 @@ drawEnemy(enemy) {
     const height = 220;
 
     // 画面右側に表示
-    const x = this.width - width - 80;
+    const x = this.width - width - 180;
     const y = this.height - height - 60;
 
     this.ctx.drawImage(
