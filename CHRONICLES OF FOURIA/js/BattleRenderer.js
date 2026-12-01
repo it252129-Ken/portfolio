@@ -10,7 +10,7 @@ export default class BattleRenderer {
 
         // Canvas取得
         this.canvas = document.getElementById(
-            "battle-canvこれが
+           "battle-canvas"
         );
 
         // Canvas描画コンテキスト
