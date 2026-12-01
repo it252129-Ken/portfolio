@@ -137,85 +137,145 @@ export default class GameManager {
     }
 
 
-    /* =========================
-       敵キャラクター作成
-    ========================= */
+   /* =========================
+  　　 敵生成
+　　========================= */
 
-    createEnemy(mapId) {
+createEnemy(mapId) {
 
-        const enemies = {
+    // コースごとの敵データ
+    const enemyData = {
 
-            // 緑の平原
-            grassland: {
-                id: "slime",
+        grassland: [
+            {
+                id: "kinoko",
+                name: "キノコ",
+                hp: 100,
+                attack: 12,
+                defense: 5,
+                exp: 30,
+                gold: 20
+            },
+            {
+                id: "greenSlime",
                 name: "グリーンスライム",
                 hp: 150,
                 attack: 15,
                 defense: 5,
                 exp: 50,
                 gold: 30
-            },
+            }
+        ],
 
-            // 灼熱の火山
-            volcano: {
-                id: "fireDrake",
-                name: "ファイアドレイク",
+        volcano: [
+            {
+                id: "mummy",
+                name: "マミー",
+                hp: 250,
+                attack: 25,
+                defense: 10,
+                exp: 100,
+                gold: 60
+            },
+            {
+                id: "golem",
+                name: "ゴーレム",
                 hp: 300,
                 attack: 30,
-                defense: 12,
+                defense: 15,
                 exp: 120,
                 gold: 80
-            },
+            }
+        ],
 
-            // 氷結の雪山
-            snow: {
-                id: "iceGolem",
-                name: "アイスゴーレム",
-                hp: 450,
-                attack: 40,
+        snow: [
+            {
+                id: "yeti",
+                name: "イエティ",
+                hp: 350,
+                attack: 35,
+                defense: 15,
+                exp: 150,
+                gold: 100
+            },
+            {
+                id: "brown",
+                name: "ブラウンモンスター",
+                hp: 400,
+                attack: 38,
                 defense: 18,
-                exp: 200,
+                exp: 180,
+                gold: 120
+            }
+        ],
+
+        castle: [
+            {
+                id: "daemon",
+                name: "デーモン",
+                hp: 500,
+                attack: 45,
+                defense: 20,
+                exp: 250,
                 gold: 150
             },
-
-            // 暗黒の古城
-            castle: {
-                id: "darkLord",
-                name: "ダークロード",
-                hp: 700,
-                attack: 55,
+            {
+                id: "dragon",
+                name: "ドラゴン",
+                hp: 650,
+                attack: 50,
                 defense: 25,
-                exp: 500,
-                gold: 300
+                exp: 350,
+                gold: 200
+            },
+            {
+                id: "darkKnight",
+                name: "ダークナイト",
+                hp: 600,
+                attack: 48,
+                defense: 30,
+                exp: 300,
+                gold: 180
+            },
+            {
+                id: "gargoyle",
+                name: "ガーゴイル",
+                hp: 450,
+                attack: 40,
+                defense: 20,
+                exp: 220,
+                gold: 130
             }
-        };
+        ]
 
-        const data = enemies[mapId];
+    };
 
-        if (!data) {
-            return new Enemy(
-                "unknown",
-                "謎のモンスター",
-                100,
-                0,
-                10,
-                5,
-                10,
-                10
-            );
-        }
+    // コースに対応した敵一覧を取得
+    const enemies = enemyData[mapId];
 
-        return new Enemy(
-            data.id,
-            data.name,
-            data.hp,
-            0,
-            data.attack,
-            data.defense,
-            data.exp,
-            data.gold
-        );
+    if (!enemies || enemies.length === 0) {
+        console.error("敵データが見つかりません:", mapId);
+        return null;
     }
+
+    // 敵をランダム選択
+    const data = enemies[
+        Math.floor(Math.random() * enemies.length)
+    ];
+
+    // 敵を生成
+    return new Enemy(
+        data.id,
+        data.name,
+        data.hp,
+        0,
+        data.attack,
+        data.defense,
+        data.exp,
+        data.gold
+    );
+}
+
 
 
     /* =========================
