@@ -104,6 +104,14 @@ export default class GameManager {
         // マップに対応した敵を作成
         this.currentEnemy = this.createEnemy(map.id);
 
+
+       // 戦闘背景を描画
+　　　　this.battleRenderer.setBackground(map.id);
+
+　　　　　// 敵画像を描画
+　　　　　this.battleRenderer.drawEnemy(this.currentEnemy);
+
+
         // 戦闘システムを作成
         this.battleSystem = new BattleSystem(
             this.player,
@@ -135,6 +143,11 @@ export default class GameManager {
 
         return true;
     }
+
+
+
+
+   
 
 
    /* =========================
