@@ -10,7 +10,7 @@ export default class BattleRenderer {
 
         // Canvas取得
         this.canvas = document.getElementById(
-            "battle-canvas"
+            "battle-canvこれが
         );
 
         // Canvas描画コンテキスト
@@ -88,6 +88,39 @@ export default class BattleRenderer {
         // 現在の背景
         this.currentBackground = null;
 
+
+// 味方キャラクターの配置
+this.partyPositions = {
+
+    swordsman: {
+        x: 70,
+        y: 260,
+        width: 130,
+        height: 160
+    },
+
+    mage: {
+        x: 210,
+        y: 300,
+        width: 130,
+        height: 160
+    },
+
+    priest: {
+        x: 70,
+        y: 80,
+        width: 130,
+        height: 160
+    },
+
+    archer: {
+        x: 210,
+        y: 100,
+        width: 130,
+        height: 160
+    }
+
+};
 
         // 画像読み込み
         this.loadImages();
@@ -271,6 +304,38 @@ drawEnemy(enemy) {
     );
 }
 
+
+
+    // 弓兵の描画
+    drawArcher() {
+
+        const image = this.images["character_archer"];
+
+        if (!image || !image.complete || image.naturalWidth === 0) {
+            return;
+        }
+
+        // 弓兵の配置情報
+        const position = this.partyPositions.archer;
+
+        // 最初のアニメーション部分から1コマ取得
+       const frameWidth = 60;
+　　　　const frameHeight = 154;
+　　　　const frameX = 180;
+       
+        this.ctx.drawImage(
+            image,
+            frameX, 0,
+            frameWidth, frameHeight,
+
+            position.x, position.y,
+            80, 150
+        );
+    }
+
+
+
+   
 
 }
 
