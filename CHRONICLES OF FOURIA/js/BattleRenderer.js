@@ -1,1 +1,199 @@
 
+/* =========================
+   CHRONICLES OF FOURIA
+   戦闘画面描画クラス
+========================= */
+
+export default class BattleRenderer {
+
+    constructor() {
+
+        // Canvas取得
+        this.canvas = document.getElementById(
+            "battle-canvas"
+        );
+
+        // Canvas描画コンテキスト
+        this.ctx = this.canvas.getContext("2d");
+
+        // Canvasサイズ
+        this.width = this.canvas.width;
+        this.height = this.canvas.height;
+
+
+        /* =========================
+           背景画像
+        ========================= */
+
+        this.backgrounds = {
+
+            grassland:
+                "Resource/Maps/Battle背景.png",
+
+            volcano:
+                "Resource/Maps/Battle背景2.png",
+
+            snow:
+                "Resource/Maps/Battle背景3.png",
+
+            castle:
+                "Resource/Maps/Battle背景4.png"
+        };
+
+
+        /* =========================
+           キャラクター画像
+        ========================= */
+
+        this.characterImages = {
+
+            swordsman:
+                "Resource/Characters/勇者.png",
+
+            mage:
+                "Resource/Characters/魔法使い.png",
+
+            priest:
+                "Resource/Characters/僧侶.png",
+
+            archer:
+                "Resource/Characters/弓兵.png"
+        };
+
+
+        // 読み込んだ画像を保存
+        this.images = {};
+
+        // 現在の背景
+        this.currentBackground = null;
+
+
+        // 画像読み込み
+        this.loadImages();
+    }
+
+
+    /* =========================
+       画像読み込み
+    ========================= */
+
+    loadImages() {
+
+        // 背景画像読み込み
+        Object.entries(this.backgrounds).forEach(
+            ([key, path]) => {
+
+                this.loadImage(
+                    `background_${key}`,
+                    path
+                );
+            }
+        );
+
+
+        // キャラクター画像読み込み
+        Object.entries(this.characterImages).forEach(
+            ([key, path]) => {
+
+                this.loadImage(
+                    `character_${key}`,
+                    path
+                );
+            }
+        );
+    }
+
+
+    /* =========================
+       個別画像読み込み
+    ========================= */
+
+    loadImage(name, path) {
+
+        const image = new Image();
+
+        image.onload = () => {
+
+            console.log(
+                "IMAGE LOADED:",
+                name
+            );
+        };
+
+        image.onerror = () => {
+
+            console.error(
+                "IMAGE LOAD FAILED:",
+                path
+            );
+        };
+
+        image.src = path;
+
+        this.images[name] = image;
+    }
+
+
+    /* =========================
+       背景切り替え
+    ========================= */
+
+    setBackground(mapId) {
+
+        const background =
+            this.images[`background_${mapId}`];
+
+        if (!background || !background.complete) {
+
+            console.warn(
+                "背景画像がまだ読み込まれていません:",
+                mapId
+            );
+
+            return false;
+        }
+
+        this.currentBackground = background;
+
+        this.drawBackground();
+
+        return true;
+    }
+
+
+    /* =========================
+       背景描画
+    ========================= */
+
+    drawBackground() {
+
+        if (!this.currentBackground) {
+            return;
+        }
+
+        this.ctx.drawImage(
+            this.currentBackground,
+            0,
+            0,
+            this.width,
+            this.height
+        );
+    }
+
+
+    /* =========================
+       Canvasクリア
+    ========================= */
+
+    clear() {
+
+        this.ctx.clearRect(
+            0,
+            0,
+            this.width,
+            this.height
+        );
+    }
+
+}
+
