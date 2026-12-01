@@ -105,33 +105,39 @@ export default class BattleRenderer {
 
 
     /* =========================
-       個別画像読み込み
-    ========================= */
+   個別画像読み込み
+========================= */
 
-    loadImage(name, path) {
+loadImage(name, path) {
 
-        const image = new Image();
+    const image = new Image();
 
-        image.onload = () => {
+    image.onload = () => {
 
-            console.log(
-                "IMAGE LOADED:",
-                name
-            );
-        };
+        console.log(
+            "IMAGE LOADED:",
+            name
+        );
 
-        image.onerror = () => {
+        // 選択中の背景が読み込まれた場合
+        if (this.currentBackground === image) {
 
-            console.error(
-                "IMAGE LOAD FAILED:",
-                path
-            );
-        };
+            this.drawBackground();
+        }
+    };
 
-        image.src = path;
+    image.onerror = () => {
 
-        this.images[name] = image;
-    }
+        console.error(
+            "IMAGE LOAD FAILED:",
+            path
+        );
+    };
+
+    image.src = path;
+
+    this.images[name] = image;
+}
 
 
     /* =========================
@@ -161,24 +167,31 @@ export default class BattleRenderer {
     }
 
 
-    /* =========================
-       背景描画
-    ========================= */
+   /* =========================
+   背景描画
+========================= */
 
-    drawBackground() {
+drawBackground() {
 
-        if (!this.currentBackground) {
-            return;
-        }
-
-        this.ctx.drawImage(
-            this.currentBackground,
-            0,
-            0,
-            this.width,
-            this.height
-        );
+    if (!this.currentBackground) {
+        return;
     }
+
+    if (
+        !this.currentBackground.complete ||
+        this.currentBackground.naturalWidth === 0
+    ) {
+        return;
+    }
+
+    this.ctx.drawImage(
+        this.currentBackground,
+        0,
+        0,
+        this.width,
+        this.height
+    );
+}
 
 
     /* =========================
