@@ -122,12 +122,15 @@ export default class BattleRenderer {
                 );
             }
         );
-    }
 
-           // 敵画像の読み込み
+        // 敵画像の読み込み
         Object.entries(this.enemyImages).forEach(([key, path]) => {
             this.loadImage(`enemy_${key}`, path);
-        });
+        }
+      );
+    }
+
+          
 
 
     /* =========================
