@@ -61,6 +61,27 @@ export default class BattleRenderer {
         };
 
 
+               // 敵キャラクター画像
+        this.enemyImages = {
+            kinoko: "Resource/Monsters/kinoko.png",
+            greenSlime: "Resource/Monsters/Greenスライム.png",
+
+            mummy: "Resource/Monsters/mummy.png",
+            golem: "Resource/Monsters/golem.png",
+
+            yeti: "Resource/Monsters/yeti.png",
+            brown: "Resource/Monsters/brown.png",
+
+            daemon: "Resource/Monsters/Daemon.png",
+            dragon: "Resource/Monsters/dragon.png",
+            darkKnight: "Resource/Monsters/Darkナイト.png",
+            gargoyle: "Resource/Monsters/gargoyle.png"
+        };
+
+
+       
+
+
         // 読み込んだ画像を保存
         this.images = {};
 
@@ -102,6 +123,11 @@ export default class BattleRenderer {
             }
         );
     }
+
+           // 敵画像の読み込み
+        Object.entries(this.enemyImages).forEach(([key, path]) => {
+            this.loadImage(`enemy_${key}`, path);
+        });
 
 
     /* =========================
