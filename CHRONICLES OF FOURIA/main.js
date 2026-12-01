@@ -62,56 +62,60 @@ function setupTitleButtons() {
 
 function setupMapButtons() {
 
+    // マップカード取得
     const mapCards = document.querySelectorAll(
         ".map-card"
     );
 
-    const mapContainer = document.getElementById(
-        "map-container"
-    );
-
-    if (!mapContainer) return;
-
-    // マップ決定ボタンを作成
-    let decisionButton = document.getElementById(
+    // 決定ボタン取得
+    const decisionButton = document.getElementById(
         "map-decision-button"
     );
 
+    // 戻るボタン取得
+    const backButton = document.getElementById(
+        "map-back-button"
+    );
+
+    // マップ決定ボタンが存在しない場合
     if (!decisionButton) {
 
-        decisionButton = document.createElement("button");
+        console.error("決定ボタンが見つかりません。");
 
-        decisionButton.id = "map-decision-button";
-
-        decisionButton.textContent = "このマップに挑戦する";
-
-        decisionButton.disabled = true;
-
-        mapContainer.appendChild(decisionButton);
+        return;
     }
 
-    // 現在選択されているマップ
+    // 最初は決定ボタンを無効化
+    decisionButton.disabled = true;
+
+    // 選択中のマップ
     let selectedMapId = null;
 
-    // マップカードのクリック処理
+
+    /* =========================
+       マップカード選択
+    ========================= */
+
     mapCards.forEach(card => {
 
         card.addEventListener("click", () => {
 
             const mapId = card.dataset.map;
 
+            // マップ選択
             const success = gameManager.selectMap(mapId);
 
             if (!success) return;
 
             selectedMapId = mapId;
 
-            // 選択状態を更新
+            // 選択状態をリセット
             mapCards.forEach(item => {
 
                 item.classList.remove("selected");
             });
 
+            // 選択したカードを強調
             card.classList.add("selected");
 
             // 決定ボタンを有効化
@@ -121,19 +125,29 @@ function setupMapButtons() {
         });
     });
 
-    // マップ決定
+
+    /* =========================
+       マップ決定
+    ========================= */
+
     decisionButton.addEventListener("click", () => {
 
-        if (!selectedMapId) return;
+        if (!selectedMapId) {
+
+            console.log("マップが選択されていません。");
+
+            return;
+        }
+
+        console.log("BATTLE START:", selectedMapId);
 
         gameManager.startBattle();
     });
 
 
-    // マップ選択画面から戻る
-    const backButton = document.getElementById(
-        "map-back-button"
-    );
+    /* =========================
+       タイトルへ戻る
+    ========================= */
 
     if (backButton) {
 
