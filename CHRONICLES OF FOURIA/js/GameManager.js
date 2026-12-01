@@ -101,35 +101,31 @@ export default class GameManager {
         // 前回の戦闘状態を初期化
         this.player.fullRecover();
 
-        // マップに対応した敵を作成
-        this.currentEnemy = this.createEnemy(map.id);
+      // マップに対応した敵を作成
+this.currentEnemy = this.createEnemy(map.id);
 
+// 戦闘システムを作成
+this.battleSystem = new BattleSystem(
+    this.player,
+    this
+);
 
-       // 戦闘背景を描画
-　　　　this.battleRenderer.setBackground(map.id);
+// 戦闘開始
+this.battleSystem.startBattle(
+    this.currentEnemy
+);
 
-　　　　　// 敵画像を描画
-　　　　　this.battleRenderer.drawEnemy(this.currentEnemy);
+this.gameState = "battle";
 
+// 戦闘画面を表示
+this.uiManager.showBattleScreen();
 
-        // 戦闘システムを作成
-        this.battleSystem = new BattleSystem(
-            this.player,
-            this
-        );
+// 背景を描画
+this.battleRenderer.setBackground(map.id);
 
-        // 戦闘開始
-        this.battleSystem.startBattle(
-            this.currentEnemy
-        );
+// 敵画像を描画
+this.battleRenderer.drawEnemy(this.currentEnemy);
 
-        this.gameState = "battle";
-
-        // 戦闘画面を表示
-        this.uiManager.showBattleScreen();
-
-       // 戦闘背景を切り替え
-　　　　this.battleRenderer.setBackground(map.id);
 
         // マップ名を表示
         this.uiManager.updateMapName(map.name);
