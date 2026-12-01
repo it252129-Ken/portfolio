@@ -234,5 +234,40 @@ drawBackground() {
         );
     }
 
+
+　　/* =========================
+   敵キャラクター描画
+　　========================= */
+
+drawEnemy(enemy) {
+
+    if (!enemy) return;
+
+    // 敵IDに対応する画像を取得
+    const image = this.images[`enemy_${enemy.id}`];
+
+    if (!image || !image.complete || image.naturalWidth === 0) {
+        console.warn("敵画像が読み込まれていません:", enemy.id);
+        return;
+    }
+
+    // 敵画像の表示サイズ
+    const width = 220;
+    const height = 220;
+
+    // 画面右側に表示
+    const x = this.width - width - 80;
+    const y = this.height - height - 60;
+
+    this.ctx.drawImage(
+        image,
+        x,
+        y,
+        width,
+        height
+    );
+}
+
+
 }
 
