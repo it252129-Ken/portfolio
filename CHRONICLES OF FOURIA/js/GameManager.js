@@ -11,6 +11,7 @@ import BattleSystem from "./BattleSystem.js";
 import SkillSystem from "./SkillSystem.js";
 import MapManager from "./MapManager.js";
 import UIManager from "./UIManager.js";
+import BattleRenderer from "./BattleRenderer.js";
 
 
 export default class GameManager {
@@ -28,6 +29,9 @@ export default class GameManager {
 
         // UI管理
         this.uiManager = new UIManager();
+
+       // 戦闘画面描画管理
+　　　　this.battleRenderer = new BattleRenderer();
 
         // スキル管理
         this.skillSystem = new SkillSystem();
@@ -115,6 +119,9 @@ export default class GameManager {
 
         // 戦闘画面を表示
         this.uiManager.showBattleScreen();
+
+       // 戦闘背景を切り替え
+　　　　this.battleRenderer.setBackground(map.id);
 
         // マップ名を表示
         this.uiManager.updateMapName(map.name);
