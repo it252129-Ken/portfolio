@@ -323,7 +323,7 @@ return selectedEnemies.map(data => {
     );
 
     // 色違いの出現率（5%）
-    const shinyRate = 1.00;
+    const shinyRate = 0.05;
 
     // 色違いかどうかを抽選
     enemy.isShiny = Math.random() < shinyRate;
