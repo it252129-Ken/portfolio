@@ -511,7 +511,7 @@ if (!this.battleSystem.checkBattleEnd()) {
 
         this.battleSystem = null;
 
-        this.currentEnemy = null;
+       this.currentEnemies = [];
 
         this.gameState = "map";
 
@@ -529,7 +529,7 @@ if (!this.battleSystem.checkBattleEnd()) {
 
         this.battleSystem = null;
 
-        this.currentEnemy = null;
+        this.currentEnemies = [];
 
         this.battleResult = null;
 
@@ -558,28 +558,30 @@ if (!this.battleSystem.checkBattleEnd()) {
     }
 
 
-    /* =========================
-       ゲーム情報取得
-    ========================= */
+  /* =========================
+   ゲーム情報取得
+========================= */
 
-    getGameStatus() {
+getGameStatus() {
 
-        return {
+    return {
 
-            gameState: this.gameState,
+        gameState: this.gameState,
 
-            player: this.player.getStatus(),
+        player: this.player.getStatus(),
 
-            currentMap:
-                this.mapManager.getCurrentMap(),
+        currentMap:
+            this.mapManager.getCurrentMap(),
 
-            enemy:
-                this.currentEnemy
-                    ? this.currentEnemy.getEnemyStatus()
-                    : null,
+        // 現在の敵一覧
+        enemies: this.currentEnemies.map(enemy =>
+            enemy.getEnemyStatus()
+        ),
 
-            battleResult: this.battleResult
-        };
-    }
+        battleResult: this.battleResult
+    };
+}
+
+   
 }
 
