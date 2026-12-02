@@ -306,21 +306,41 @@ if (mapId === "castle") {
 }
 
    
-    // 敵を2体生成
-    return selectedEnemies.map(data => {
+  
+// 敵を2体生成
+return selectedEnemies.map(data => {
 
-        return new Enemy(
-            data.id,
-            data.name,
-            data.hp,
-            0,
-            data.attack,
-            data.defense,
-            data.exp,
-            data.gold
+    // 敵を生成
+    const enemy = new Enemy(
+        data.id,
+        data.name,
+        data.hp,
+        0,
+        data.attack,
+        data.defense,
+        data.exp,
+        data.gold
+    );
+
+    // 色違いの出現率（5%）
+    const shinyRate = 0.05;
+
+    // 色違いかどうかを抽選
+    enemy.isShiny = Math.random() < shinyRate;
+
+    // 抽選結果をコンソールに表示
+    if (enemy.isShiny) {
+
+        console.log(
+            `✨ 色違いの${enemy.name}が出現しました！`
         );
 
-    });
+    }
+
+    return enemy;
+
+});
+
 }
 
 
