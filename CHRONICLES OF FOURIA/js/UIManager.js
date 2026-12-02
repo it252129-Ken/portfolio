@@ -143,23 +143,34 @@ export default class UIManager {
     }
 
 
-    /* =========================
-       敵情報更新
-    ========================= */
+   /* =========================
+   敵情報更新
+========================= */
 
-    updateEnemyStatus(enemy) {
+updateEnemyStatus(enemies) {
 
-        const element = document.getElementById(
-            "enemy-status"
-        );
+    const element = document.getElementById(
+        "enemy-status"
+    );
 
-        if (!element || !enemy) return;
+    if (!element || !enemies) return;
 
-        element.innerHTML = `
-            <h3>${this.escapeHTML(enemy.name)}</h3>
-            <p>HP：${enemy.hp} / ${enemy.maxHp}</p>
+    element.innerHTML = enemies.map(enemy => {
+
+        const status = enemy.isAlive()
+            ? `HP：${enemy.hp} / ${enemy.maxHp}`
+            : "撃破";
+
+        return `
+            <div class="enemy-status-item">
+                <h3>${this.escapeHTML(enemy.name)}</h3>
+                <p>${status}</p>
+            </div>
         `;
-    }
+
+    }).join("");
+}
+   
 
 
     /* =========================
@@ -291,13 +302,10 @@ export default class UIManager {
             player.getParty()
         );
 
-        // 敵情報
-        if (battleSystem.enemy) {
-
-            this.updateEnemyStatus(
-                battleSystem.enemy
-            );
-        }
+     // 敵情報
+this.updateEnemyStatus(
+    battleSystem.enemies
+);
 
         // 現在の行動キャラクター
         this.updateCurrentCharacter(
