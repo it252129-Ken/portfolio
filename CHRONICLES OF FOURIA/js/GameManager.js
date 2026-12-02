@@ -272,15 +272,42 @@ createEnemies(mapId) {
 ]
     };
 
-    const enemies = enemyData[mapId];
 
-    if (!enemies || enemies.length !== 2) {
-        console.error("敵データが正しくありません:", mapId);
-        return [];
+// コースに対応した敵データを取得
+const enemies = enemyData[mapId];
+
+if (!enemies) {
+    console.error("敵データがありません:", mapId);
+    return [];
+}
+
+let selectedEnemies;
+
+// 暗黒の古城だけランダム抽選
+if (mapId === "castle") {
+
+    selectedEnemies = [];
+
+    for (let i = 0; i < 2; i++) {
+
+        const randomIndex = Math.floor(
+            Math.random() * enemies.length
+        );
+
+        selectedEnemies.push(
+            enemies[randomIndex]
+        );
     }
 
+} else {
+
+    // それ以外のマップは固定
+    selectedEnemies = enemies;
+}
+
+   
     // 敵を2体生成
-    return enemies.map(data => {
+    return selectedEnemies.map(data => {
 
         return new Enemy(
             data.id,
