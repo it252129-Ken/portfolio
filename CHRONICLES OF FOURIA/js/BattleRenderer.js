@@ -98,8 +98,8 @@ this.enemyShinyImages = {
 
     daemon: "Resource/Monsters/Daemon2.png",
     dragon: "Resource/Monsters/dragon2.png",
-    darkKnight: "Resource/Monsters/Dark ナイト2.png",
-    gargoyle: "Resource/Monsters/ガーゴイル2.png"
+    darkKnight: "Resource/Monsters/Dark 2.png",
+    gargoyle: "Resource/Monsters/gargoyle2.png"
 };
 
 
@@ -111,7 +111,7 @@ this.enemyShinyImages = {
 
 
       // 現在表示する敵の一覧
-　　　this.currentEnemies = [];
+　        this.currentEnemies = [];
 
 
         // 画像読み込み
