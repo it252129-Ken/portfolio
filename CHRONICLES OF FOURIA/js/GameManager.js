@@ -339,14 +339,14 @@ createEnemies(mapId) {
             return false;
         }
 
-        // 攻撃魔法の対象は敵
-        let target = null;
+       // 攻撃スキルの対象は生存している敵
+　　　　let target = null;
 
-        if (skill.type === "attack") {
+　　　　if (skill.type === "attack") {
 
-            target = this.currentEnemy;
+ 　　   target = this.battleSystem.getCurrentEnemy();
 
-        } else {
+　　　　} else {
 
             // 回復魔法の対象は味方
             target = this.player.getParty().find(
@@ -379,12 +379,25 @@ createEnemies(mapId) {
             result.message
         );
 
-        // 勝敗判定
-        if (!this.battleSystem.checkBattleEnd()) {
 
-            // 次のキャラクターへ
-            this.battleSystem.nextCharacter();
-        }
+       // 敵を倒した場合
+if (
+    skill.type === "attack" &&
+    !target.isAlive()
+) {
+    this.battleSystem.addLog(
+        `${target.name}を倒した！`
+    );
+
+    this.battleSystem.updateCurrentEnemy();
+}
+
+// 勝敗判定
+if (!this.battleSystem.checkBattleEnd()) {
+
+    this.battleSystem.nextCharacter();
+}
+ 
 
         this.updateBattleUI();
 
