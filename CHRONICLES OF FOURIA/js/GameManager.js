@@ -279,23 +279,28 @@ createEnemies(mapId) {
 }
 
 
+/* =========================
+   通常攻撃
+========================= */
 
-    /* =========================
-       通常攻撃
-    ========================= */
+executeAttack() {
 
-    executeAttack() {
-
-        if (this.gameState !== "battle") {
-            return false;
-        }
-
-        const success = this.battleSystem.attack();
-
-        this.updateBattleUI();
-
-        return success;
+    if (this.gameState !== "battle") {
+        return false;
     }
+
+    const success = this.battleSystem.attack();
+
+    // 敵の表示を更新
+    this.battleRenderer.drawEnemies(
+        this.currentEnemies
+    );
+
+    // 戦闘画面のUIを更新
+    this.updateBattleUI();
+
+    return success;
+}
 
 
     /* =========================
@@ -364,6 +369,11 @@ createEnemies(mapId) {
             character,
             target
         );
+
+       // 敵の表示を更新
+　　this.battleRenderer.drawEnemies(
+    this.currentEnemies
+　　);
 
         if (!result.success) {
 
