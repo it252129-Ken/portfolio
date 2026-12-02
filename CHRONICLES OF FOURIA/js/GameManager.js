@@ -43,8 +43,8 @@ export default class GameManager {
         // 戦闘管理
         this.battleSystem = null;
 
-        // 現在の敵
-        this.currentEnemy = null;
+       // 現在の敵一覧
+       this.currentEnemies = [];
 
         // 戦闘結果
         this.battleResult = null;
