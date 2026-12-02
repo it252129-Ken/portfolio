@@ -256,6 +256,7 @@ if (attackButton) {
 }
 
 
+
 /* =========================
    スキル選択
 ========================= */
@@ -360,11 +361,35 @@ function useSkillFromMenu() {
         return;
     }
 
-    // 攻撃魔法
-    gameManager.executeSkill(
-        selectedSkill.id
-    );
+    // 攻撃魔法の場合
+    if (selectedSkill.type === "attack") {
+
+        gameManager.uiManager.showTargetSelection(
+            gameManager.currentEnemies,
+
+            // 敵を選択したとき
+            (enemy) => {
+
+                gameManager.executeSkill(
+                    selectedSkill.id,
+                    null,
+                    enemy
+                );
+            },
+
+            // キャンセルしたとき
+            () => {
+
+                gameManager.uiManager.updateBattleMessage(
+                    "スキルをキャンセルしました。"
+                );
+            }
+        );
+
+        return;
+    }
 }
+
 
 
 /* =========================
