@@ -365,94 +365,106 @@ executeAttack(target) {
        スキル使用
     ========================= */
 
-    executeSkill(skillId, targetId = null) {
+  
+/* =========================
+   スキル使用
+========================= */
 
-        if (this.gameState !== "battle") {
+executeSkill(skillId, targetId = null, enemyTarget = null) {
+
+    if (this.gameState !== "battle") {
+        return false;
+    }
+
+    const character =
+        this.battleSystem.getCurrentCharacter();
+
+    if (!character) {
+        return false;
+    }
+
+    const skill = this.skillSystem.getSkill(skillId);
+
+    if (!skill) {
+        return false;
+    }
+
+    let target = null;
+
+    // 攻撃スキルの場合
+    if (skill.type === "attack") {
+
+        // 選択された敵を対象にする
+        target = enemyTarget;
+
+        if (!target || !target.isAlive()) {
             return false;
         }
 
-        const character =
-            this.battleSystem.getCurrentCharacter();
+    } else {
 
-        if (!character) {
-            return false;
-        }
-
-        const skill = this.skillSystem.getSkill(skillId);
-
-        if (!skill) {
-            return false;
-        }
-
-       // 攻撃スキルの対象は生存している敵
-　　　　let target = null;
-
-　　　　if (skill.type === "attack") {
-
- 　　   target = this.battleSystem.getCurrentEnemy();
-
-　　　　} else {
-
-            // 回復魔法の対象は味方
-            target = this.player.getParty().find(
-                member => member.id === targetId
-            );
-
-            if (!target) {
-                target = character;
-            }
-        }
-
-        // スキル使用
-        const result = this.skillSystem.useSkill(
-            skillId,
-            character,
-            target
+        // 回復スキルの場合
+        target = this.player.getParty().find(
+            member => member.id === targetId
         );
 
-       // 敵の表示を更新
-　　this.battleRenderer.drawEnemies(
-    this.currentEnemies
-　　);
-
-        if (!result.success) {
-
-            this.uiManager.updateBattleMessage(
-                result.message
-            );
-
-            return false;
+        if (!target) {
+            target = character;
         }
+    }
 
-        // 戦闘ログに追加
-        this.battleSystem.addLog(
+    // スキル使用
+    const result = this.skillSystem.useSkill(
+        skillId,
+        character,
+        target
+    );
+
+    if (!result.success) {
+
+        this.uiManager.updateBattleMessage(
             result.message
         );
 
+        return false;
+    }
 
-       // 敵を倒した場合
-if (
-    skill.type === "attack" &&
-    !target.isAlive()
-) {
+    // 戦闘ログに追加
     this.battleSystem.addLog(
-        `${target.name}を倒した！`
+        result.message
     );
 
-    this.battleSystem.updateCurrentEnemy();
-}
+    // 攻撃スキルで敵を倒した場合
+    if (
+        skill.type === "attack" &&
+        !target.isAlive()
+    ) {
 
-// 勝敗判定
-if (!this.battleSystem.checkBattleEnd()) {
-
-    this.battleSystem.nextCharacter();
-}
- 
-
-        this.updateBattleUI();
-
-        return true;
+        this.battleSystem.addLog(
+            `${target.name}を倒した！`
+        );
     }
+
+    // 現在の攻撃対象を更新
+    this.battleSystem.updateCurrentEnemy();
+
+    // 敵の画像を更新
+    this.battleRenderer.drawEnemies(
+        this.currentEnemies
+    );
+
+    // 勝敗判定
+    if (!this.battleSystem.checkBattleEnd()) {
+
+        // 次のキャラクターへ
+        this.battleSystem.nextCharacter();
+    }
+
+    // 戦闘画面を更新
+    this.updateBattleUI();
+
+    return true;
+}
 
 
     /* =========================
