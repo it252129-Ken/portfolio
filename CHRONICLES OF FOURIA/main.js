@@ -165,19 +165,51 @@ function setupMapButtons() {
 
 function setupBattleButtons() {
 
-    // 通常攻撃
-    const attackButton = document.getElementById(
-        "attack-button"
-    );
 
-    if (attackButton) {
+// 通常攻撃
+const attackButton = document.getElementById(
+    "attack-button"
+);
 
-        attackButton.addEventListener("click", () => {
+if (attackButton) {
 
-            gameManager.executeAttack();
-        });
-    }
+    attackButton.addEventListener("click", () => {
 
+        const battleSystem = gameManager.battleSystem;
+
+        if (
+            gameManager.gameState !== "battle" ||
+            !battleSystem ||
+            battleSystem.isBattleOver
+        ) {
+            return;
+        }
+
+        const character = battleSystem.getCurrentCharacter();
+
+        if (!character) return;
+
+        // 敵の選択画面を表示
+        gameManager.uiManager.showTargetSelection(
+            gameManager.currentEnemies,
+
+            // 敵を選択したとき
+            (enemy) => {
+
+                gameManager.executeAttack(enemy);
+            },
+
+            // キャンセルしたとき
+            () => {
+
+                gameManager.uiManager.updateBattleMessage(
+                    "攻撃をキャンセルしました。"
+                );
+            }
+        );
+
+    });
+}
 
     // スキル
     const skillButton = document.getElementById(
