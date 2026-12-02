@@ -276,6 +276,9 @@ drawEnemies(enemies) {
 
     enemies.forEach((enemy, index) => {
 
+       // 倒された敵は描画されない
+       if (!enemy.isAlive()) return;
+
         const image = this.images[`enemy_${enemy.id}`];
 
         if (
