@@ -159,55 +159,63 @@ export default class BattleSystem {
     }
 
 
-    /* =========================
-       通常攻撃
-    ========================= */
+   
+/* =========================
+   通常攻撃
+========================= */
 
-    attack() {
+attack(target) {
 
-        if (this.isBattleOver) return false;
+    if (this.isBattleOver) return false;
 
-        const character = this.getCurrentCharacter();
+    const character = this.getCurrentCharacter();
 
-        if (!character || !character.isAlive()) {
-            return false;
-        }
+    if (!character || !character.isAlive()) {
+        return false;
+    }
 
-        const enemy = this.updateCurrentEnemy();
+    // 選択された敵が存在し、生存しているか確認
+    if (!target || !target.isAlive()) {
+        return false;
+    }
 
-        if (!enemy) return false;
+    const damage = Math.max(
+        1,
+        character.attack - target.defense
+    );
 
-        const damage = Math.max(
-            1,
-            character.attack - enemy.defense
-        );
+    // 選択された敵にダメージ
+    target.hp = Math.max(
+        0,
+        target.hp - damage
+    );
 
-        enemy.hp = Math.max(
-            0,
-            enemy.hp - damage
-        );
+    this.addLog(
+        `${character.name}の攻撃！ ${target.name}に${damage}ダメージ！`
+    );
+
+    // 敵を倒した場合
+    if (!target.isAlive()) {
 
         this.addLog(
-            `${character.name}の攻撃！ ${enemy.name}に${damage}ダメージ！`
+            `${target.name}を倒した！`
         );
+    }
 
-        if (!enemy.isAlive()) {
+    // 現在の攻撃対象を更新
+    this.updateCurrentEnemy();
 
-            this.addLog(
-                `${enemy.name}を倒した！`
-            );
-
-            this.updateCurrentEnemy();
-        }
-
-        if (this.checkBattleEnd()) {
-            return true;
-        }
-
-        this.nextCharacter();
-
+    // 勝敗判定
+    if (this.checkBattleEnd()) {
         return true;
     }
+
+    // 次のキャラクターへ
+    this.nextCharacter();
+
+    return true;
+}
+
 
 
     /* =========================
