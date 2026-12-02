@@ -11,11 +11,36 @@ export default class SkillSystem {
         // スキル情報
         this.skills = {
 
+            // 勇者のスキル
+            slash: {
+                id: "slash",
+                name: "スラッシュ",
+                type: "attack",
+                owner: "swordsman",
+                mpCost: 10,
+                power: 25,
+                hitCount: 2,
+                fixedDamage: true
+            },
+
+            // 弓兵のスキル
+            spreadShot: {
+                id: "spreadShot",
+                name: "散弾打ち",
+                type: "attack",
+                owner: "archer",
+                mpCost: 15,
+                power: 15,
+                hitCount: 3,
+                fixedDamage: true
+            },
+
             // 魔法使いの攻撃魔法
             fire: {
                 id: "fire",
                 name: "ファイア",
                 type: "attack",
+                owner: "mage",
                 mpCost: 15,
                 power: 40
             },
@@ -24,6 +49,7 @@ export default class SkillSystem {
                 id: "flameBurst",
                 name: "フレイムバースト",
                 type: "attack",
+                owner: "mage",
                 mpCost: 30,
                 power: 80
             },
@@ -33,6 +59,7 @@ export default class SkillSystem {
                 id: "heal",
                 name: "ヒール",
                 type: "heal",
+                owner: "priest",
                 mpCost: 15,
                 power: 50
             },
@@ -41,6 +68,7 @@ export default class SkillSystem {
                 id: "holyHeal",
                 name: "ホーリーヒール",
                 type: "heal",
+                owner: "priest",
                 mpCost: 30,
                 power: 100
             }
@@ -54,23 +82,9 @@ export default class SkillSystem {
 
     getSkills(characterId) {
 
-        if (characterId === "mage") {
-
-            return [
-                this.skills.fire,
-                this.skills.flameBurst
-            ];
-        }
-
-        if (characterId === "priest") {
-
-            return [
-                this.skills.heal,
-                this.skills.holyHeal
-            ];
-        }
-
-        return [];
+        return Object.values(this.skills).filter(
+            skill => skill.owner === characterId
+        );
     }
 
 
@@ -108,6 +122,14 @@ export default class SkillSystem {
             };
         }
 
+        // 使用キャラクターの確認
+        if (user.id !== skill.owner) {
+            return {
+                success: false,
+                message: "このキャラクターは使用できません。"
+            };
+        }
+
         // MP不足
         if (user.mp < skill.mpCost) {
             return {
@@ -116,7 +138,7 @@ export default class SkillSystem {
             };
         }
 
-        // 攻撃魔法
+        // 攻撃スキル
         if (skill.type === "attack") {
 
             if (!target || !target.isAlive()) {
@@ -126,32 +148,65 @@ export default class SkillSystem {
                 };
             }
 
-            if (user.id !== "mage") {
-                return {
-                    success: false,
-                    message: "このキャラクターは使用できません。"
-                };
-            }
-
+            // MP消費
             user.useMp(skill.mpCost);
 
-            const damage = Math.max(
-                1,
-                skill.power + user.attack - target.defense
-            );
+            const hitCount = skill.hitCount || 1;
 
-            target.hp = Math.max(
-                0,
-                target.hp - damage
-            );
+            let totalDamage = 0;
+            const hitMessages = [];
+
+            // 複数回攻撃
+            for (let i = 0; i < hitCount; i++) {
+
+                // 敵が倒れたら攻撃終了
+                if (!target.isAlive()) {
+                    break;
+                }
+
+                let damage;
+
+                if (skill.fixedDamage) {
+
+                    // 固定ダメージ
+                    damage = skill.power;
+
+                } else {
+
+                    // 通常の攻撃魔法
+                    damage = Math.max(
+                        1,
+                        skill.power + user.attack - target.defense
+                    );
+                }
+
+                // ダメージ適用
+                const actualDamage = Math.min(
+                    target.hp,
+                    damage
+                );
+
+                target.hp = Math.max(
+                    0,
+                    target.hp - damage
+                );
+
+                totalDamage += actualDamage;
+
+                hitMessages.push(
+                    `${i + 1}回目 ${actualDamage}ダメージ`
+                );
+            }
 
             return {
                 success: true,
                 skill: skill.name,
-                damage: damage,
+                damage: totalDamage,
                 heal: 0,
                 message:
-                    `${user.name}は${skill.name}を使用！ ${target.name}に${damage}ダメージ！`
+                    `${user.name}は${skill.name}を使用！ ` +
+                    `${target.name}に${totalDamage}ダメージ！ ` +
+                    `(${hitMessages.join(" / ")})`
             };
         }
 
@@ -166,13 +221,7 @@ export default class SkillSystem {
                 };
             }
 
-            if (user.id !== "priest") {
-                return {
-                    success: false,
-                    message: "このキャラクターは使用できません。"
-                };
-            }
-
+            // MP消費
             user.useMp(skill.mpCost);
 
             const actualHeal = target.heal(
@@ -185,7 +234,8 @@ export default class SkillSystem {
                 damage: 0,
                 heal: actualHeal,
                 message:
-                    `${user.name}は${skill.name}を使用！ ${target.name}のHPが${actualHeal}回復！`
+                    `${user.name}は${skill.name}を使用！ ` +
+                    `${target.name}のHPが${actualHeal}回復！`
             };
         }
 
@@ -196,4 +246,3 @@ export default class SkillSystem {
         };
     }
 }
-
