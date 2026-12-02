@@ -87,6 +87,10 @@ export default class BattleRenderer {
         this.currentBackground = null;
 
 
+       // 現在表示する敵
+　　　this.currentEnemy = null;
+
+
         // 画像読み込み
         this.loadImages();
     }
@@ -131,28 +135,28 @@ export default class BattleRenderer {
           
 
 
-    /* =========================
-   個別画像読み込み
-========================= */
-
-loadImage(name, path) {
+  loadImage(name, path) {
 
     const image = new Image();
 
     image.onload = () => {
 
-        console.log(
-            "IMAGE LOADED:",
-            name
-        );
+        console.log("IMAGE LOADED:", name);
 
-        // 選択中の背景が読み込まれた場合
+        // 背景画像が読み込まれた場合
         if (this.currentBackground === image) {
-
             this.drawBackground();
         }
 
-};
+        // 敵画像が読み込まれた場合
+        if (
+            name.startsWith("enemy_") &&
+            this.currentEnemy &&
+            name === `enemy_${this.currentEnemy.id}`
+        ) {
+            this.drawEnemy(this.currentEnemy);
+        }
+    };
 
     image.onerror = () => {
 
@@ -245,11 +249,21 @@ drawEnemy(enemy) {
 
     if (!enemy) return;
 
+    // 現在の敵を保存
+    this.currentEnemy = enemy;
+
     // 敵IDに対応する画像を取得
     const image = this.images[`enemy_${enemy.id}`];
 
-    if (!image || !image.complete || image.naturalWidth === 0) {
-        console.warn("敵画像が読み込まれていません:", enemy.id);
+    if (
+        !image ||
+        !image.complete ||
+        image.naturalWidth === 0
+    ) {
+        console.warn(
+            "敵画像を読み込み中です:",
+            enemy.id
+        );
         return;
     }
 
