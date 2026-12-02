@@ -170,8 +170,89 @@ updateEnemyStatus(enemies) {
 
     }).join("");
 }
-   
 
+
+
+
+/* =========================
+   ターゲット選択画面
+========================= */
+
+showTargetSelection(enemies, onSelect, onCancel) {
+
+    const container = document.getElementById(
+        "target-selection"
+    );
+
+    const list = document.getElementById(
+        "target-list"
+    );
+
+    if (!container || !list) return;
+
+    // 選択画面を表示
+    container.classList.remove("hidden");
+
+    // 選択肢を初期化
+    list.innerHTML = "";
+
+    // 生存している敵だけ表示
+    enemies.filter(enemy => enemy.isAlive()).forEach(enemy => {
+
+        const button = document.createElement("button");
+
+        button.className = "target-button";
+
+        button.innerHTML = `
+            ${this.escapeHTML(enemy.name)}
+            <br>
+            HP：${enemy.hp} / ${enemy.maxHp}
+        `;
+
+        button.addEventListener("click", () => {
+
+            this.hideTargetSelection();
+
+            onSelect(enemy);
+        });
+
+        list.appendChild(button);
+    });
+
+    // キャンセルボタン
+    const cancelButton = document.getElementById(
+        "target-cancel-button"
+    );
+
+    if (cancelButton) {
+
+        cancelButton.onclick = () => {
+
+            this.hideTargetSelection();
+
+            if (onCancel) {
+                onCancel();
+            }
+        };
+    }
+}
+
+
+/* =========================
+   ターゲット選択を閉じる
+========================= */
+
+hideTargetSelection() {
+
+    const container = document.getElementById(
+        "target-selection"
+    );
+
+    if (container) {
+        container.classList.add("hidden");
+    }
+}
+   
 
     /* =========================
        行動キャラクター表示
