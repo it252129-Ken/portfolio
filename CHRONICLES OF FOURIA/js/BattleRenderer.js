@@ -62,22 +62,45 @@ export default class BattleRenderer {
 
 
                // 敵キャラクター画像
-        this.enemyImages = {
-            kinoko: "Resource/Monsters/kinoko.png",
-            greenSlime: "Resource/Monsters/Greenスライム.png",
+      
+this.enemyImages = {
 
-            mummy: "Resource/Monsters/mummy.png",
-            golem: "Resource/Monsters/golem.png",
+    kinoko: "Resource/Monsters/kinoko.png",
+    greenSlime: "Resource/Monsters/Greenスライム.png",
 
-            yeti: "Resource/Monsters/yeti.png",
-            brown: "Resource/Monsters/brown.png",
+    mummy: "Resource/Monsters/mummy.png",
+    golem: "Resource/Monsters/golem.png",
 
-            daemon: "Resource/Monsters/Daemon.png",
-            dragon: "Resource/Monsters/dragon.png",
-            darkKnight: "Resource/Monsters/Darkナイト.png",
-            gargoyle: "Resource/Monsters/gargoyle.png"
-        };
+    yeti: "Resource/Monsters/yeti.png",
+    brown: "Resource/Monsters/brown.png",
 
+    daemon: "Resource/Monsters/Daemon.png",
+    dragon: "Resource/Monsters/dragon.png",
+    darkKnight: "Resource/Monsters/Dark ナイト.png",
+    gargoyle: "Resource/Monsters/ガーゴイル.png"
+};
+
+
+/* =========================
+   色違いモンスター画像
+========================= */
+
+this.enemyShinyImages = {
+
+    kinoko: "Resource/Monsters/kinoko2.png",
+    greenSlime: "Resource/Monsters/Redスライム.png",
+
+    mummy: "Resource/Monsters/mummy2.png",
+    golem: "Resource/Monsters/golem2.png",
+
+    yeti: "Resource/Monsters/yeti2.png",
+    brown: "Resource/Monsters/brown2.png",
+
+    daemon: "Resource/Monsters/Daemon2.png",
+    dragon: "Resource/Monsters/dragon2.png",
+    darkKnight: "Resource/Monsters/Dark 2.png",
+    gargoyle: "Resource/Monsters/gargoyle2.png"
+};
 
 
         // 読み込んだ画像を保存
@@ -125,12 +148,21 @@ export default class BattleRenderer {
             }
         );
 
-        // 敵画像の読み込み
-        Object.entries(this.enemyImages).forEach(([key, path]) => {
-            this.loadImage(`enemy_${key}`, path);
-        }
-                                                
-      );
+       
+// 通常の敵画像を読み込み
+Object.entries(this.enemyImages).forEach(([key, path]) => {
+
+    this.loadImage(`enemy_${key}`, path);
+
+});
+
+// 色違いの敵画像を読み込み
+Object.entries(this.enemyShinyImages).forEach(([key, path]) => {
+
+    this.loadImage(`enemy_${key}_shiny`, path);
+
+});
+
     }
 
           
@@ -153,8 +185,10 @@ export default class BattleRenderer {
 if (name.startsWith("enemy_")) {
 
     const isCurrentEnemy = this.currentEnemies.some(
-        enemy => name === `enemy_${enemy.id}`
-    );
+    enemy =>
+        name === `enemy_${enemy.id}` ||
+        name === `enemy_${enemy.id}_shiny`
+);
 
     if (isCurrentEnemy) {
         this.drawEnemies(this.currentEnemies);
@@ -279,7 +313,12 @@ drawEnemies(enemies) {
        // 倒された敵は描画されない
        if (!enemy.isAlive()) return;
 
-        const image = this.images[`enemy_${enemy.id}`];
+       // 色違いかどうかで画像を切り替える
+const imageKey = enemy.isShiny
+    ? `enemy_${enemy.id}_shiny`
+    : `enemy_${enemy.id}`;
+
+const image = this.images[imageKey];
 
         if (
             !image ||
