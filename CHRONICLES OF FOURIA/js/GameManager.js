@@ -12,6 +12,7 @@ import SkillSystem from "./SkillSystem.js";
 import MapManager from "./MapManager.js";
 import UIManager from "./UIManager.js";
 import BattleRenderer from "./BattleRenderer.js";
+import AudioManager from "./AudioManager.js";
 
 
 export default class GameManager {
@@ -29,6 +30,9 @@ export default class GameManager {
 
         // UI管理
         this.uiManager = new UIManager();
+
+       // 音楽管理
+　　　　this.audioManager = new AudioManager();
 
        // 戦闘画面描画管理
 　　　　this.battleRenderer = new BattleRenderer();
@@ -119,6 +123,18 @@ this.gameState = "battle";
 
 // 戦闘画面を表示
 this.uiManager.showBattleScreen();
+
+
+// マップに対応したBGMを再生
+const musicName = {
+    grassland: "grassland",
+    volcano: "desert",
+    snow: "snow",
+    castle: "castle"
+};
+
+this.audioManager.playBGM(musicName[map.id]);
+
 
 // 背景を描画
 this.battleRenderer.setBackground(map.id);
@@ -423,6 +439,9 @@ createEnemy(mapId) {
 
             this.mapManager.clearCurrentMap();
 
+           // 勝利BGMを再生
+   　　　　 this.audioManager.playBGM("victory", false);
+
             this.uiManager.updateBattleMessage(
                 "VICTORY!"
             );
@@ -431,6 +450,9 @@ createEnemy(mapId) {
 
         // 敗北
         else {
+
+            // 敗北BGMを再生
+    　　　　this.audioManager.playBGM("defeat", false);
 
             this.uiManager.updateBattleMessage(
                 "GAME OVER"
