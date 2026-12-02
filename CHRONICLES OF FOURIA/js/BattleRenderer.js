@@ -98,7 +98,7 @@ this.enemyShinyImages = {
 
     daemon: "Resource/Monsters/Daemon2.png",
     dragon: "Resource/Monsters/dragon2.png",
-    darkKnight: "Resource/Monsters/Dark 2.png",
+    darkKnight: "Resource/Monsters/Dark2.png",
     gargoyle: "Resource/Monsters/gargoyle2.png"
 };
 
