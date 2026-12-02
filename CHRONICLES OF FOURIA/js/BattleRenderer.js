@@ -87,8 +87,8 @@ export default class BattleRenderer {
         this.currentBackground = null;
 
 
-       // 現在表示する敵
-　　　this.currentEnemy = null;
+      // 現在表示する敵の一覧
+　　　this.currentEnemies = [];
 
 
         // 画像読み込み
@@ -129,6 +129,7 @@ export default class BattleRenderer {
         Object.entries(this.enemyImages).forEach(([key, path]) => {
             this.loadImage(`enemy_${key}`, path);
         }
+                                                
       );
     }
 
@@ -148,15 +149,18 @@ export default class BattleRenderer {
             this.drawBackground();
         }
 
-        // 敵画像が読み込まれた場合
-        if (
-            name.startsWith("enemy_") &&
-            this.currentEnemy &&
-            name === `enemy_${this.currentEnemy.id}`
-        ) {
-            this.drawEnemy(this.currentEnemy);
-        }
-    };
+      // 敵画像が読み込まれた場合
+if (name.startsWith("enemy_")) {
+
+    const isCurrentEnemy = this.currentEnemies.some(
+        enemy => name === `enemy_${enemy.id}`
+    );
+
+    if (isCurrentEnemy) {
+        this.drawEnemies(this.currentEnemies);
+    }
+　}
+};
 
     image.onerror = () => {
 
@@ -241,47 +245,60 @@ drawBackground() {
     }
 
 
-　　/* =========================
-   敵キャラクター描画
-　　========================= */
+/* =========================
+   敵キャラクター複数描画
+========================= */
 
-drawEnemy(enemy) {
+drawEnemies(enemies) {
 
-    if (!enemy) return;
+    if (!enemies || enemies.length === 0) return;
 
-    // 現在の敵を保存
-    this.currentEnemy = enemy;
+    // 現在の敵一覧を保存
+    this.currentEnemies = enemies;
 
-    // 敵IDに対応する画像を取得
-    const image = this.images[`enemy_${enemy.id}`];
+    // 背景を描画
+    this.drawBackground();
 
-    if (
-        !image ||
-        !image.complete ||
-        image.naturalWidth === 0
-    ) {
-        console.warn(
-            "敵画像を読み込み中です:",
-            enemy.id
+    const width = 180;
+    const height = 180;
+
+    // 敵の表示位置
+    const positions = [
+        {
+            x: this.width - 250,
+            y: this.height - height - 60
+        },
+        {
+            x: this.width - 470,
+            y: this.height - height - 60
+        }
+    ];
+
+    enemies.forEach((enemy, index) => {
+
+        const image = this.images[`enemy_${enemy.id}`];
+
+        if (
+            !image ||
+            !image.complete ||
+            image.naturalWidth === 0
+        ) {
+            console.warn("敵画像を読み込み中です:", enemy.id);
+            return;
+        }
+
+        const position = positions[index];
+
+        if (!position) return;
+
+        this.ctx.drawImage(
+            image,
+            position.x,
+            position.y,
+            width,
+            height
         );
-        return;
-    }
-
-    // 敵画像の表示サイズ
-    const width = 220;
-    const height = 220;
-
-    // 画面右側に表示
-    const x = this.width - width - 360;
-    const y = this.height - height - 60;
-
-    this.ctx.drawImage(
-        image,
-        x,
-        y,
-        width,
-        height
-    );
+    });
 }
    
 
