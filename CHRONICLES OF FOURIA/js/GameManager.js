@@ -111,6 +111,13 @@ startBattle() {
         return false;
     }
 
+   enemy.isShiny = Math.random() < shinyRate;
+
+console.log(
+    "敵の名前:", enemy.name,
+    "色違い:", enemy.isShiny
+);
+
     // 戦闘システムを作成
     this.battleSystem = new BattleSystem(
         this.player,
