@@ -186,7 +186,13 @@ loadImage(name, path) {
 
             this.drawBackground();
         }
-    };
+
+       // 弓兵の画像が読み込まれたら描画
+    if (name === "character_archer") {
+
+        this.drawArcher();
+    }
+};
 
     image.onerror = () => {
 
