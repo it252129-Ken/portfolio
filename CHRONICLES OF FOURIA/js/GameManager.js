@@ -83,90 +83,88 @@ export default class GameManager {
     }
 
 
-    /* =========================
-       戦闘開始
-    ========================= */
+  /* =========================
+   戦闘開始
+========================= */
 
-    startBattle() {
+startBattle() {
 
-        const map = this.mapManager.getCurrentMap();
+    const map = this.mapManager.getCurrentMap();
 
-        if (!map) {
-            return false;
-        }
+    if (!map) return false;
 
-        if (
-            this.gameState !== "map" &&
-            this.gameState !== "result"
-        ) {
-            return false;
-        }
-
-        // 前回の戦闘状態を初期化
-        this.player.fullRecover();
-
-      // マップに対応した敵を作成
-this.currentEnemy = this.createEnemy(map.id);
-
-// 戦闘システムを作成
-this.battleSystem = new BattleSystem(
-    this.player,
-    this
-);
-
-// 戦闘開始
-this.battleSystem.startBattle(
-    this.currentEnemy
-);
-
-this.gameState = "battle";
-
-// 戦闘画面を表示
-this.uiManager.showBattleScreen();
-
-
-// マップに対応したBGMを再生
-const musicName = {
-    grassland: "grassland",
-    volcano: "desert",
-    snow: "snow",
-    castle: "castle"
-};
-
-this.audioManager.playBGM(musicName[map.id]);
-
-
-// 背景を描画
-this.battleRenderer.setBackground(map.id);
-
-// 敵画像を描画
-this.battleRenderer.drawEnemy(this.currentEnemy);
-
-
-        // マップ名を表示
-        this.uiManager.updateMapName(map.name);
-
-        // 戦闘画面を更新
-        this.updateBattleUI();
-
-        this.uiManager.updateBattleMessage(
-            `${this.currentEnemy.name}が現れた！`
-        );
-
-        return true;
+    if (
+        this.gameState !== "map" &&
+        this.gameState !== "result"
+    ) {
+        return false;
     }
 
+    // プレイヤーを全回復
+    this.player.fullRecover();
+
+    // 敵を2体生成
+    this.currentEnemies = this.createEnemies(map.id);
+
+    if (this.currentEnemies.length !== 2) {
+        console.error("敵を2体生成できませんでした");
+        return false;
+    }
+
+    // 戦闘システムを作成
+    this.battleSystem = new BattleSystem(
+        this.player,
+        this
+    );
+
+    // 戦闘開始
+    this.battleSystem.startBattle(
+        this.currentEnemies
+    );
+
+    this.gameState = "battle";
+
+    // 戦闘画面を表示
+    this.uiManager.showBattleScreen();
+
+    // マップに対応したBGM
+    const musicName = {
+        grassland: "grassland",
+        volcano: "desert",
+        snow: "snow",
+        castle: "castle"
+    };
+
+    this.audioManager.playBGM(musicName[map.id]);
+
+    // 背景を描画
+    this.battleRenderer.setBackground(map.id);
+
+    // 敵2体を描画
+    this.battleRenderer.drawEnemies(
+        this.currentEnemies
+    );
+
+    // マップ名を表示
+    this.uiManager.updateMapName(map.name);
+
+    // 戦闘画面を更新
+    this.updateBattleUI();
+
+    // 出現メッセージ
+    this.uiManager.updateBattleMessage(
+        `${this.currentEnemies[0].name}と${this.currentEnemies[1].name}が現れた！`
+    );
+
+    return true;
+}
 
 
+/* =========================
+   敵2体生成
+========================= */
 
-   
-
-
-   /* =========================
-  　　 敵生成
-　　========================= */
-
-createEnemy(mapId) {
+createEnemies(mapId) {
 
     // コースごとの敵データ
     const enemyData = {
@@ -252,53 +250,32 @@ createEnemy(mapId) {
                 defense: 25,
                 exp: 350,
                 gold: 200
-            },
-            {
-                id: "darkKnight",
-                name: "ダークナイト",
-                hp: 600,
-                attack: 48,
-                defense: 30,
-                exp: 300,
-                gold: 180
-            },
-            {
-                id: "gargoyle",
-                name: "ガーゴイル",
-                hp: 450,
-                attack: 40,
-                defense: 20,
-                exp: 220,
-                gold: 130
             }
         ]
-
     };
 
-    // コースに対応した敵一覧を取得
     const enemies = enemyData[mapId];
 
-    if (!enemies || enemies.length === 0) {
-        console.error("敵データが見つかりません:", mapId);
-        return null;
+    if (!enemies || enemies.length !== 2) {
+        console.error("敵データが正しくありません:", mapId);
+        return [];
     }
 
-    // 敵をランダム選択
-    const data = enemies[
-        Math.floor(Math.random() * enemies.length)
-    ];
+    // 敵を2体生成
+    return enemies.map(data => {
 
-    // 敵を生成
-    return new Enemy(
-        data.id,
-        data.name,
-        data.hp,
-        0,
-        data.attack,
-        data.defense,
-        data.exp,
-        data.gold
-    );
+        return new Enemy(
+            data.id,
+            data.name,
+            data.hp,
+            0,
+            data.attack,
+            data.defense,
+            data.exp,
+            data.gold
+        );
+
+    });
 }
 
 
