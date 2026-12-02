@@ -328,20 +328,15 @@ if (mapId === "castle") {
    通常攻撃
 ========================= */
 
-executeAttack() {
+executeAttack(target) {
 
     if (this.gameState !== "battle") {
         return false;
     }
 
-    const success = this.battleSystem.attack();
+    const success = this.battleSystem.attack(target);
 
-    // 敵の表示を更新
-    this.battleRenderer.drawEnemies(
-        this.currentEnemies
-    );
-
-    // 戦闘画面のUIを更新
+    this.battleRenderer.drawEnemies(this.currentEnemies);
     this.updateBattleUI();
 
     return success;
