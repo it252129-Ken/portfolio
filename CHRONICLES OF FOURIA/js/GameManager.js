@@ -232,26 +232,44 @@ createEnemies(mapId) {
             }
         ],
 
-        castle: [
-            {
-                id: "daemon",
-                name: "デーモン",
-                hp: 500,
-                attack: 45,
-                defense: 20,
-                exp: 250,
-                gold: 150
-            },
-            {
-                id: "dragon",
-                name: "ドラゴン",
-                hp: 650,
-                attack: 50,
-                defense: 25,
-                exp: 350,
-                gold: 200
-            }
-        ]
+       castle: [
+    {
+        id: "daemon",
+        name: "デーモン",
+        hp: 500,
+        attack: 45,
+        defense: 20,
+        exp: 250,
+        gold: 150
+    },
+    {
+        id: "dragon",
+        name: "ドラゴン",
+        hp: 650,
+        attack: 50,
+        defense: 25,
+        exp: 350,
+        gold: 200
+    },
+    {
+        id: "darkKnight",
+        name: "ダークナイト",
+        hp: 600,
+        attack: 48,
+        defense: 22,
+        exp: 300,
+        gold: 180
+    },
+    {
+        id: "gargoyle",
+        name: "ガーゴイル",
+        hp: 450,
+        attack: 40,
+        defense: 18,
+        exp: 220,
+        gold: 130
+    }
+]
     };
 
     const enemies = enemyData[mapId];
