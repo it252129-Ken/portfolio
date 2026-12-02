@@ -8,22 +8,17 @@ export default class BattleSystem {
 
     constructor(player, gameManager) {
 
-        // プレイヤー管理
         this.player = player;
-
-        // ゲーム管理
         this.gameManager = gameManager;
 
-        // 現在の敵
+        // 敵一覧
+        this.enemies = [];
+
+        // 現在攻撃する敵
         this.enemy = null;
 
-        // 現在行動するキャラクター
         this.currentCharacterIndex = 0;
-
-        // 戦闘状態
         this.isBattleOver = false;
-
-        // 戦闘ログ
         this.battleLog = [];
     }
 
@@ -32,23 +27,56 @@ export default class BattleSystem {
        戦闘開始
     ========================= */
 
-    startBattle(enemy) {
+    startBattle(enemies) {
 
-        this.enemy = enemy;
+        this.enemies = enemies;
+        this.enemy = this.getCurrentEnemy();
 
         this.currentCharacterIndex = 0;
-
         this.isBattleOver = false;
-
         this.battleLog = [];
 
         this.addLog(
-            `${enemy.name}が現れた！`
+            `${this.enemies.map(enemy => enemy.name).join("と")}が現れた！`
         );
 
         this.skipDeadCharacters();
 
         return true;
+    }
+
+
+    /* =========================
+       生存している敵を取得
+    ========================= */
+
+    getAliveEnemies() {
+
+        return this.enemies.filter(
+            enemy => enemy.isAlive()
+        );
+    }
+
+
+    /* =========================
+       現在の攻撃対象を取得
+    ========================= */
+
+    getCurrentEnemy() {
+
+        return this.getAliveEnemies()[0] ?? null;
+    }
+
+
+    /* =========================
+       攻撃対象を更新
+    ========================= */
+
+    updateCurrentEnemy() {
+
+        this.enemy = this.getCurrentEnemy();
+
+        return this.enemy;
     }
 
 
@@ -73,29 +101,24 @@ export default class BattleSystem {
 
 
     /* =========================
-       キャラクターの順番を進める
+       行動順を進める
     ========================= */
 
     nextCharacter() {
 
         const party = this.player.getParty();
 
-        if (party.length === 0) {
-            return;
-        }
+        if (party.length === 0) return;
 
         this.currentCharacterIndex++;
 
-        // パーティー全員の行動後に次のラウンド
         if (this.currentCharacterIndex >= party.length) {
 
             this.currentCharacterIndex = 0;
 
             this.enemyTurn();
 
-            if (this.checkBattleEnd()) {
-                return;
-            }
+            if (this.checkBattleEnd()) return;
         }
 
         this.skipDeadCharacters();
@@ -103,7 +126,7 @@ export default class BattleSystem {
 
 
     /* =========================
-       倒れているキャラクターをスキップ
+       戦闘不能キャラクターをスキップ
     ========================= */
 
     skipDeadCharacters() {
@@ -126,9 +149,7 @@ export default class BattleSystem {
 
                 this.enemyTurn();
 
-                if (this.checkBattleEnd()) {
-                    return;
-                }
+                if (this.checkBattleEnd()) return;
             }
 
             count++;
@@ -144,9 +165,7 @@ export default class BattleSystem {
 
     attack() {
 
-        if (this.isBattleOver) {
-            return false;
-        }
+        if (this.isBattleOver) return false;
 
         const character = this.getCurrentCharacter();
 
@@ -154,32 +173,37 @@ export default class BattleSystem {
             return false;
         }
 
-        if (!this.enemy || !this.enemy.isAlive()) {
-            return false;
-        }
+        const enemy = this.updateCurrentEnemy();
 
-        // ダメージ計算
+        if (!enemy) return false;
+
         const damage = Math.max(
             1,
-            character.attack - this.enemy.defense
+            character.attack - enemy.defense
         );
 
-        // 敵にダメージ
-        this.enemy.hp = Math.max(
+        enemy.hp = Math.max(
             0,
-            this.enemy.hp - damage
+            enemy.hp - damage
         );
 
         this.addLog(
-            `${character.name}の攻撃！ ${this.enemy.name}に${damage}ダメージ！`
+            `${character.name}の攻撃！ ${enemy.name}に${damage}ダメージ！`
         );
 
-        // 勝敗判定
+        if (!enemy.isAlive()) {
+
+            this.addLog(
+                `${enemy.name}を倒した！`
+            );
+
+            this.updateCurrentEnemy();
+        }
+
         if (this.checkBattleEnd()) {
             return true;
         }
 
-        // 行動順を進める
         this.nextCharacter();
 
         return true;
@@ -192,9 +216,7 @@ export default class BattleSystem {
 
     defend() {
 
-        if (this.isBattleOver) {
-            return false;
-        }
+        if (this.isBattleOver) return false;
 
         const character = this.getCurrentCharacter();
 
@@ -220,13 +242,9 @@ export default class BattleSystem {
 
     enemyTurn() {
 
-        if (this.isBattleOver) {
-            return;
-        }
+        if (this.isBattleOver) return;
 
-        if (!this.enemy || !this.enemy.isAlive()) {
-            return;
-        }
+        const aliveEnemies = this.getAliveEnemies();
 
         const aliveParty = this.player.getAliveParty();
 
@@ -235,21 +253,28 @@ export default class BattleSystem {
             return;
         }
 
-        // 生存しているパーティーから攻撃対象を選択
-        const target = aliveParty[
-            Math.floor(Math.random() * aliveParty.length)
-        ];
+        // 生存している敵がそれぞれ攻撃
+        aliveEnemies.forEach(enemy => {
 
-        // 敵の攻撃
-        const damage = target.takeDamage(
-            this.enemy.attack
-        );
+            if (!enemy.isAlive()) return;
 
-        this.addLog(
-            `${this.enemy.name}の攻撃！ ${target.name}に${damage}ダメージ！`
-        );
+            const targets = this.player.getAliveParty();
 
-        // 勝敗判定
+            if (targets.length === 0) return;
+
+            const target = targets[
+                Math.floor(Math.random() * targets.length)
+            ];
+
+            const damage = target.takeDamage(
+                enemy.attack
+            );
+
+            this.addLog(
+                `${enemy.name}の攻撃！ ${target.name}に${damage}ダメージ！`
+            );
+        });
+
         this.checkBattleEnd();
     }
 
@@ -260,17 +285,15 @@ export default class BattleSystem {
 
     checkBattleEnd() {
 
-        if (this.isBattleOver) {
-            return true;
-        }
+        if (this.isBattleOver) return true;
 
-        // 敵撃破
-        if (this.enemy && !this.enemy.isAlive()) {
+        // 敵全滅
+        if (this.getAliveEnemies().length === 0) {
 
             this.isBattleOver = true;
 
             this.addLog(
-                `${this.enemy.name}を倒した！`
+                "すべての敵を倒した！"
             );
 
             this.rewardPlayer();
@@ -287,7 +310,9 @@ export default class BattleSystem {
 
             this.isBattleOver = true;
 
-            this.addLog("パーティーは全滅した……");
+            this.addLog(
+                "パーティーは全滅した……"
+            );
 
             if (this.gameManager) {
                 this.gameManager.onBattleEnd("defeat");
@@ -306,20 +331,22 @@ export default class BattleSystem {
 
     rewardPlayer() {
 
-        if (!this.enemy) {
-            return;
-        }
+        let totalExp = 0;
+        let totalGold = 0;
 
-        const reward = this.enemy.getReward();
+        this.enemies.forEach(enemy => {
 
-        // 経験値獲得
-        this.player.gainExp(reward.exp);
+            const reward = enemy.getReward();
 
-        // ゴールド獲得
-        this.player.addGold(reward.gold);
+            totalExp += reward.exp;
+            totalGold += reward.gold;
+        });
+
+        this.player.gainExp(totalExp);
+        this.player.addGold(totalGold);
 
         this.addLog(
-            `${reward.exp} EXP と ${reward.gold} Gを獲得！`
+            `${totalExp} EXP と ${totalGold} Gを獲得！`
         );
     }
 
@@ -332,7 +359,6 @@ export default class BattleSystem {
 
         this.battleLog.push(message);
 
-        // ログは最大50件まで
         if (this.battleLog.length > 50) {
             this.battleLog.shift();
         }
@@ -362,8 +388,10 @@ export default class BattleSystem {
             currentCharacter:
                 this.getCurrentCharacter()?.getStatus() ?? null,
 
-            enemy:
-                this.enemy?.getEnemyStatus() ?? null,
+            enemies:
+                this.enemies.map(
+                    enemy => enemy.getEnemyStatus()
+                ),
 
             party:
                 this.player.getParty().map(
@@ -375,4 +403,3 @@ export default class BattleSystem {
         };
     }
 }
-
