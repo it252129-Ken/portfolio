@@ -27,6 +27,11 @@ export default class Character {
         // 防御状態
         this.isDefending = false;
 
+       // 呪い状態
+this.isCursed = false;
+this.curseTurns = 0;
+this.originalAttack = attack;
+
     }
 
 
