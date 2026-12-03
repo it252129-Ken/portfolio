@@ -299,11 +299,11 @@ drawEnemies(enemies) {
     // 敵の表示位置
     const positions = [
         {
-            x: this.width - 250,
+            x: this.width - 350,
             y: this.height - height - 60
         },
         {
-            x: this.width - 470,
+            x: this.width - 570,
             y: this.height - height - 60
         }
     ];
