@@ -300,11 +300,11 @@ drawEnemies(enemies) {
     const positions = [
         {
             x: this.width - 650,
-            y: this.height - height - 60
+            y: this.height - height - 90
         },
         {
             x: this.width - 400,
-            y: this.height - height - 60
+            y: this.height - height - 90
         }
     ];
 
