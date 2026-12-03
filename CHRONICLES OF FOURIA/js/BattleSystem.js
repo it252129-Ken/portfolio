@@ -420,4 +420,39 @@ aliveEnemies.forEach(enemy => {
                 this.getBattleLog()
         };
     }
+
+
+       /* =========================
+       色違い専用技
+    ========================= */
+
+    useShinySkill(enemy) {
+
+        const targets = this.player.getAliveParty();
+
+        if (targets.length === 0) return;
+
+        // モンスターごとの専用技
+        switch (enemy.id) {
+
+            case "kinoko":
+
+                this.addLog(
+                    `${enemy.name}の毒胞子！`
+                );
+
+                targets.forEach(target => {
+
+                    const damage = target.takeDamage(15);
+
+                    this.addLog(
+                        `${target.name}は毒胞子で${damage}ダメージを受けた！`
+                    );
+
+                });
+
+                break;
+        }
+    }
+
 }
