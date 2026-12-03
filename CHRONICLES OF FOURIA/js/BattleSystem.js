@@ -256,6 +256,23 @@ attack(target) {
 
         const aliveParty = this.player.getAliveParty();
 
+// 呪いのターン数を更新
+this.player.getParty().forEach(character => {
+
+    if (!character.isCursed) return;
+
+    character.updateCurse();
+
+    if (!character.isCursed) {
+
+        this.addLog(
+            `${character.name}の呪いが解けた！`
+        );
+
+    }
+
+});
+
         if (aliveParty.length === 0) {
             this.checkBattleEnd();
             return;
@@ -491,10 +508,37 @@ aliveEnemies.forEach(enemy => {
                 break;
 
 
+          // カースドマミー：呪い
+        case "mummy":
+
+            this.addLog(
+                `${enemy.name}の呪い！ パーティー全員の攻撃力が下がった！`
+            );
+
+            targets.forEach(target => {
+                target.applyCurse();
+            });
+
+            break;
+
+
+
+
 
 
               
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+   
 }
