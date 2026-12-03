@@ -159,6 +159,49 @@ this.originalAttack = attack;
     }
 
 
+
+    /* =========================
+       呪い状態
+    ========================= */
+
+    applyCurse() {
+
+        if (!this.isAlive()) return;
+
+        // すでに呪われている場合は重複しない
+        if (this.isCursed) return;
+
+        this.isCursed = true;
+        this.curseTurns = 3;
+
+        // 攻撃力を30%低下
+        this.attack = Math.floor(
+            this.originalAttack * 0.7
+        );
+    }
+
+
+    /* =========================
+       呪いのターン経過
+    ========================= */
+
+    updateCurse() {
+
+        if (!this.isCursed) return;
+
+        this.curseTurns--;
+
+        // 3ターン経過したら解除
+        if (this.curseTurns <= 0) {
+
+            this.isCursed = false;
+            this.curseTurns = 0;
+
+            this.attack = this.originalAttack;
+        }
+    }   
+
+
     /* =========================
        HP・MP完全回復
     ========================= */
