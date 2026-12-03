@@ -179,10 +179,24 @@ attack(target) {
         return false;
     }
 
-    const damage = Math.max(
+   // 基本ダメージ
+let damage = Math.max(
+    1,
+    character.attack - target.defense
+);
+
+// 鉄壁を持つ敵ならダメージを50%軽減
+if (target.hasIronWall) {
+
+    damage = Math.max(
         1,
-        character.attack - target.defense
+        Math.floor(damage * 0.5)
     );
+
+    this.addLog(
+        `${target.name}は鉄壁で攻撃を防いだ！`
+    );
+}
 
     // 選択された敵にダメージ
     target.hp = Math.max(
