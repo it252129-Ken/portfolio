@@ -636,10 +636,9 @@ aliveEnemies.forEach(enemy => {
 
             break;
 
-                      // ダークロード：暗黒斬
-        case "darkKnight":
+          // ダークロード：暗黒斬
+        case "darkKnight": {
 
-            // 生存している味方からランダムに1人選択
             const target = targets[
                 Math.floor(Math.random() * targets.length)
             ];
@@ -655,12 +654,12 @@ aliveEnemies.forEach(enemy => {
             );
 
             break;
+        }
 
 
-                      // ストーンガーゴイル：石化の視線
-        case "gargoyle":
+        // ストーンガーゴイル：石化の視線
+        case "gargoyle": {
 
-            // 生存している味方からランダムに1人選択
             const target = targets[
                 Math.floor(Math.random() * targets.length)
             ];
@@ -669,10 +668,10 @@ aliveEnemies.forEach(enemy => {
                 `${enemy.name}の石化の視線！ ${target.name}が石化した！`
             );
 
-            // 行動不能にする
             target.isPetrified = true;
 
             break;
+        }
 
               
         }
