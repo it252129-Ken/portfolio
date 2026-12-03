@@ -452,6 +452,48 @@ aliveEnemies.forEach(enemy => {
                 });
 
                 break;
+
+
+                          case "greenSlime":
+
+                // HPが50%以下なら分裂して回復
+                if (enemy.hp <= enemy.maxHp * 0.5) {
+
+                    const healAmount = Math.floor(
+                        enemy.maxHp * 0.3
+                    );
+
+                    enemy.hp = Math.min(
+                        enemy.maxHp,
+                        enemy.hp + healAmount
+                    );
+
+                    this.addLog(
+                        `${enemy.name}は分裂した！ HPが${healAmount}回復した！`
+                    );
+
+                } else {
+
+                    // HPが50%より多い場合は通常攻撃
+                    const target = targets[
+                        Math.floor(Math.random() * targets.length)
+                    ];
+
+                    const damage = target.takeDamage(
+                        enemy.attack
+                    );
+
+                    this.addLog(
+                        `${enemy.name}の攻撃！ ${target.name}に${damage}ダメージ！`
+                    );
+                }
+
+                break;
+
+
+
+
+              
         }
     }
 
