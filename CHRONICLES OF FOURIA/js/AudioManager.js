@@ -10,6 +10,7 @@ export default class AudioManager {
 
         // 音楽ファイルの登録
         this.music = {
+            title: "Resource/Music/TitleBGM.mp3",
             victory: "Resource/Music/勝利.mp3",
             defeat: "Resource/Music/負け.mp3",
             grassland: "Resource/Music/平原.mp3",
