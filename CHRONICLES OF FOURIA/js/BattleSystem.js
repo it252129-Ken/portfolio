@@ -554,11 +554,125 @@ aliveEnemies.forEach(enemy => {
             });
 
             break;
+              
+
+                      // アースタイラント：大地の咆哮
+        case "brown":
+
+            this.addLog(
+                `${enemy.name}の大地の咆哮！`
+            );
+
+            targets.forEach(target => {
+
+                const damage = target.takeDamage(40);
+
+                this.addLog(
+                    `${target.name}は大地の咆哮で${damage}ダメージを受けた！`
+                );
+
+            });
+
+            break;
 
 
+                      // カオスデーモン：暗黒波
+        case "daemon":
+
+            this.addLog(
+                `${enemy.name}の暗黒波！ 闇の波動が襲いかかる！`
+            );
+
+            targets.forEach(target => {
+
+                const damage = target.takeDamage(60);
+
+                this.addLog(
+                    `${target.name}は暗黒波で${damage}ダメージを受けた！`
+                );
+
+            });
+
+            break;
 
 
+                      // インフェルノドラゴン：灼熱のブレス
+        case "dragon":
 
+            // 2種類の技からランダムに選択
+            if (Math.random() < 0.5) {
+
+                this.addLog(
+                    `${enemy.name}の灼熱のブレス！ 炎がパーティーを包み込む！`
+                );
+
+                targets.forEach(target => {
+
+                    const damage = target.takeDamage(70);
+
+                    this.addLog(
+                        `${target.name}は灼熱のブレスで${damage}ダメージを受けた！`
+                    );
+
+                });
+
+            } else {
+
+                this.addLog(
+                    `${enemy.name}のテイルアタック！ 巨大な尻尾が襲いかかる！`
+                );
+
+                targets.forEach(target => {
+
+                    const damage = target.takeDamage(50);
+
+                    this.addLog(
+                        `${target.name}はテイルアタックで${damage}ダメージを受けた！`
+                    );
+
+                });
+
+            }
+
+            break;
+
+                      // ダークロード：暗黒斬
+        case "darkKnight":
+
+            // 生存している味方からランダムに1人選択
+            const target = targets[
+                Math.floor(Math.random() * targets.length)
+            ];
+
+            this.addLog(
+                `${enemy.name}の暗黒斬！ ${target.name}に闇の刃が襲いかかる！`
+            );
+
+            const damage = target.takeDamage(100);
+
+            this.addLog(
+                `${target.name}は暗黒斬で${damage}ダメージを受けた！`
+            );
+
+            break;
+
+
+                      // ストーンガーゴイル：石化の視線
+        case "gargoyle":
+
+            // 生存している味方からランダムに1人選択
+            const target = targets[
+                Math.floor(Math.random() * targets.length)
+            ];
+
+            this.addLog(
+                `${enemy.name}の石化の視線！ ${target.name}が石化した！`
+            );
+
+            // 行動不能にする
+            target.isPetrified = true;
+
+            break;
 
               
         }
