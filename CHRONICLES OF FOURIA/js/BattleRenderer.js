@@ -303,7 +303,7 @@ drawEnemies(enemies) {
             y: this.height - height - 60
         },
         {
-            x: this.width - 370,
+            x: this.width - 400,
             y: this.height - height - 60
         }
     ];
