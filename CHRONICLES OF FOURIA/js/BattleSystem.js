@@ -261,27 +261,37 @@ attack(target) {
             return;
         }
 
-        // 生存している敵がそれぞれ攻撃
-        aliveEnemies.forEach(enemy => {
+       // 生存している敵がそれぞれ行動
+aliveEnemies.forEach(enemy => {
 
-            if (!enemy.isAlive()) return;
+    if (!enemy.isAlive()) return;
 
-            const targets = this.player.getAliveParty();
+    const targets = this.player.getAliveParty();
 
-            if (targets.length === 0) return;
+    if (targets.length === 0) return;
 
-            const target = targets[
-                Math.floor(Math.random() * targets.length)
-            ];
+    // 色違いモンスターなら専用技を使う可能性がある
+    if (
+        enemy.isShiny &&
+        Math.random() < 0.3
+    ) {
+        this.useShinySkill(enemy);
+        return;
+    }
 
-            const damage = target.takeDamage(
-                enemy.attack
-            );
+    // 通常攻撃
+    const target = targets[
+        Math.floor(Math.random() * targets.length)
+    ];
 
-            this.addLog(
-                `${enemy.name}の攻撃！ ${target.name}に${damage}ダメージ！`
-            );
-        });
+    const damage = target.takeDamage(
+        enemy.attack
+    );
+
+    this.addLog(
+        `${enemy.name}の攻撃！ ${target.name}に${damage}ダメージ！`
+    );
+});
 
         this.checkBattleEnd();
     }
