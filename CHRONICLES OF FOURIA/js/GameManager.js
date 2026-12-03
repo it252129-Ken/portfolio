@@ -347,6 +347,11 @@ const shinyNames = {
 if (enemy.isShiny) {
     enemy.name = shinyNames[enemy.id];
 
+   // 色違いゴーレムに鉄壁を設定
+if (enemy.id === "golem") {
+    enemy.hasIronWall = true;
+}
+
     console.log(
         `✨ ${enemy.name}が出現しました！`
     );
