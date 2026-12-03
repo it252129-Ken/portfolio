@@ -536,6 +536,26 @@ aliveEnemies.forEach(enemy => {
             break;
 
 
+                      // ブリザードイエティ：吹雪
+        case "yeti":
+
+            this.addLog(
+                `${enemy.name}の吹雪！ パーティー全員を凍てつかせる！`
+            );
+
+            targets.forEach(target => {
+
+                const damage = target.takeDamage(30);
+
+                this.addLog(
+                    `${target.name}は吹雪で${damage}ダメージを受けた！`
+                );
+
+            });
+
+            break;
+
+
 
 
 
