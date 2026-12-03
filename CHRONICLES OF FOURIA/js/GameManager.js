@@ -57,6 +57,9 @@ export default class GameManager {
 
     startGame() {
 
+         this.audioManager.playBGM("title");
+
+
         this.gameState = "map";
 
         this.uiManager.showMapScreen();
