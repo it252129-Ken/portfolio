@@ -328,6 +328,31 @@ return selectedEnemies.map(data => {
     // 色違いかどうかを抽選
     enemy.isShiny = Math.random() < shinyRate;
 
+
+// 色違いモンスター専用の名前
+const shinyNames = {
+    kinoko: "ポイズンマッシュ",
+    greenSlime: "クリムゾンスライム",
+    mummy: "カースドマミー",
+    golem: "アダマントゴーレム",
+    yeti: "ブリザードイエティ",
+    brown: "アースタイラント",
+    daemon: "カオスデーモン",
+    dragon: "インフェルノドラゴン",
+    darkKnight: "ダークロード",
+    gargoyle: "ストーンガーゴイル"
+};
+
+// 色違いなら名前を変更
+if (enemy.isShiny) {
+    enemy.name = shinyNames[enemy.id];
+
+    console.log(
+        `✨ ${enemy.name}が出現しました！`
+    );
+}
+   
+
     // 抽選結果をコンソールに表示
     if (enemy.isShiny) {
 
