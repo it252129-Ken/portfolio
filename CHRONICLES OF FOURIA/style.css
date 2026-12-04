@@ -1074,5 +1074,34 @@ button:active {
     }
 }
 
+   /* =========================
+   ショップ画面
+========================= */
+
+#shop-screen {
+    background-image: url("Resource/Maps/Shop.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 540px;
+    position: relative;
+}
+
+/* ショップ内部 */
+.shop-container {
+    width: 80%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px;
+
+    background: rgba(0, 0, 0, 0.78);
+    border: 3px solid #c9a45c;
+    border-radius: 12px;
+
+    color: white;
+    text-align: center;
+}
+
 }
 
