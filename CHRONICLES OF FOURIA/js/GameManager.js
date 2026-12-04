@@ -69,6 +69,40 @@ this.shopManager = new ShopManager(this.player);
         this.uiManager.showMapScreen();
     }
 
+/* =========================
+   ショップを開く
+========================= */
+
+openShop() {
+
+    if (this.gameState !== "map") {
+        return false;
+    }
+
+    this.gameState = "shop";
+
+    this.uiManager.showShopScreen();
+
+    return true;
+}
+
+
+/* =========================
+   ショップを閉じる
+========================= */
+
+closeShop() {
+
+    if (this.gameState !== "shop") {
+        return false;
+    }
+
+    this.gameState = "map";
+
+    this.uiManager.showMapScreen();
+
+    return true;
+}
 
     /* =========================
        マップ選択
