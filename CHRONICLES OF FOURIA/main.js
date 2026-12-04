@@ -402,14 +402,21 @@ if (itemButton) {
             return;
         }
 
-        battleSystem.useItem(
-            "manaPotion",
-            party[targetIndex]
-        );
+       const target = party[targetIndex];
 
-        gameManager.uiManager.updateBattleMessage(
-            battleSystem.getBattleLog().slice(-1)[0]
-        );
+console.log("使用前のMP:", target.mp);
+
+const success = battleSystem.useItem(
+    "manaPotion",
+    target
+);
+
+console.log("使用後のMP:", target.mp);
+console.log("アイテム使用結果:", success);
+
+gameManager.uiManager.updateBattleMessage(
+    battleSystem.getBattleLog().slice(-1)[0]
+);
 
     });
 }
