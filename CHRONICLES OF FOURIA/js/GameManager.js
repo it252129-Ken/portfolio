@@ -13,6 +13,7 @@ import MapManager from "./MapManager.js";
 import UIManager from "./UIManager.js";
 import BattleRenderer from "./BattleRenderer.js";
 import AudioManager from "./AudioManager.js";
+import ShopManager from "./ShopManager.js";
 
 
 export default class GameManager {
