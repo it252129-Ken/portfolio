@@ -5,14 +5,18 @@
 ========================= */
 
 export default class UIManager {
-   
-this.screens = {
-    title: document.getElementById("title-screen"),
-    map: document.getElementById("map-screen"),
-    shop: document.getElementById("shop-screen"),
-    battle: document.getElementById("battle-screen"),
-    result: document.getElementById("result-screen")
-};
+
+    constructor() {
+
+        this.screens = {
+            title: document.getElementById("title-screen"),
+            map: document.getElementById("map-screen"),
+            shop: document.getElementById("shop-screen"),
+            battle: document.getElementById("battle-screen"),
+            result: document.getElementById("result-screen")
+        };
+
+    }
 
 
     /* =========================
