@@ -105,23 +105,28 @@ closeShop() {
 }
 
 
-   /* =========================
-   ショップで商品を購入
-========================= */
+     /* =========================
+       ショップで商品を購入
+    ========================= */
 
-buyShopItem(itemId) {
+    buyShopItem(itemId) {
 
-    if (this.gameState !== "shop") {
-        return false;
+        if (this.gameState !== "shop") {
+            return false;
+        }
+
+        // 商品を購入
+        const result = this.shopManager.buyItem(itemId);
+
+        // ショップ画面を更新
+        this.uiManager.updateShop(
+            this.player,
+            this.shopManager.getItems(),
+            result.message
+        );
+
+        return result;
     }
-
-    const result = this.shopManager.buyItem(itemId);
-
-    // 購入結果を表示
-    this.uiManager.updateShop();
-
-    return result;
-}
 
     /* =========================
        マップ選択
