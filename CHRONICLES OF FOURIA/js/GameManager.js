@@ -104,6 +104,25 @@ closeShop() {
     return true;
 }
 
+
+   /* =========================
+   ショップで商品を購入
+========================= */
+
+buyShopItem(itemId) {
+
+    if (this.gameState !== "shop") {
+        return false;
+    }
+
+    const result = this.shopManager.buyItem(itemId);
+
+    // 購入結果を表示
+    this.uiManager.updateShop();
+
+    return result;
+}
+
     /* =========================
        マップ選択
     ========================= */
