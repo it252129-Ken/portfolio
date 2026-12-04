@@ -172,6 +172,65 @@ export default class Player {
     }
 
 
+
+   /* =========================
+   アイテム追加
+========================= */
+
+addItem(itemId) {
+
+    // すでに所持しているアイテムを探す
+    const item = this.inventory.find(
+        item => item.id === itemId
+    );
+
+    if (item) {
+
+        // 所持数を増やす
+        item.count++;
+
+    } else {
+
+        // 新しいアイテムを追加
+        this.inventory.push({
+            id: itemId,
+            count: 1
+        });
+
+    }
+}
+
+
+
+   /* =========================
+   アイテム削除
+========================= */
+
+removeItem(itemId) {
+
+    const item = this.inventory.find(
+        item => item.id === itemId
+    );
+
+    if (!item || item.count <= 0) {
+        return false;
+    }
+
+    item.count--;
+
+    // 所持数が0になったら一覧から削除
+    if (item.count === 0) {
+
+        this.inventory = this.inventory.filter(
+            item => item.id !== itemId
+        );
+
+    }
+
+    return true;
+}
+
+
     /* =========================
        ゴールド消費
     ========================= */
