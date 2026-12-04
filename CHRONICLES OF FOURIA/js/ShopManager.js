@@ -60,6 +60,15 @@ export default class ShopManager {
 
     }
 
+   // 商品情報を取得
+getItem(itemId) {
+
+    return this.items.find(
+        item => item.id === itemId
+    );
+
+}
+
   // 商品を購入
 buyItem(itemId) {
 
