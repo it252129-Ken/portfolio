@@ -96,15 +96,45 @@ buyItem(itemId) {
     };
 }
 
-    // 商品を売却
-    sellItem(itemId) {
+   // 商品を売却
+sellItem(itemId) {
 
+    // 商品を探す
+    const item = this.items.find(
+        item => item.id === itemId
+    );
+
+    // 商品が存在しない場合
+    if (!item) {
         return {
             success: false,
-            message: "売却処理は次のステップで実装します。"
+            message: "このアイテムは売却できません。"
         };
-
     }
+
+    // アイテムを所持しているか確認
+    const inventoryItem = this.player.inventory.find(
+        inventoryItem => inventoryItem.id === itemId
+    );
+
+    if (!inventoryItem || inventoryItem.count <= 0) {
+        return {
+            success: false,
+            message: "売却するアイテムを持っていません。"
+        };
+    }
+
+    // アイテムを1個削除
+    this.player.removeItem(itemId);
+
+    // 売却金額を獲得
+    this.player.addGold(item.sellPrice);
+
+    return {
+        success: true,
+        message: `${item.name}を${item.sellPrice}Gで売却しました！`
+    };
+}
 
 }
 
