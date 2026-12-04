@@ -5,17 +5,14 @@
 ========================= */
 
 export default class UIManager {
-
-    constructor() {
-
-        // 画面要素
-        this.screens = {
-            title: document.getElementById("title-screen"),
-            map: document.getElementById("map-screen"),
-            battle: document.getElementById("battle-screen"),
-            result: document.getElementById("result-screen")
-        };
-    }
+   
+this.screens = {
+    title: document.getElementById("title-screen"),
+    map: document.getElementById("map-screen"),
+    shop: document.getElementById("shop-screen"),
+    battle: document.getElementById("battle-screen"),
+    result: document.getElementById("result-screen")
+};
 
 
     /* =========================
@@ -59,6 +56,15 @@ export default class UIManager {
 
         this.showScreen("map");
     }
+
+   /* =========================
+   ショップ画面
+========================= */
+
+showShopScreen() {
+
+    this.showScreen("shop");
+}
 
 
     /* =========================
