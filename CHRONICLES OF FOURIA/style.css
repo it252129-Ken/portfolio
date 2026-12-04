@@ -1103,5 +1103,20 @@ button:active {
     text-align: center;
 }
 
+
+   // ショップの商品一覧
+this.items = [
+
+    {
+        id: "manaPotion",
+        name: "MP回復薬",
+        description: "MPを30回復する。",
+        price: 70,
+        sellPrice: 35,
+        type: "consumable"
+    }
+
+];
+
 }
 
