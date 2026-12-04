@@ -258,6 +258,70 @@ if (target.hasIronWall) {
     }
 
 
+
+   /* =========================
+   アイテム使用
+========================= */
+
+useItem(itemId, target) {
+
+    if (this.isBattleOver) return false;
+
+    const character = this.getCurrentCharacter();
+
+    if (!character || !character.isAlive()) {
+        return false;
+    }
+
+    // 対象キャラクターの確認
+    if (!target || !target.isAlive()) {
+        return false;
+    }
+
+    // 所持アイテムを確認
+    const inventory = this.player.getInventory();
+
+    const item = inventory.find(
+        item => item.id === itemId
+    );
+
+    if (!item || item.count <= 0) {
+
+        this.addLog("アイテムを所持していません。");
+
+        return false;
+    }
+
+    // MP回復薬
+    if (itemId === "manaPotion") {
+
+        const restored = target.restoreMp(30);
+
+        if (restored <= 0) {
+
+            this.addLog(
+                `${target.name}のMPは満タンです！`
+            );
+
+            return false;
+        }
+
+        // アイテムを1個消費
+        this.player.removeItem(itemId);
+
+        this.addLog(
+            `${target.name}のMPが${restored}回復した！`
+        );
+
+        // 使用者のターンを終了
+        this.nextCharacter();
+
+        return true;
+    }
+
+    return false;
+}
+
     /* =========================
        敵のターン
     ========================= */
