@@ -313,20 +313,107 @@ if (attackButton) {
     }
 
 
-    // アイテム
-    const itemButton = document.getElementById(
-        "item-button"
-    );
+    
+// アイテム
+const itemButton = document.getElementById(
+    "item-button"
+);
 
-    if (itemButton) {
+if (itemButton) {
 
-        itemButton.addEventListener("click", () => {
+    itemButton.addEventListener("click", () => {
+
+        const battleSystem = gameManager.battleSystem;
+
+        if (
+            gameManager.gameState !== "battle" ||
+            !battleSystem ||
+            battleSystem.isBattleOver
+        ) {
+            return;
+        }
+
+        const inventory = gameManager.player.getInventory();
+
+        if (inventory.length === 0) {
 
             gameManager.uiManager.updateBattleMessage(
-                "アイテム機能は今後実装予定です。"
+                "アイテムを所持していません。"
             );
-        });
-    }
+
+            return;
+        }
+
+        const item = inventory.find(
+            item => item.id === "manaPotion"
+        );
+
+        if (!item || item.count <= 0) {
+
+            gameManager.uiManager.updateBattleMessage(
+                "使用できるアイテムがありません。"
+            );
+
+            return;
+        }
+
+        const answer = window.prompt(
+            `使用するアイテム\n\n1. MP回復薬 ×${item.count}\n\n番号を入力してください。`
+        );
+
+        if (answer === null) return;
+
+        if (answer !== "1") {
+
+            gameManager.uiManager.updateBattleMessage(
+                "正しいアイテム番号を入力してください。"
+            );
+
+            return;
+        }
+
+        const party = gameManager.player.getAliveParty();
+
+        const partyMessage = party.map(
+            (member, index) => {
+
+                return `${index + 1}. ${member.name} MP ${member.mp}/${member.maxMp}`;
+            }
+        ).join("\n");
+
+        const targetAnswer = window.prompt(
+            `誰にMP回復薬を使いますか？\n\n${partyMessage}\n\n番号を入力してください。`
+        );
+
+        if (targetAnswer === null) return;
+
+        const targetIndex = Number(targetAnswer) - 1;
+
+        if (
+            !Number.isInteger(targetIndex) ||
+            targetIndex < 0 ||
+            targetIndex >= party.length
+        ) {
+
+            gameManager.uiManager.updateBattleMessage(
+                "正しい対象番号を入力してください。"
+            );
+
+            return;
+        }
+
+        battleSystem.useItem(
+            "manaPotion",
+            party[targetIndex]
+        );
+
+        gameManager.uiManager.updateBattleMessage(
+            battleSystem.getBattleLog().slice(-1)[0]
+        );
+
+    });
+}
+
 }
 
 
