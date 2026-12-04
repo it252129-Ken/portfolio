@@ -313,8 +313,6 @@ useItem(itemId, target) {
             `${target.name}のMPが${restored}回復した！`
         );
 
-        // 使用者のターンを終了
-        this.nextCharacter();
 
         return true;
     }
