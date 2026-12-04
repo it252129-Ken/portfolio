@@ -164,7 +164,6 @@ function setupMapButtons() {
 /* =========================
    ショップ画面のボタン
 ========================= */
-
 function setupShopButtons() {
 
     // ショップを開くボタン
@@ -177,18 +176,24 @@ function setupShopButtons() {
         "shop-back-button"
     );
 
-
     // ショップを開く
     if (shopOpenButton) {
 
         shopOpenButton.addEventListener("click", () => {
 
-            gameManager.openShop();
+            const success = gameManager.openShop();
+
+            if (success) {
+
+                gameManager.uiManager.updateShop(
+                    gameManager.player,
+                    gameManager.shopManager.getItems()
+                );
+            }
 
             console.log("SHOP OPEN");
         });
     }
-
 
     // マップ選択画面へ戻る
     if (shopBackButton) {
@@ -198,6 +203,31 @@ function setupShopButtons() {
             gameManager.closeShop();
 
             console.log("SHOP CLOSE");
+        });
+    }
+
+    // 購入ボタン
+    const itemList = document.getElementById(
+        "shop-item-list"
+    );
+
+    if (itemList) {
+
+        itemList.addEventListener("click", (event) => {
+
+            const button = event.target.closest(
+                ".shop-buy-button"
+            );
+
+            if (!button) return;
+
+            const itemId = button.dataset.itemId;
+
+            const result = gameManager.buyShopItem(itemId);
+
+            if (result) {
+                console.log(result.message);
+            }
         });
     }
 }
