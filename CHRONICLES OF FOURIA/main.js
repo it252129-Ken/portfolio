@@ -24,6 +24,8 @@ function initializeGame() {
 
     setupMapButtons();
 
+   setupShopButtons();
+
     setupBattleButtons();
 
     setupResultButtons();
@@ -154,6 +156,48 @@ function setupMapButtons() {
         backButton.addEventListener("click", () => {
 
             gameManager.returnToTitle();
+        });
+    }
+}
+
+
+/* =========================
+   ショップ画面のボタン
+========================= */
+
+function setupShopButtons() {
+
+    // ショップを開くボタン
+    const shopOpenButton = document.getElementById(
+        "shop-open-button"
+    );
+
+    // ショップから戻るボタン
+    const shopBackButton = document.getElementById(
+        "shop-back-button"
+    );
+
+
+    // ショップを開く
+    if (shopOpenButton) {
+
+        shopOpenButton.addEventListener("click", () => {
+
+            gameManager.openShop();
+
+            console.log("SHOP OPEN");
+        });
+    }
+
+
+    // マップ選択画面へ戻る
+    if (shopBackButton) {
+
+        shopBackButton.addEventListener("click", () => {
+
+            gameManager.closeShop();
+
+            console.log("SHOP CLOSE");
         });
     }
 }
