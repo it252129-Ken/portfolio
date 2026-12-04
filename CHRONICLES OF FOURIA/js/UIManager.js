@@ -67,6 +67,66 @@ showShopScreen() {
 }
 
 
+
+    /* =========================
+       ショップ画面更新
+    ========================= */
+
+    updateShop(player, items, message = "いらっしゃいませ！") {
+
+        // 所持ゴールド
+        const goldElement = document.getElementById(
+            "shop-gold"
+        );
+
+        if (goldElement) {
+            goldElement.textContent =
+                `所持ゴールド：${player.gold} G`;
+        }
+
+        // 商品一覧
+        const itemList = document.getElementById(
+            "shop-item-list"
+        );
+
+        if (!itemList) return;
+
+        // 商品を表示
+        itemList.innerHTML = items.map(item => {
+
+            return `
+                <div class="shop-item">
+
+                    <h3>${this.escapeHTML(item.name)}</h3>
+
+                    <p>${this.escapeHTML(item.description)}</p>
+
+                    <p>価格：${item.price} G</p>
+
+                    <button
+                        class="shop-buy-button"
+                        data-item-id="${this.escapeHTML(item.id)}"
+                    >
+                        購入する
+                    </button>
+
+                </div>
+            `;
+
+        }).join("");
+
+        // ショップメッセージ
+        const messageElement = document.getElementById(
+            "shop-message"
+        );
+
+        if (messageElement) {
+            messageElement.textContent = message;
+        }
+    }
+
+
+
     /* =========================
        戦闘画面
     ========================= */
