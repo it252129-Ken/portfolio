@@ -26,6 +26,9 @@ export default class GameManager {
         // プレイヤー管理
         this.player = new Player();
 
+       // ショップ管理
+this.shopManager = new ShopManager(this.player);
+
         // マップ管理
         this.mapManager = new MapManager();
 
@@ -640,6 +643,8 @@ executeSkill(skillId, targetId = null, enemyTarget = null) {
         this.battleResult = null;
 
         this.player = new Player();
+
+       this.shopManager = new ShopManager(this.player);
 
         this.mapManager = new MapManager();
 
