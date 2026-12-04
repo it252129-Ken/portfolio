@@ -17,7 +17,8 @@ export default class Player {
         // プレイヤー情報
         this.level = 1;
         this.exp = 0;
-        this.gold = 0;
+        this.gold = 500;
+       
               // 所持アイテム
         this.inventory = [];
 
