@@ -18,6 +18,8 @@ export default class Player {
         this.level = 1;
         this.exp = 0;
         this.gold = 0;
+       // 所持アイテム
+　　　　this.inventory = [];
 
         // 次のレベルまでに必要な経験値
         this.nextLevelExp = 100;
