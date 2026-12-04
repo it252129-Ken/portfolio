@@ -60,35 +60,41 @@ export default class ShopManager {
 
     }
 
+  // 商品を購入
+buyItem(itemId) {
 
-    // 商品を購入
-    buyItem(itemId) {
+    // 商品を探す
+    const item = this.items.find(
+        item => item.id === itemId
+    );
 
-        const item = this.items.find(
-            item => item.id === itemId
-        );
-
-        if (!item) {
-            return {
-                success: false,
-                message: "商品が見つかりません。"
-            };
-        }
-
-        if (this.player.gold < item.price) {
-            return {
-                success: false,
-                message: "ゴールドが足りません。"
-            };
-        }
-
+    // 商品が存在しない場合
+    if (!item) {
         return {
             success: false,
-            message: "購入処理は次のステップで実装します。"
+            message: "商品が見つかりません。"
         };
-
     }
 
+    // ゴールドが足りない場合
+    if (this.player.gold < item.price) {
+        return {
+            success: false,
+            message: "ゴールドが足りません。"
+        };
+    }
+
+    // ゴールドを消費
+    this.player.spendGold(item.price);
+
+    // 所持アイテムに追加
+    this.player.addItem(item.id);
+
+    return {
+        success: true,
+        message: `${item.name}を購入しました！`
+    };
+}
 
     // 商品を売却
     sellItem(itemId) {
