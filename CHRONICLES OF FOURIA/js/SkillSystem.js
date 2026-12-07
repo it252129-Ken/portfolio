@@ -26,7 +26,7 @@ export default class SkillSystem {
             // 弓兵のスキル
             spreadShot: {
                 id: "spreadShot",
-                name: "散弾打ち",
+                name: "3連打ち",
                 type: "attack",
                 owner: "archer",
                 mpCost: 15,
