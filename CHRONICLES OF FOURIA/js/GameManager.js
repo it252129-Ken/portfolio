@@ -310,7 +310,7 @@ createEnemies(mapId) {
     {
         id: "dragon",
         name: "ドラゴン",
-        hp: 650,
+        hp: 600,
         attack: 50,
         defense: 25,
         exp: 350,
@@ -319,7 +319,7 @@ createEnemies(mapId) {
     {
         id: "darkKnight",
         name: "ダークナイト",
-        hp: 600,
+        hp: 420,
         attack: 48,
         defense: 22,
         exp: 300,
@@ -328,7 +328,7 @@ createEnemies(mapId) {
     {
         id: "gargoyle",
         name: "ガーゴイル",
-        hp: 450,
+        hp: 470,
         attack: 40,
         defense: 18,
         exp: 220,
