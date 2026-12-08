@@ -42,7 +42,7 @@ export default class Player {
             "剣士",
             180,
             30,
-            35,
+            40,
             15
         );
 
@@ -50,7 +50,7 @@ export default class Player {
         const mage = new Character(
             "mage",
             "魔法使い",
-            100,
+            120,
             100,
             25,
             8
@@ -60,7 +60,7 @@ export default class Player {
         const priest = new Character(
             "priest",
             "僧侶",
-            120,
+            140,
             80,
             20,
             12
@@ -70,9 +70,9 @@ export default class Player {
         const archer = new Character(
             "archer",
             "弓使い",
-            130,
+            150,
             50,
-            30,
+            35,
             10
         );
 
