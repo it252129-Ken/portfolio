@@ -61,24 +61,43 @@ export default class BattleRenderer {
         };
 
 
-               // 敵キャラクター画像
+// 敵キャラクター画像
       
+
 this.enemyImages = {
 
+    // 既存モンスター
     kinoko: "Resource/Monsters/kinoko.png",
     greenSlime: "Resource/Monsters/Greenスライム.png",
-
     mummy: "Resource/Monsters/mummy.png",
     golem: "Resource/Monsters/golem.png",
-
     yeti: "Resource/Monsters/yeti.png",
     brown: "Resource/Monsters/brown.png",
-
     daemon: "Resource/Monsters/Daemon.png",
     dragon: "Resource/Monsters/dragon.png",
-   darkKnight: "Resource/Monsters/Darkナイト.png",
-   gargoyle: "Resource/Monsters/gargoyle.png"
+    darkKnight: "Resource/Monsters/Darkナイト.png",
+    gargoyle: "Resource/Monsters/gargoyle.png",
+
+    // 緑の平原
+    hana: "Resource/Monsters/hana.png",
+    treant: "Resource/Monsters/treant.png",
+    troll: "Resource/Monsters/troll.png",
+
+    // 灼熱の火山
+    zombie: "Resource/Monsters/zombie.png",
+    skeleton: "Resource/Monsters/skeleton.png",
+
+    // 氷結の雪山
+    kaeru: "Resource/Monsters/kaeru.png",
+    crystalDragon: "Resource/Monsters/CrystalDoragon.png",
+    lamia: "Resource/Monsters/lamia.png",
+
+    // 暗黒の古城
+    shinigami: "Resource/Monsters/shinigami.png",
+    medusa: "Resource/Monsters/medusa.png",
+    mimic: "Resource/Monsters/mimic.png"
 };
+
 
 
 /* =========================
@@ -87,20 +106,38 @@ this.enemyImages = {
 
 this.enemyShinyImages = {
 
+    // 既存モンスター
     kinoko: "Resource/Monsters/kinoko2.png",
     greenSlime: "Resource/Monsters/Redスライム.png",
-
     mummy: "Resource/Monsters/mummy2.png",
     golem: "Resource/Monsters/golem2.png",
-
     yeti: "Resource/Monsters/yeti2.png",
     brown: "Resource/Monsters/brown2.png",
-
     daemon: "Resource/Monsters/Daemon2.png",
     dragon: "Resource/Monsters/dragon2.png",
     darkKnight: "Resource/Monsters/Darkナイト2.png",
-gargoyle: "Resource/Monsters/gargoyle2.png"
+    gargoyle: "Resource/Monsters/gargoyle2.png",
+
+    // 緑の平原
+    hana: "Resource/Monsters/hana2.png",
+    treant: "Resource/Monsters/treant2.png",
+    troll: "Resource/Monsters/troll2.png",
+
+    // 灼熱の火山
+    zombie: "Resource/Monsters/zombie2.png",
+    skeleton: "Resource/Monsters/skeleton2.png",
+
+    // 氷結の雪山
+    kaeru: "Resource/Monsters/kaeru2.png",
+    crystalDragon: "Resource/Monsters/CrystalDoragon2.png",
+    lamia: "Resource/Monsters/lamia2.png",
+
+    // 暗黒の古城
+    shinigami: "Resource/Monsters/shinigami2.png",
+    medusa: "Resource/Monsters/medusa2.png",
+    mimic: "Resource/Monsters/mimic2.png"
 };
+
 
 
         // 読み込んだ画像を保存
