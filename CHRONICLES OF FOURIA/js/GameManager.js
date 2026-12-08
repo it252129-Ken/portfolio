@@ -1,0 +1,756 @@
+
+/* =========================
+   CHRONICLES OF FOURIA
+   ゲーム管理クラス
+========================= */
+
+// 各種クラス
+import Player from "./Player.js";
+import Enemy from "./Enemy.js";
+import BattleSystem from "./BattleSystem.js";
+import SkillSystem from "./SkillSystem.js";
+import MapManager from "./MapManager.js";
+import UIManager from "./UIManager.js";
+import BattleRenderer from "./BattleRenderer.js";
+import AudioManager from "./AudioManager.js";
+import ShopManager from "./ShopManager.js";
+
+
+export default class GameManager {
+
+    constructor() {
+
+        // ゲームの状態
+        this.gameState = "title";
+
+        // プレイヤー管理
+        this.player = new Player();
+
+       // ショップ管理
+this.shopManager = new ShopManager(this.player);
+
+        // マップ管理
+        this.mapManager = new MapManager();
+
+        // UI管理
+        this.uiManager = new UIManager();
+
+       // 音楽管理
+　　　　this.audioManager = new AudioManager();
+
+       // 戦闘画面描画管理
+　　　　this.battleRenderer = new BattleRenderer();
+
+        // スキル管理
+        this.skillSystem = new SkillSystem();
+
+        // 戦闘管理
+        this.battleSystem = null;
+
+       // 現在の敵一覧
+       this.currentEnemies = [];
+
+        // 戦闘結果
+        this.battleResult = null;
+    }
+
+
+    /* =========================
+       ゲーム開始
+    ========================= */
+
+    startGame() {
+
+         this.audioManager.playBGM("title");
+
+
+        this.gameState = "map";
+
+        this.uiManager.showMapScreen();
+    }
+
+/* =========================
+   ショップを開く
+========================= */
+
+openShop() {
+
+    if (this.gameState !== "map") {
+        return false;
+    }
+
+    this.gameState = "shop";
+
+    this.uiManager.showShopScreen();
+
+    return true;
+}
+
+
+/* =========================
+   ショップを閉じる
+========================= */
+
+closeShop() {
+
+    if (this.gameState !== "shop") {
+        return false;
+    }
+
+    this.gameState = "map";
+
+    this.uiManager.showMapScreen();
+
+    return true;
+}
+
+
+     /* =========================
+       ショップで商品を購入
+    ========================= */
+
+    buyShopItem(itemId) {
+
+        if (this.gameState !== "shop") {
+            return false;
+        }
+
+        // 商品を購入
+        const result = this.shopManager.buyItem(itemId);
+
+        // ショップ画面を更新
+        this.uiManager.updateShop(
+            this.player,
+            this.shopManager.getItems(),
+            result.message
+        );
+
+        return result;
+    }
+
+    /* =========================
+       マップ選択
+    ========================= */
+
+    selectMap(mapId) {
+
+        if (this.gameState !== "map") {
+            return false;
+        }
+
+        const success = this.mapManager.selectMap(mapId);
+
+        if (!success) {
+            return false;
+        }
+
+        return true;
+    }
+
+
+  /* =========================
+   戦闘開始
+========================= */
+
+startBattle() {
+
+    const map = this.mapManager.getCurrentMap();
+
+    if (!map) return false;
+
+    if (
+        this.gameState !== "map" &&
+        this.gameState !== "result"
+    ) {
+        return false;
+    }
+
+    // プレイヤーを全回復
+    this.player.fullRecover();
+
+    // 敵を2体生成
+    this.currentEnemies = this.createEnemies(map.id);
+
+    if (this.currentEnemies.length !== 2) {
+        console.error("敵を2体生成できませんでした");
+        return false;
+    }
+
+    // 戦闘システムを作成
+    this.battleSystem = new BattleSystem(
+        this.player,
+        this
+    );
+
+    // 戦闘開始
+    this.battleSystem.startBattle(
+        this.currentEnemies
+    );
+
+    this.gameState = "battle";
+
+    // 戦闘画面を表示
+    this.uiManager.showBattleScreen();
+
+    // マップに対応したBGM
+    const musicName = {
+        grassland: "grassland",
+        volcano: "desert",
+        snow: "snow",
+        castle: "castle"
+    };
+
+    this.audioManager.playBGM(musicName[map.id]);
+
+    // 背景を描画
+    this.battleRenderer.setBackground(map.id);
+
+    // 敵2体を描画
+    this.battleRenderer.drawEnemies(
+        this.currentEnemies
+    );
+
+    // マップ名を表示
+    this.uiManager.updateMapName(map.name);
+
+    // 戦闘画面を更新
+    this.updateBattleUI();
+
+    // 出現メッセージ
+    this.uiManager.updateBattleMessage(
+        `${this.currentEnemies[0].name}と${this.currentEnemies[1].name}が現れた！`
+    );
+
+    return true;
+}
+
+
+/* =========================
+   敵2体生成
+========================= */
+
+createEnemies(mapId) {
+
+    // コースごとの敵データ
+    const enemyData = {
+
+        grassland: [
+            {
+                id: "kinoko",
+                name: "キノコ",
+                hp: 100,
+                attack: 12,
+                defense: 5,
+                exp: 30,
+                gold: 20
+            },
+            {
+                id: "greenSlime",
+                name: "グリーンスライム",
+                hp: 150,
+                attack: 15,
+                defense: 5,
+                exp: 50,
+                gold: 30
+            }
+        ],
+
+        volcano: [
+            {
+                id: "mummy",
+                name: "マミー",
+                hp: 250,
+                attack: 25,
+                defense: 10,
+                exp: 100,
+                gold: 60
+            },
+            {
+                id: "golem",
+                name: "ゴーレム",
+                hp: 300,
+                attack: 30,
+                defense: 15,
+                exp: 120,
+                gold: 80
+            }
+        ],
+
+        snow: [
+            {
+                id: "yeti",
+                name: "イエティ",
+                hp: 350,
+                attack: 35,
+                defense: 15,
+                exp: 150,
+                gold: 100
+            },
+            {
+                id: "brown",
+                name: "ブラウンモンスター",
+                hp: 400,
+                attack: 38,
+                defense: 18,
+                exp: 180,
+                gold: 120
+            }
+        ],
+
+       castle: [
+    {
+        id: "daemon",
+        name: "デーモン",
+        hp: 500,
+        attack: 45,
+        defense: 20,
+        exp: 250,
+        gold: 150
+    },
+    {
+        id: "dragon",
+        name: "ドラゴン",
+        hp: 600,
+        attack: 50,
+        defense: 25,
+        exp: 350,
+        gold: 200
+    },
+    {
+        id: "darkKnight",
+        name: "ダークナイト",
+        hp: 420,
+        attack: 48,
+        defense: 22,
+        exp: 300,
+        gold: 180
+    },
+    {
+        id: "gargoyle",
+        name: "ガーゴイル",
+        hp: 470,
+        attack: 40,
+        defense: 18,
+        exp: 220,
+        gold: 130
+    }
+]
+    };
+
+
+// コースに対応した敵データを取得
+const enemies = enemyData[mapId];
+
+if (!enemies) {
+    console.error("敵データがありません:", mapId);
+    return [];
+}
+
+let selectedEnemies;
+
+// 暗黒の古城だけランダム抽選
+if (mapId === "castle") {
+
+    selectedEnemies = [];
+
+    for (let i = 0; i < 2; i++) {
+
+        const randomIndex = Math.floor(
+            Math.random() * enemies.length
+        );
+
+        selectedEnemies.push(
+            enemies[randomIndex]
+        );
+    }
+
+} else {
+
+    // それ以外のマップは固定
+    selectedEnemies = enemies;
+}
+
+   
+  
+// 敵を2体生成
+return selectedEnemies.map(data => {
+
+    // 敵を生成
+    const enemy = new Enemy(
+        data.id,
+        data.name,
+        data.hp,
+        0,
+        data.attack,
+        data.defense,
+        data.exp,
+        data.gold
+    );
+
+    // 色違いの出現率（5%）
+    const shinyRate = 0.05;
+
+    // 色違いかどうかを抽選
+    enemy.isShiny = Math.random() < shinyRate;
+
+
+// 色違いモンスター専用の名前
+const shinyNames = {
+    kinoko: "ポイズンマッシュ",
+    greenSlime: "クリムゾンスライム",
+    mummy: "カースドマミー",
+    golem: "アダマントゴーレム",
+    yeti: "ブリザードイエティ",
+    brown: "アースタイラント",
+    daemon: "カオスデーモン",
+    dragon: "インフェルノドラゴン",
+    darkKnight: "ダークロード",
+    gargoyle: "ストーンガーゴイル"
+};
+
+// 色違いなら名前を変更
+if (enemy.isShiny) {
+    enemy.name = shinyNames[enemy.id];
+
+   // 色違いゴーレムに鉄壁を設定
+if (enemy.id === "golem") {
+    enemy.hasIronWall = true;
+}
+
+    console.log(
+        `✨ ${enemy.name}が出現しました！`
+    );
+}
+   
+
+    // 抽選結果をコンソールに表示
+    if (enemy.isShiny) {
+
+        console.log(
+            `✨ 色違いの${enemy.name}が出現しました！`
+        );
+
+    }
+
+    return enemy;
+
+});
+
+}
+
+
+/* =========================
+   通常攻撃
+========================= */
+
+executeAttack(target) {
+
+    if (this.gameState !== "battle") {
+        return false;
+    }
+
+    const success = this.battleSystem.attack(target);
+
+    this.battleRenderer.drawEnemies(this.currentEnemies);
+    this.updateBattleUI();
+
+    return success;
+}
+
+
+    /* =========================
+       防御
+    ========================= */
+
+    executeDefend() {
+
+        if (this.gameState !== "battle") {
+            return false;
+        }
+
+        const success = this.battleSystem.defend();
+
+        this.updateBattleUI();
+
+        return success;
+    }
+
+
+    /* =========================
+       スキル使用
+    ========================= */
+
+  
+/* =========================
+   スキル使用
+========================= */
+
+executeSkill(skillId, targetId = null, enemyTarget = null) {
+
+    if (this.gameState !== "battle") {
+        return false;
+    }
+
+    const character =
+        this.battleSystem.getCurrentCharacter();
+
+    if (!character) {
+        return false;
+    }
+
+    const skill = this.skillSystem.getSkill(skillId);
+
+    if (!skill) {
+        return false;
+    }
+
+    let target = null;
+
+    // 攻撃スキルの場合
+    if (skill.type === "attack") {
+
+        // 選択された敵を対象にする
+        target = enemyTarget;
+
+        if (!target || !target.isAlive()) {
+            return false;
+        }
+
+    } else {
+
+        // 回復スキルの場合
+        target = this.player.getParty().find(
+            member => member.id === targetId
+        );
+
+        if (!target) {
+            target = character;
+        }
+    }
+
+    // スキル使用
+    const result = this.skillSystem.useSkill(
+        skillId,
+        character,
+        target
+    );
+
+    if (!result.success) {
+
+        this.uiManager.updateBattleMessage(
+            result.message
+        );
+
+        return false;
+    }
+
+    // 戦闘ログに追加
+    this.battleSystem.addLog(
+        result.message
+    );
+
+    // 攻撃スキルで敵を倒した場合
+    if (
+        skill.type === "attack" &&
+        !target.isAlive()
+    ) {
+
+        this.battleSystem.addLog(
+            `${target.name}を倒した！`
+        );
+    }
+
+    // 現在の攻撃対象を更新
+    this.battleSystem.updateCurrentEnemy();
+
+    // 敵の画像を更新
+    this.battleRenderer.drawEnemies(
+        this.currentEnemies
+    );
+
+    // 勝敗判定
+    if (!this.battleSystem.checkBattleEnd()) {
+
+        // 次のキャラクターへ
+        this.battleSystem.nextCharacter();
+    }
+
+    // 戦闘画面を更新
+    this.updateBattleUI();
+
+    return true;
+}
+
+
+    /* =========================
+       戦闘終了時の処理
+    ========================= */
+
+    onBattleEnd(result) {
+
+        if (this.gameState !== "battle") {
+            return;
+        }
+
+        this.gameState = "result";
+
+        this.battleResult = result;
+
+        const map = this.mapManager.getCurrentMap();
+
+        // 勝利
+        if (result === "victory") {
+
+            this.mapManager.clearCurrentMap();
+
+           // 勝利BGMを再生
+   　　　　 this.audioManager.playBGM("victory", false);
+
+            this.uiManager.updateBattleMessage(
+                "VICTORY!"
+            );
+
+        }
+
+        // 敗北
+        else {
+
+            // 敗北BGMを再生
+    　　　　this.audioManager.playBGM("defeat", false);
+
+            this.uiManager.updateBattleMessage(
+                "GAME OVER"
+            );
+        }
+
+        // 結果画面を表示
+        this.uiManager.showResultScreen();
+
+        this.uiManager.updateResult(
+            result,
+            map ? map.name : ""
+        );
+    }
+
+
+    /* =========================
+       次のマップへ
+    ========================= */
+
+    goToNextMap() {
+
+        if (
+            this.gameState !== "result" ||
+            this.battleResult !== "victory"
+        ) {
+            return false;
+        }
+
+        const nextMap = this.mapManager.getNextMap();
+
+        if (!nextMap) {
+
+            this.uiManager.updateResult(
+                "victory",
+                "すべての冒険"
+            );
+
+            return false;
+        }
+
+        this.mapManager.selectMap(nextMap.id);
+
+        this.startBattle();
+
+        return true;
+    }
+
+
+    /* =========================
+       マップ選択画面へ戻る
+    ========================= */
+
+    returnToMap() {
+
+        if (this.gameState !== "result") {
+            return;
+        }
+
+        this.battleSystem = null;
+
+       this.currentEnemies = [];
+
+        this.gameState = "map";
+
+        this.uiManager.showMapScreen();
+    }
+
+
+    /* =========================
+       タイトル画面へ戻る
+    ========================= */
+
+    returnToTitle() {
+
+        this.gameState = "title";
+
+        this.battleSystem = null;
+
+        this.currentEnemies = [];
+
+        this.battleResult = null;
+
+        this.player = new Player();
+
+       this.shopManager = new ShopManager(this.player);
+
+        this.mapManager = new MapManager();
+
+        this.uiManager.showTitleScreen();
+    }
+
+
+    /* =========================
+       戦闘画面更新
+    ========================= */
+
+    updateBattleUI() {
+
+        if (!this.battleSystem) {
+            return;
+        }
+
+        this.uiManager.updateBattleUI(
+            this.battleSystem,
+            this.player
+        );
+    }
+
+
+  /* =========================
+   ゲーム情報取得
+========================= */
+
+getGameStatus() {
+
+    return {
+
+        gameState: this.gameState,
+
+        player: this.player.getStatus(),
+
+        currentMap:
+            this.mapManager.getCurrentMap(),
+
+        // 現在の敵一覧
+        enemies: this.currentEnemies.map(enemy =>
+            enemy.getEnemyStatus()
+        ),
+
+        battleResult: this.battleResult
+    };
+}
+
+   
+}
+
