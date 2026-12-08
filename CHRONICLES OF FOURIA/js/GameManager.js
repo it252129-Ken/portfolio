@@ -252,6 +252,33 @@ createEnemies(mapId) {
                 defense: 5,
                 exp: 50,
                 gold: 30
+            },
+           {
+                id: "hana",
+                name: "フラワーモンスター",
+                hp: 130,
+                attack: 16,
+                defense: 7,
+                exp: 40,
+                gold: 25
+            },
+            {
+                id: "treant",
+                name: "トレント",
+                hp: 220,
+                attack: 22,
+                defense: 14,
+                exp: 75,
+                gold: 45
+            },
+            {
+                id: "troll",
+                name: "トロール",
+                hp: 300,
+                attack: 30,
+                defense: 12,
+                exp: 110,
+                gold: 70
             }
         ],
 
@@ -273,7 +300,26 @@ createEnemies(mapId) {
                 defense: 15,
                 exp: 120,
                 gold: 80
+            },
+            {
+                id: "zombie",
+                name: "ゾンビ",
+                hp: 280,
+                attack: 27,
+                defense: 12,
+                exp: 100,
+                gold: 60
+            },
+            {
+                id: "skeleton",
+                name: "スケルトン",
+                hp: 250,
+                attack: 32,
+                defense: 9,
+                exp: 110,
+                gold: 65
             }
+
         ],
 
         snow: [
@@ -294,7 +340,35 @@ createEnemies(mapId) {
                 defense: 18,
                 exp: 180,
                 gold: 120
+            },
+            {
+                id: "kaeru",
+                name: "キングフロッグ",
+                hp: 380,
+                attack: 35,
+                defense: 18,
+                exp: 160,
+                gold: 100
+            },
+            {
+                id: "crystalDragon",
+                name: "クリスタルドラゴン",
+                hp: 500,
+                attack: 48,
+                defense: 25,
+                exp: 300,
+                gold: 180
+            },
+            {
+                id: "lamia",
+                name: "ラミア",
+                hp: 450,
+                attack: 42,
+                defense: 16,
+                exp: 220,
+                gold: 130
             }
+
         ],
 
        castle: [
@@ -333,7 +407,35 @@ createEnemies(mapId) {
         defense: 18,
         exp: 220,
         gold: 130
+    },
+    {
+        id: "shinigami",
+        name: "死神",
+        hp: 650,
+        attack: 55,
+        defense: 22,
+        exp: 350,
+        gold: 220
+    },
+    {
+        id: "medusa",
+        name: "メデューサ",
+        hp: 550,
+        attack: 48,
+        defense: 25,
+        exp: 300,
+        gold: 180
+    },
+    {
+        id: "mimic",
+        name: "ミミック",
+        hp: 500,
+        attack: 45,
+        defense: 30,
+        exp: 280,
+        gold: 250
     }
+
 ]
     };
 
