@@ -448,29 +448,29 @@ if (!enemies) {
     return [];
 }
 
-let selectedEnemies;
 
-// 暗黒の古城だけランダム抽選
-if (mapId === "castle") {
+// マップ内の敵からランダムに2体選択
+const shuffledEnemies = [...enemies];
 
-    selectedEnemies = [];
+// 敵の順番をランダムに入れ替える
+for (let i = shuffledEnemies.length - 1; i > 0; i--) {
 
-    for (let i = 0; i < 2; i++) {
+    const randomIndex = Math.floor(
+        Math.random() * (i + 1)
+    );
 
-        const randomIndex = Math.floor(
-            Math.random() * enemies.length
-        );
-
-        selectedEnemies.push(
-            enemies[randomIndex]
-        );
-    }
-
-} else {
-
-    // それ以外のマップは固定
-    selectedEnemies = enemies;
+    [
+        shuffledEnemies[i],
+        shuffledEnemies[randomIndex]
+    ] = [
+        shuffledEnemies[randomIndex],
+        shuffledEnemies[i]
+    ];
 }
+
+// 重複なしで2体選択
+const selectedEnemies = shuffledEnemies.slice(0, 2);
+
 
    
   
