@@ -497,6 +497,7 @@ return selectedEnemies.map(data => {
 
 
 // 色違いモンスター専用の名前
+
 const shinyNames = {
     kinoko: "ポイズンマッシュ",
     greenSlime: "クリムゾンスライム",
@@ -507,8 +508,22 @@ const shinyNames = {
     daemon: "カオスデーモン",
     dragon: "インフェルノドラゴン",
     darkKnight: "ダークロード",
-    gargoyle: "ストーンガーゴイル"
+    gargoyle: "ストーンガーゴイル",
+
+    // 新しいモンスター
+    hana: "ブラッディフラワー",
+    treant: "エンシェントトレント",
+    troll: "バーサーカートロール",
+    zombie: "デッドゾンビ",
+    skeleton: "デススケルトン",
+    kaeru: "ポイズンキングフロッグ",
+    crystalDragon: "ダイヤモンドドラゴン",
+    lamia: "ダークラミア",
+    shinigami: "冥界の死神",
+    medusa: "ゴルゴン",
+    mimic: "ゴールデンミミック"
 };
+
 
 // 色違いなら名前を変更
 if (enemy.isShiny) {
