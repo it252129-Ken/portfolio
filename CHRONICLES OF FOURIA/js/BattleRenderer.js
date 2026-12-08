@@ -88,7 +88,7 @@ this.enemyImages = {
     skeleton: "Resource/Monsters/skeleton.png",
 
     // 氷結の雪山
-    kaeru: "Resource/Monsters/kaeru.png",
+    kaeru: "Resource/Monsters/kaeru .png",
     crystalDragon: "Resource/Monsters/CrystalDoragon.png",
     lamia: "Resource/Monsters/lamia.png",
 
