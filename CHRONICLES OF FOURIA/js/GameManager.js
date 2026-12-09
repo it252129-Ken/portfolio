@@ -52,6 +52,53 @@ this.shopManager = new ShopManager(this.player);
 
         // 戦闘結果
         this.battleResult = null;
+
+       
+// ボス専用データ
+this.bossData = {
+
+    grassland: {
+        id: "ancientTree",
+        name: "やる気なしドラゴン",
+        hp: 800,
+        attack: 45,
+        defense: 20,
+        exp: 500,
+        gold: 300
+    },
+
+    volcano: {
+        id: "infernoLord",
+        name: "遺跡の主",
+        hp: 1000,
+        attack: 55,
+        defense: 25,
+        exp: 700,
+        gold: 450
+    },
+
+    snow: {
+        id: "iceEmperor",
+        name: "ホワイトゴースト",
+        hp: 1200,
+        attack: 65,
+        defense: 30,
+        exp: 900,
+        gold: 600
+    },
+
+    castle: {
+        id: "fortis",
+        name: "魔王ディオス",
+        hp: 1600,
+        attack: 80,
+        defense: 35,
+        exp: 1500,
+        gold: 1000
+    }
+
+};
+
     }
 
 
