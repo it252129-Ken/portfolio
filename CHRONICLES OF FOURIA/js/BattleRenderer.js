@@ -125,7 +125,7 @@ this.enemyShinyImages = {
 
     // 灼熱の火山
     zombie: "Resource/Monsters/zombie2.png",
-    skeleton: "Resource/Monsters/skeleton2.png",
+    skeleton: "Resource/Monsters/skeleton1.png",
 
     // 氷結の雪山
     kaeru: "Resource/Monsters/kaeru2.png",
