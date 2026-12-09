@@ -208,9 +208,6 @@ Object.entries(this.enemyShinyImages).forEach(([key, path]) => {
 
     }
 
-          
-
-
   loadImage(name, path) {
 
     const image = new Image();
