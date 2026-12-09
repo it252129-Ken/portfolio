@@ -58,7 +58,7 @@ this.shopManager = new ShopManager(this.player);
 this.bossData = {
 
     grassland: {
-        id: "ancientTree",
+        id: "grassDragon",
         name: "グラスドラゴン",
         hp: 800,
         attack: 45,
@@ -68,7 +68,7 @@ this.bossData = {
     },
 
     volcano: {
-        id: "infernoLord",
+        id: "ruinsMaster",
         name: "遺跡の主",
         hp: 1000,
         attack: 55,
@@ -78,7 +78,7 @@ this.bossData = {
     },
 
     snow: {
-        id: "iceEmperor",
+        id: "whiteGhost",
         name: "ホワイトゴースト",
         hp: 1200,
         attack: 65,
@@ -88,7 +88,7 @@ this.bossData = {
     },
 
     castle: {
-        id: "fortis",
+        id: "dios",
         name: "魔王ディオス",
         hp: 1600,
         attack: 80,
@@ -215,13 +215,50 @@ startBattle() {
     // プレイヤーを全回復
     this.player.fullRecover();
 
-    // 敵を2体生成
+    // ボス出現率（10%）
+const bossSpawnRate = 0.10;
+
+// ボスが出現するか抽選
+const isBossEncounter = Math.random() < bossSpawnRate;
+
+if (isBossEncounter) {
+
+    // 現在のマップに対応するボスデータ
+    const boss = this.bossData[map.id];
+
+    if (!boss) {
+        console.error("ボスデータがありません:", map.id);
+        return false;
+    }
+
+    // ボスを1体だけ生成
+    const bossEnemy = new Enemy(
+        boss.id,
+        boss.name,
+        boss.hp,
+        0,
+        boss.attack,
+        boss.defense,
+        boss.exp,
+        boss.gold
+    );
+
+    bossEnemy.isBoss = true;
+
+    this.currentEnemies = [bossEnemy];
+
+    console.log(`BOSS ENCOUNTER! ${boss.name}`);
+
+} else {
+
+    // 通常モンスターを2体生成
     this.currentEnemies = this.createEnemies(map.id);
 
     if (this.currentEnemies.length !== 2) {
         console.error("敵を2体生成できませんでした");
         return false;
     }
+}
 
     // 戦闘システムを作成
     this.battleSystem = new BattleSystem(
@@ -264,9 +301,21 @@ startBattle() {
     this.updateBattleUI();
 
     // 出現メッセージ
+if (this.currentEnemies[0].isBoss) {
+
+    // ボス出現
+    this.uiManager.updateBattleMessage(
+        `ボス「${this.currentEnemies[0].name}」が現れた！`
+    );
+
+} else {
+
+    // 通常モンスター出現
     this.uiManager.updateBattleMessage(
         `${this.currentEnemies[0].name}と${this.currentEnemies[1].name}が現れた！`
     );
+
+}
 
     return true;
 }
