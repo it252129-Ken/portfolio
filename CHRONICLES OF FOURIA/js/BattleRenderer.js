@@ -372,7 +372,13 @@ const image = this.images[imageKey];
             return;
         }
 
-        const position = positions[index];
+        // ボスが1体の場合は中央に表示
+const position = enemies.length === 1
+    ? {
+        x: (this.width - width) / 2,
+        y: this.height - height - 90
+    }
+    : positions[index];
 
         if (!position) return;
 
