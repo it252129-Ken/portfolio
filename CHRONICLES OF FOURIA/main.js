@@ -564,9 +564,10 @@ function useSkillFromMenu() {
    結果画面のボタン
 ========================= */
 
+
 function setupResultButtons() {
 
-    // マップ選択・次のマップへ
+    // マップ選択画面へ戻るボタン
     const mapButton = document.getElementById(
         "result-map-button"
     );
@@ -575,41 +576,13 @@ function setupResultButtons() {
 
         mapButton.addEventListener("click", () => {
 
-            // 勝利した場合は次のマップへ
-            if (
-                gameManager.battleResult === "victory"
-            ) {
+            // 勝利・敗北に関係なくマップ選択画面へ戻る
+            gameManager.returnToMap();
 
-                const moved = gameManager.goToNextMap();
-
-                // 最後のマップをクリアした場合
-                if (!moved) {
-
-                    gameManager.returnToMap();
-                }
-
-            } else {
-
-                // 敗北した場合はマップ選択に戻る
-                gameManager.returnToMap();
-            }
-        });
-    }
-
-
-    // タイトルへ戻る
-    const titleButton = document.getElementById(
-        "result-title-button"
-    );
-
-    if (titleButton) {
-
-        titleButton.addEventListener("click", () => {
-
-            gameManager.returnToTitle();
         });
     }
 }
+
 
 
 /* =========================
