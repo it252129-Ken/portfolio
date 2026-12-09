@@ -36,10 +36,10 @@ this.shopManager = new ShopManager(this.player);
         this.uiManager = new UIManager();
 
        // 音楽管理
-　　　　this.audioManager = new AudioManager();
+       this.audioManager = new AudioManager();
 
        // 戦闘画面描画管理
-　　　　this.battleRenderer = new BattleRenderer();
+       this.battleRenderer = new BattleRenderer();
 
         // スキル管理
         this.skillSystem = new SkillSystem();
@@ -817,7 +817,7 @@ executeSkill(skillId, targetId = null, enemyTarget = null) {
             this.mapManager.clearCurrentMap();
 
            // 勝利BGMを再生
-   　　　　 this.audioManager.playBGM("victory", false);
+           this.audioManager.playBGM("victory", false);
 
             this.uiManager.updateBattleMessage(
                 "VICTORY!"
