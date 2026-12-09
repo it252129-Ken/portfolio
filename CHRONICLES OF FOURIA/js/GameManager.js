@@ -216,7 +216,7 @@ startBattle() {
     this.player.fullRecover();
 
     // ボス出現率（10%）
-const bossSpawnRate = 0.10;
+const bossSpawnRate = 1.00;
 
 // ボスが出現するか抽選
 const isBossEncounter = Math.random() < bossSpawnRate;
