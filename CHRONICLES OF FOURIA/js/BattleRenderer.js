@@ -95,7 +95,7 @@ this.enemyImages = {
     // 暗黒の古城
     shinigami: "Resource/Monsters/shinigami.png",
     medusa: "Resource/Monsters/medusa.png",
-    mimic: "Resource/Monsters/mimic.png"
+    mimic: "Resource/Monsters/mimic.png",
 
     // ボスモンスター
     grassDragon: "Resource/Monsters/grassDragon.png",
