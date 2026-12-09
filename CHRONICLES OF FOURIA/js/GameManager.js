@@ -59,7 +59,7 @@ this.bossData = {
 
     grassland: {
         id: "ancientTree",
-        name: "やる気なしドラゴン",
+        name: "グラスドラゴン",
         hp: 800,
         attack: 45,
         defense: 20,
