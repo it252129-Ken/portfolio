@@ -98,7 +98,7 @@ this.enemyImages = {
     mimic: "Resource/Monsters/mimic.png",
 
     // ボスモンスター
-    Grassdragon: "Resource/Monsters/Grassdragon.png",
+    grassdragon: "Resource/Monsters/Grassdragon.png",
     ruinsMaster: "Resource/Monsters/ruinsMaster.png",
     whiteGhost: "Resource/Monsters/whiteGhost.png",
     dios: "Resource/Monsters/dios.png"
