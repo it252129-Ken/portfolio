@@ -37,7 +37,13 @@ export default class Enemy extends Character {
         this.isEnemy = true;
 
        // 鉄壁能力
-this.hasIronWall = false;
+       this.hasIronWall = false;
+
+       // ボス専用情報
+       this.isBoss = false;
+
+       // ボス専用技
+       this.bossSkills = [];
 
     }
 
