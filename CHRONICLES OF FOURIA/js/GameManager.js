@@ -58,7 +58,7 @@ this.shopManager = new ShopManager(this.player);
 this.bossData = {
 
     grassland: {
-        id: "grassDragon",
+        id: "grassdragon",
         name: "グラスドラゴン",
         hp: 800,
         attack: 45,
