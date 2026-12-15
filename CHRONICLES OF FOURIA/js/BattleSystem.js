@@ -627,6 +627,9 @@ useBossSkill(enemy) {
             return true;
         }
     }
+       // 専用技を使わない場合は通常攻撃
+       return false;
+    }
 
 /* =========================
    グラスドラゴン専用技
@@ -811,9 +814,7 @@ diosBreath(enemy) {
 
    
 
-    // 専用技を使わない場合は通常攻撃
-    return false;
-}
+
 
 
 
