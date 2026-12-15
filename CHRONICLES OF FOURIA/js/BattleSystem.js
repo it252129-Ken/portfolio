@@ -403,14 +403,30 @@ aliveEnemies.forEach(enemy => {
 
     if (targets.length === 0) return;
 
-    // ボスなら専用技を抽選
+   
+// ボスなら専用技を使用
 if (enemy.isBoss) {
+
+    // 魔王ディオスのHPが10％以下なら終焉の審判
+    if (
+        enemy.id === "dios" &&
+        enemy.hp <= enemy.maxHp * 0.1 &&
+        !enemy.hasUsedFinalJudgment
+    ) {
+
+        this.diosFinalJudgment(enemy);
+
+        return;
+    }
+
+    // 通常のボス専用技を抽選
     const usedSkill = this.useBossSkill(enemy);
 
     if (usedSkill) {
         return;
     }
 }
+
 
 // 色違いモンスターなら専用技を使う可能性がある
 if (
@@ -911,7 +927,43 @@ diosSummon(enemy) {
     );
 }
 
-   
+
+
+
+/* =========================
+   魔王ディオス：終焉の審判
+========================= */
+
+diosFinalJudgment(enemy) {
+
+    // 生存しているパーティーメンバー
+    const targets = this.player.getAliveParty();
+
+    if (targets.length === 0) return;
+
+    // ランダムに1人選択
+    const target = targets[
+        Math.floor(Math.random() * targets.length)
+    ];
+
+    // 999ダメージ
+    target.hp = Math.max(
+        0,
+        target.hp - 999
+    );
+
+    // 発動済みにする
+    enemy.hasUsedFinalJudgment = true;
+
+    this.addLog(
+        `${enemy.name}の終焉の審判！！`
+    );
+
+    this.addLog(
+        `${target.name}は999ダメージを受けた！！`
+    );
+}
+
 
        /* =========================
        色違い専用技
