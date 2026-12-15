@@ -28,9 +28,13 @@ export default class Character {
         this.isDefending = false;
 
        // 呪い状態
-this.isCursed = false;
-this.curseTurns = 0;
-this.originalAttack = attack;
+       this.isCursed = false;
+       this.curseTurns = 0;
+       this.originalAttack = attack;
+
+       // 行動不能状態
+      this.isUnableToAct = false;
+      this.unableToActTurns = 0;
 
     }
 
@@ -199,8 +203,39 @@ this.originalAttack = attack;
 
             this.attack = this.originalAttack;
         }
-    }   
+    }
 
+   /* =========================
+   行動不能状態
+========================= */
+
+// 行動不能にする
+applyUnableToAct(turns) {
+
+    if (!this.isAlive()) return;
+
+    // すでに行動不能なら重複させない
+    if (this.isUnableToAct) return;
+
+    this.isUnableToAct = true;
+    this.unableToActTurns = turns;
+}
+
+
+// 行動不能のターン経過
+updateUnableToAct() {
+
+    if (!this.isUnableToAct) return;
+
+    this.unableToActTurns--;
+
+    // ターン数が0になったら解除
+    if (this.unableToActTurns <= 0) {
+
+        this.isUnableToAct = false;
+        this.unableToActTurns = 0;
+    }
+}
 
     /* =========================
        HP・MP完全回復
