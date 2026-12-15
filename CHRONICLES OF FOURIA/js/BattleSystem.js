@@ -826,11 +826,6 @@ diosBreath(enemy) {
 diosSummon(enemy) {
 
 
-   // 召喚された敵を画面に再描画
-if (this.gameManager?.battleRenderer) {
-    this.gameManager.battleRenderer.drawEnemies(this.enemies);
-}
-
     // 敵がすでに3体いる場合は召喚できない
     if (this.enemies.length >= 3) {
 
@@ -927,6 +922,11 @@ if (this.gameManager?.battleRenderer) {
 
     // 敵一覧に追加
     this.enemies.push(summon);
+
+   // 召喚された敵を画面に再描画
+if (this.gameManager?.battleRenderer) {
+    this.gameManager.battleRenderer.drawEnemies(this.enemies);
+}
 
     this.addLog(
         `${enemy.name}の仲間呼び！ ${summon.name}が現れた！`
