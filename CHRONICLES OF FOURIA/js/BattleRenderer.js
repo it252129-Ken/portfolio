@@ -336,8 +336,32 @@ drawEnemies(enemies) {
     const width = 180;
     const height = 180;
 
-    // 敵の表示位置
-    const positions = [
+    
+// 敵の表示位置
+let positions;
+
+// 敵が3体の場合
+if (enemies.length >= 3) {
+
+    positions = [
+        {
+            x: this.width - 775,
+            y: this.height - height - 90
+        },
+        {
+            x: this.width - 525,
+            y: this.height - height - 90
+        },
+        {
+            x: this.width - 275,
+            y: this.height - height - 90
+        }
+    ];
+
+} else {
+
+    // 敵が2体の場合は従来の位置
+    positions = [
         {
             x: this.width - 650,
             y: this.height - height - 90
@@ -347,6 +371,8 @@ drawEnemies(enemies) {
             y: this.height - height - 90
         }
     ];
+}
+
 
     enemies.forEach((enemy, index) => {
 
