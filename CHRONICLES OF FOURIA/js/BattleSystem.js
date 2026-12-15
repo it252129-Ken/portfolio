@@ -100,18 +100,87 @@ export default class BattleSystem {
     }
 
 
-    /* =========================
-       行動順を進める
-    ========================= */
+   /* =========================
+   行動順を進める
+========================= */
 
-    nextCharacter() {
+nextCharacter() {
 
-        const party = this.player.getParty();
+    if (this.isBattleOver) return;
 
-        if (party.length === 0) return;
+    const party = this.player.getParty();
 
-        this.currentCharacterIndex++;
+    if (party.length === 0) return;
 
+    this.currentCharacterIndex++;
+
+    // パーティー最後のキャラクターまで行動した場合
+    if (this.currentCharacterIndex >= party.length) {
+
+        this.currentCharacterIndex = 0;
+
+        // 敵のターン
+        this.enemyTurn();
+
+        if (this.checkBattleEnd()) return;
+    }
+
+    // 次のキャラクターを確認
+    this.skipDeadCharacters();
+}
+
+
+   /* =========================
+   行動不能・戦闘不能キャラクターをスキップ
+========================= */
+
+skipDeadCharacters() {
+
+    const party = this.player.getParty();
+
+    if (party.length === 0) return;
+
+    let count = 0;
+
+    while (count < party.length) {
+
+        const character = party[this.currentCharacterIndex];
+
+        // 戦闘不能ならスキップ
+        if (!character.isAlive()) {
+
+            this.currentCharacterIndex++;
+
+        }
+
+        // 行動不能ならターンを消費
+        else if (character.isUnableToAct) {
+
+            this.addLog(
+                `${character.name}は行動できない！`
+            );
+
+            character.updateUnableToAct();
+
+            // 行動不能が解除された場合
+            if (!character.isUnableToAct) {
+
+                this.addLog(
+                    `${character.name}は再び行動できるようになった！`
+                );
+            }
+
+            this.currentCharacterIndex++;
+
+        }
+
+        // 行動できるキャラクターが見つかった
+        else {
+
+            break;
+        }
+
+        // 次のキャラクターへ
         if (this.currentCharacterIndex >= party.length) {
 
             this.currentCharacterIndex = 0;
@@ -121,42 +190,11 @@ export default class BattleSystem {
             if (this.checkBattleEnd()) return;
         }
 
-        this.skipDeadCharacters();
+        count++;
     }
 
-
-    /* =========================
-       戦闘不能キャラクターをスキップ
-    ========================= */
-
-    skipDeadCharacters() {
-
-        const party = this.player.getParty();
-
-        let count = 0;
-
-        while (
-            party.length > 0 &&
-            !party[this.currentCharacterIndex].isAlive() &&
-            count < party.length
-        ) {
-
-            this.currentCharacterIndex++;
-
-            if (this.currentCharacterIndex >= party.length) {
-
-                this.currentCharacterIndex = 0;
-
-                this.enemyTurn();
-
-                if (this.checkBattleEnd()) return;
-            }
-
-            count++;
-        }
-
-        this.checkBattleEnd();
-    }
+    this.checkBattleEnd();
+}
 
 
    
