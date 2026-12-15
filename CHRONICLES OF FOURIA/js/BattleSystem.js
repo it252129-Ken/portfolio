@@ -401,14 +401,23 @@ aliveEnemies.forEach(enemy => {
 
     if (targets.length === 0) return;
 
-    // 色違いモンスターなら専用技を使う可能性がある
-    if (
-        enemy.isShiny &&
-        Math.random() < 0.3
-    ) {
-        this.useShinySkill(enemy);
+    // ボスなら専用技を抽選
+if (enemy.isBoss) {
+    const usedSkill = this.useBossSkill(enemy);
+
+    if (usedSkill) {
         return;
     }
+}
+
+// 色違いモンスターなら専用技を使う可能性がある
+if (
+    enemy.isShiny &&
+    Math.random() < 0.3
+) {
+    this.useShinySkill(enemy);
+    return;
+}
 
     // 通常攻撃
     const target = targets[
@@ -551,6 +560,76 @@ aliveEnemies.forEach(enemy => {
                 this.getBattleLog()
         };
     }
+
+
+   /* =========================
+   ボス専用技
+========================= */
+
+useBossSkill(enemy) {
+
+    const random = Math.random();
+
+    // グラスドラゴン
+    if (enemy.id === "grassdragon") {
+
+        if (random < 0.3) {
+            this.grassDragonRoar(enemy);
+            return true;
+        }
+
+        if (random < 0.5) {
+            this.grassDragonHeal(enemy);
+            return true;
+        }
+    }
+
+    // 遺跡の主
+    if (enemy.id === "ruinsMaster") {
+
+        if (random < 0.25) {
+            this.ruinsLaser(enemy);
+            return true;
+        }
+
+        if (random < 0.5) {
+            this.ruinsPress(enemy);
+            return true;
+        }
+    }
+
+    // ホワイトゴースト
+    if (enemy.id === "whiteGhost") {
+
+        if (random < 0.25) {
+            this.whiteGhostHollow(enemy);
+            return true;
+        }
+
+        if (random < 0.5) {
+            this.whiteGhostCold(enemy);
+            return true;
+        }
+    }
+
+    // 魔王ディオス
+    if (enemy.id === "dios") {
+
+        if (random < 0.2) {
+            this.diosSummon(enemy);
+            return true;
+        }
+
+        if (random < 0.5) {
+            this.diosBreath(enemy);
+            return true;
+        }
+    }
+
+    // 専用技を使わない場合は通常攻撃
+    return false;
+}
+
 
 
        /* =========================
@@ -778,14 +857,4 @@ aliveEnemies.forEach(enemy => {
     }
 
 
-
-
-
-
-
-
-
-
-
-   
 }
