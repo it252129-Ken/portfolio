@@ -825,6 +825,12 @@ diosBreath(enemy) {
 // 仲間呼び：暗黒の古城のモンスターを1体召喚
 diosSummon(enemy) {
 
+
+   // 召喚された敵を画面に再描画
+if (this.gameManager?.battleRenderer) {
+    this.gameManager.battleRenderer.drawEnemies(this.enemies);
+}
+
     // 敵がすでに3体いる場合は召喚できない
     if (this.enemies.length >= 3) {
 
