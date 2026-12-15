@@ -45,6 +45,9 @@ export default class Enemy extends Character {
        // ボス専用技
        this.bossSkills = [];
 
+       // 終焉の審判を使用したか
+      this.hasUsedFinalJudgment = false;
+
     }
 
 
