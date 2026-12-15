@@ -4,6 +4,8 @@
    戦闘管理クラス
 ========================= */
 
+import Enemy from "./Enemy.js";
+
 export default class BattleSystem {
 
     constructor(player, gameManager) {
@@ -625,6 +627,189 @@ useBossSkill(enemy) {
             return true;
         }
     }
+
+/* =========================
+   グラスドラゴン専用技
+========================= */
+
+// 大地の咆哮：全員に20ダメージ
+grassDragonRoar(enemy) {
+
+    const targets = this.player.getAliveParty();
+
+    this.addLog(
+        `${enemy.name}の大地の咆哮！`
+    );
+
+    targets.forEach(target => {
+
+        const damage = target.takeDamage(20);
+
+        this.addLog(
+            `${target.name}は${damage}ダメージを受けた！`
+        );
+
+    });
+}
+
+
+// 大樹の再生：自身のHPを30回復
+grassDragonHeal(enemy) {
+
+    const healed = enemy.heal(30);
+
+    this.addLog(
+        `${enemy.name}の大樹の再生！ HPが${healed}回復した！`
+    );
+
+}
+
+
+/* =========================
+   遺跡の主専用技
+========================= */
+
+// 熱光線：ランダムな1人に50ダメージ
+ruinsLaser(enemy) {
+
+    const targets = this.player.getAliveParty();
+
+    if (targets.length === 0) return;
+
+    const target = targets[
+        Math.floor(Math.random() * targets.length)
+    ];
+
+    const damage = target.takeDamage(50);
+
+    this.addLog(
+        `${enemy.name}の熱光線！`
+    );
+
+    this.addLog(
+        `${target.name}は${damage}ダメージを受けた！`
+    );
+
+}
+
+
+// プレス：全員に20ダメージ
+ruinsPress(enemy) {
+
+    const targets = this.player.getAliveParty();
+
+    this.addLog(
+        `${enemy.name}のプレス！`
+    );
+
+    targets.forEach(target => {
+
+        const damage = target.takeDamage(20);
+
+        this.addLog(
+            `${target.name}は${damage}ダメージを受けた！`
+        );
+
+    });
+
+}
+
+
+
+
+/* =========================
+   ホワイトゴースト専用技
+========================= */
+
+// ホロウ：ランダムな1人を2ターン行動不能にする
+whiteGhostHollow(enemy) {
+
+    const targets = this.player.getAliveParty();
+
+    // すでに行動不能のキャラクターは対象から除外
+    const availableTargets = targets.filter(
+        target => !target.isUnableToAct
+    );
+
+    if (availableTargets.length === 0) return;
+
+    const target = availableTargets[
+        Math.floor(Math.random() * availableTargets.length)
+    ];
+
+    target.applyUnableToAct(2);
+
+    this.addLog(
+        `${enemy.name}のホロウ！`
+    );
+
+    this.addLog(
+        `${target.name}は2ターンの間、行動できなくなった！`
+    );
+
+}
+
+
+// 絶対冷気：全員に20ダメージ
+whiteGhostCold(enemy) {
+
+    const targets = this.player.getAliveParty();
+
+    this.addLog(
+        `${enemy.name}の絶対冷気！`
+    );
+
+    targets.forEach(target => {
+
+        const damage = target.takeDamage(20);
+
+        this.addLog(
+            `${target.name}は${damage}ダメージを受けた！`
+        );
+
+    });
+
+}
+
+
+
+/* =========================
+   魔王ディオス専用技
+========================= */
+
+// ブレス：全員に50ダメージ
+diosBreath(enemy) {
+
+    const targets = this.player.getAliveParty();
+
+    this.addLog(
+        `${enemy.name}のブレス！`
+    );
+
+    targets.forEach(target => {
+
+        const damage = target.takeDamage(50);
+
+        this.addLog(
+            `${target.name}は${damage}ダメージを受けた！`
+        );
+
+    });
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+   
 
     // 専用技を使わない場合は通常攻撃
     return false;
