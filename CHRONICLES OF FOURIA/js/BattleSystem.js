@@ -802,21 +802,116 @@ diosBreath(enemy) {
 }
 
 
+/* =========================
+   魔王ディオス専用技
+========================= */
 
+// 仲間呼び：暗黒の古城のモンスターを1体召喚
+diosSummon(enemy) {
 
+    // 敵がすでに3体いる場合は召喚できない
+    if (this.enemies.length >= 3) {
 
+        this.addLog(
+            `${enemy.name}は仲間を呼ぼうとしたが、これ以上召喚できない！`
+        );
 
+        return;
+    }
 
+    // 召喚候補
+    const summonData = [
+        {
+            id: "daemon",
+            name: "デーモン",
+            hp: 500,
+            attack: 45,
+            defense: 20,
+            exp: 250,
+            gold: 150
+        },
+        {
+            id: "dragon",
+            name: "ドラゴン",
+            hp: 600,
+            attack: 50,
+            defense: 25,
+            exp: 350,
+            gold: 200
+        },
+        {
+            id: "darkKnight",
+            name: "ダークナイト",
+            hp: 420,
+            attack: 48,
+            defense: 22,
+            exp: 300,
+            gold: 180
+        },
+        {
+            id: "gargoyle",
+            name: "ガーゴイル",
+            hp: 470,
+            attack: 40,
+            defense: 18,
+            exp: 220,
+            gold: 130
+        },
+        {
+            id: "shinigami",
+            name: "死神",
+            hp: 650,
+            attack: 55,
+            defense: 22,
+            exp: 350,
+            gold: 220
+        },
+        {
+            id: "medusa",
+            name: "メデューサ",
+            hp: 550,
+            attack: 48,
+            defense: 25,
+            exp: 300,
+            gold: 180
+        },
+        {
+            id: "mimic",
+            name: "ミミック",
+            hp: 500,
+            attack: 45,
+            defense: 30,
+            exp: 280,
+            gold: 250
+        }
+    ];
 
+    // ランダムに1体選択
+    const data = summonData[
+        Math.floor(Math.random() * summonData.length)
+    ];
 
+    // 敵を生成
+    const summon = new Enemy(
+        data.id,
+        data.name,
+        data.hp,
+        0,
+        data.attack,
+        data.defense,
+        data.exp,
+        data.gold
+    );
 
+    // 敵一覧に追加
+    this.enemies.push(summon);
 
+    this.addLog(
+        `${enemy.name}の仲間呼び！ ${summon.name}が現れた！`
+    );
+}
 
    
-
-
-
-
 
        /* =========================
        色違い専用技
