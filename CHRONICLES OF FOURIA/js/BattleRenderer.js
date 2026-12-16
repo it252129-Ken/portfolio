@@ -444,6 +444,13 @@ drawGhostEntranceFrame() {
 
         // 通常の敵描画に戻す
         this.drawEnemies(this.currentEnemies);
+
+       // 魔王ディオスの登場メッセージを表示
+       if (this.gameManager) {
+       this.gameManager.uiManager.showMessage(
+        "魔王ディオスが現れた！"
+        );
+      }
     }
 }
 
