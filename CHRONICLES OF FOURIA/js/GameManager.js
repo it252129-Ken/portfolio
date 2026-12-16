@@ -738,7 +738,8 @@ executeSkill(skillId, targetId = null, enemyTarget = null) {
         return false;
     }
 
-    let target = null;
+
+       let target = null;
 
     // 攻撃スキルの場合
     if (skill.type === "attack") {
@@ -750,9 +751,17 @@ executeSkill(skillId, targetId = null, enemyTarget = null) {
             return false;
         }
 
-    } else {
+    }
+    // 全体回復スキルの場合
+    else if (skill.type === "allHeal") {
 
-        // 回復スキルの場合
+        // パーティー全員を対象にする
+        target = this.player.getParty();
+
+    }
+    // 通常の回復スキルの場合
+    else {
+
         target = this.player.getParty().find(
             member => member.id === targetId
         );
@@ -762,6 +771,7 @@ executeSkill(skillId, targetId = null, enemyTarget = null) {
         }
     }
 
+   
     // スキル使用
     const result = this.skillSystem.useSkill(
         skillId,
