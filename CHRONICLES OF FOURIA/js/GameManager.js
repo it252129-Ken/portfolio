@@ -350,6 +350,10 @@ if (this.currentEnemies.length === 1) {
 
     this.battleRenderer.startDesertEntrance(boss);
 
+       } else if (boss.id === "dios") {
+
+    // 魔王ディオス専用の登場演出
+    this.battleRenderer.startDiosEntrance(boss);
 
     } else {
 
