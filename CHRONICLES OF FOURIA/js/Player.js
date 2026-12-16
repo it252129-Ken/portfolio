@@ -41,7 +41,7 @@ export default class Player {
             "swordsman",
             "剣士",
             180,
-            30,
+            40,
             80,
             15
         );
@@ -61,7 +61,7 @@ export default class Player {
             "priest",
             "僧侶",
             140,
-            80,
+            90,
             25,
             12
         );
@@ -71,7 +71,7 @@ export default class Player {
             "archer",
             "弓使い",
             150,
-            50,
+            60,
             45,
             10
         );
