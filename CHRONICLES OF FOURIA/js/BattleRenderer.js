@@ -672,6 +672,30 @@ drawBossEntranceFrame() {
 }
 
 
+   // 魔王ディオスの登場演出を開始
+startDiosEntrance(enemy) {
+
+    // 魔王ディオス以外は対象外
+    if (!enemy || enemy.id !== "dios") {
+        return false;
+    }
+
+    // 現在の敵一覧を保存
+    this.currentEnemies = [enemy];
+
+    // 登場演出の情報を設定
+    this.bossEntrance.active = true;
+    this.bossEntrance.enemyId = enemy.id;
+    this.bossEntrance.startTime = performance.now();
+    this.bossEntrance.duration = 3000;
+
+    // アニメーション開始
+    this.drawDiosEntranceFrame();
+
+    return true;
+}
+
+
 /* =========================
    敵キャラクター複数描画
 ========================= */
