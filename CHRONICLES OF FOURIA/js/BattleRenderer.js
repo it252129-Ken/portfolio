@@ -445,6 +445,153 @@ drawGhostEntranceFrame() {
         // 通常の敵描画に戻す
         this.drawEnemies(this.currentEnemies);
     }
+
+
+   
+// 遺跡の主の登場演出を開始
+startDesertEntrance(enemy) {
+
+    // 遺跡の主以外は対象外
+    if (!enemy || enemy.id !== "ruinsMaster") {
+        return false;
+    }
+
+    // 現在の敵一覧を保存
+    this.currentEnemies = [enemy];
+
+    // 登場演出の情報を設定
+    this.bossEntrance.active = true;
+    this.bossEntrance.enemyId = enemy.id;
+    this.bossEntrance.startTime = performance.now();
+    this.bossEntrance.duration = 2000;
+
+    // アニメーション開始
+    this.drawDesertEntranceFrame();
+
+    return true;
+}
+
+
+// 遺跡の主の砂嵐登場アニメーション
+drawDesertEntranceFrame() {
+
+    const animation = this.bossEntrance;
+
+    if (!animation.active) {
+        return;
+    }
+
+    const image = this.images["enemy_ruinsMaster"];
+
+    // 画像がまだ読み込まれていない場合
+    if (!image || !image.complete || image.naturalWidth === 0) {
+        requestAnimationFrame(() => {
+            this.drawDesertEntranceFrame();
+        });
+        return;
+    }
+
+    // 経過時間
+    const elapsed = performance.now() - animation.startTime;
+
+    // 進行度
+    const progress = Math.min(
+        elapsed / animation.duration,
+        1
+    );
+
+    // なめらかな変化
+    const easeOut = 1 - Math.pow(1 - progress, 3);
+
+    // Canvasをクリア
+    this.clear();
+
+    // 背景描画
+    this.drawBackground();
+
+    // 砂嵐の描画
+    const centerX = this.width / 2;
+    const centerY = this.height - 170;
+
+    for (let i = 0; i < 45; i++) {
+
+        // 砂粒の回転
+        const angle =
+            i * 0.7 + elapsed * 0.006;
+
+        // 砂粒が徐々に中央へ集まる
+        const radius =
+            35 + (i % 10) * 13 + (1 - progress) * 90;
+
+        const x =
+            centerX + Math.cos(angle) * radius;
+
+        const y =
+            centerY + Math.sin(angle) * radius * 0.65;
+
+        // 砂粒の大きさ
+        const size = 2 + (i % 4);
+
+        this.ctx.fillStyle =
+            "rgba(225, 174, 76, 0.85)";
+
+        this.ctx.beginPath();
+
+        this.ctx.arc(
+            x,
+            y,
+            size,
+            0,
+            Math.PI * 2
+        );
+
+        this.ctx.fill();
+    }
+
+    // ボスの大きさ
+    const width = 180 * (0.75 + easeOut * 0.25);
+    const height = 180 * (0.75 + easeOut * 0.25);
+
+    // 中央に表示
+    const x = (this.width - width) / 2;
+    const y = this.height - height - 90;
+
+    // 徐々に姿を現す
+    this.ctx.save();
+
+    this.ctx.globalAlpha = Math.min(
+        progress * 1.5,
+        1
+    );
+
+    this.ctx.drawImage(
+        image,
+        x,
+        y,
+        width,
+        height
+    );
+
+    this.ctx.restore();
+
+    // 次のフレーム
+    if (progress < 1) {
+
+        requestAnimationFrame(() => {
+            this.drawDesertEntranceFrame();
+        });
+
+    } else {
+
+        // 登場演出終了
+        animation.active = false;
+
+        // 通常の敵描画に戻す
+        this.drawEnemies(this.currentEnemies);
+    }
+}
+
+
 }
 
 
