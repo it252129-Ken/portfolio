@@ -281,13 +281,22 @@ this.uiManager.updateBattleMessage("");
 this.uiManager.updateBattleLog([]);
 
 // 敵の登場メッセージ
-const enemyNames = this.currentEnemies
-    .map(enemy => enemy.name)
-    .join("、");
+// 魔王ディオスだけは登場演出終了後に表示する
+if (this.currentEnemies[0].id !== "dios") {
 
-this.uiManager.updateBattleMessage(
-    `${enemyNames}が現れた！`
-);
+    const enemyNames = this.currentEnemies
+        .map(enemy => enemy.name)
+        .join("、");
+
+    this.uiManager.updateBattleMessage(
+        `${enemyNames}が現れた！`
+    );
+
+} else {
+
+    // 魔王ディオスの登場中はメッセージを空にする
+    this.uiManager.updateBattleMessage("");
+}
 
 // 2秒後にメッセージを消す
 setTimeout(() => {
