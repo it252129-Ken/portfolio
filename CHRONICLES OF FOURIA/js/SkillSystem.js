@@ -72,6 +72,17 @@ export default class SkillSystem {
                 mpCost: 30,
                 power: 100
             }
+               
+            // 僧侶の全体回復魔法
+            areaHeal: {
+                id: "areaHeal",
+                name: "エリアヒール",
+                type: "allHeal",
+                owner: "priest",
+                mpCost: 20,
+                power: 30
+            }
+    
         };
     }
 
