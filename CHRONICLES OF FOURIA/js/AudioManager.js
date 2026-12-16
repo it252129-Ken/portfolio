@@ -16,7 +16,7 @@ export default class AudioManager {
             grassland: "Resource/Music/平原.mp3",
             desert: "Resource/Music/砂漠.mp3",
             snow: "Resource/Music/氷結.mp3",
-            castle: "Resource/Music/古城.mp3"
+            castle: "Resource/Music/古城.mp3",
 
            // ボス専用BGM
            grasslandBoss: "Resource/Music/平原ボス.mp3",
