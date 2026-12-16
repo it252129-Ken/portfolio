@@ -276,27 +276,40 @@ if (isBossEncounter) {
     // 戦闘画面を表示
     this.uiManager.showBattleScreen();
 
-    // マップに対応したBGM
-    const musicName = {
-        grassland: "grassland",
-        volcano: "desert",
-        snow: "snow",
-        castle: "castle"
-    };
    
+// マップに対応した通常戦闘BGM
+const musicName = {
+    grassland: "grassland",
+    volcano: "desert",
+    snow: "snow",
+    castle: "castle"
+};
+
+// マップに対応したボス専用BGM
+const bossMusicName = {
+    grassland: "grasslandBoss",
+    volcano: "volcanoBoss",
+    snow: "snowBoss",
+    castle: "castleBoss"
+};
+
 // ボスかどうかでBGMを切り替える
 if (this.currentEnemies[0].isBoss) {
 
-    // ボス専用BGM
-    this.audioManager.playBGM("boss");
+    // マップに対応したボスBGM
+    this.audioManager.playBGM(
+        bossMusicName[map.id]
+    );
 
 } else {
 
     // 通常戦闘BGM
-    this.audioManager.playBGM(musicName[map.id]);
+    this.audioManager.playBGM(
+        musicName[map.id]
+    );
 
 }
-   
+
 
     // 背景を描画
     this.battleRenderer.setBackground(map.id);
@@ -701,10 +714,6 @@ executeAttack(target) {
     }
 
 
-    /* =========================
-       スキル使用
-    ========================= */
-
   
 /* =========================
    スキル使用
@@ -841,8 +850,8 @@ executeSkill(skillId, targetId = null, enemyTarget = null) {
         else {
 
             // 敗北BGMを再生
-    　　　　this.audioManager.playBGM("defeat", false);
-
+           this.audioManager.playBGM("defeat", false);
+           
             this.uiManager.updateBattleMessage(
                 "GAME OVER"
             );
