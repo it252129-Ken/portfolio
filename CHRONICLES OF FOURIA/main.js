@@ -486,6 +486,20 @@ function useSkillFromMenu() {
 
     const selectedSkill = skills[skillIndex];
 
+
+   
+    // 全体回復魔法の場合
+    if (selectedSkill.type === "allHeal") {
+
+        // パーティー全員を対象にしてスキルを使用
+        gameManager.executeSkill(
+            selectedSkill.id
+        );
+
+        return;
+    }
+
+
     // 回復魔法の場合
     if (selectedSkill.type === "heal") {
 
