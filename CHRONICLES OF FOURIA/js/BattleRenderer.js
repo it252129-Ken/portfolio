@@ -409,6 +409,9 @@ drawGhostEntranceFrame() {
     const x = (this.width - width) / 2;
     const y = this.height - height - 90;
 
+   // Canvasを一度クリア
+   this.clear();
+
     // 背景を描画
     this.drawBackground();
 
@@ -490,6 +493,9 @@ drawBossEntranceFrame() {
 
     // 現在のY座標
     const y = startY + (endY - startY) * easeOut;
+
+   // Canvasを一度クリア
+   this.clear();
 
     // 背景を描画
     this.drawBackground();
