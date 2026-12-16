@@ -362,7 +362,16 @@ if (this.currentEnemies.length === 1) {
        } else if (boss.id === "dios") {
 
     // 魔王ディオス専用の登場演出
-    this.battleRenderer.startDiosEntrance(boss);
+this.battleRenderer.onDiosEntranceComplete = () => {
+
+    // 登場メッセージを表示
+    this.uiManager.updateBattleMessage(
+        "魔王ディオスが現れた！"
+    );
+
+};
+
+this.battleRenderer.startDiosEntrance(boss);
 
     } else {
 
