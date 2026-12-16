@@ -593,9 +593,6 @@ drawDesertEntranceFrame() {
 }
 
 
-}
-
-
    // ボスが上から降りてくるアニメーション
 drawBossEntranceFrame() {
 
