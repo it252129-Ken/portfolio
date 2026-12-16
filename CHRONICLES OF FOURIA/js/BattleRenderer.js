@@ -327,6 +327,28 @@ drawBackground() {
     }
 
 
+   // ボス登場演出を開始
+startBossEntrance(enemy) {
+
+    // グラスドラゴン以外は対象外
+    if (!enemy || enemy.id !== "grassdragon") {
+        return false;
+    }
+
+    // 登場演出の情報を設定
+    this.currentEnemies = [enemy];
+
+    this.bossEntrance.active = true;
+    this.bossEntrance.enemyId = enemy.id;
+    this.bossEntrance.startTime = performance.now();
+
+    // アニメーション開始
+    this.drawBossEntranceFrame();
+
+    return true;
+}
+
+
 /* =========================
    敵キャラクター複数描画
 ========================= */
