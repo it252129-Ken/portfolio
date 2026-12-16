@@ -397,10 +397,7 @@ hideTargetSelection() {
         element.textContent = message;
 
         // メッセージが空なら枠ごと非表示
-        element.classList.toggle(
-            "hidden",
-            !message
-        );
+        element.style.display = message ? "" : "none";
     }
 }
 
