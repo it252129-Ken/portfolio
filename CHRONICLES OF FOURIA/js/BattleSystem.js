@@ -651,7 +651,7 @@ useBossSkill(enemy) {
    グラスドラゴン専用技
 ========================= */
 
-// 大地の咆哮：全員に20ダメージ
+// 大地の咆哮：全員に40ダメージ
 grassDragonRoar(enemy) {
 
     const targets = this.player.getAliveParty();
@@ -662,7 +662,7 @@ grassDragonRoar(enemy) {
 
     targets.forEach(target => {
 
-        const damage = target.takeDamage(20);
+        const damage = target.takeDamage(40);
 
         this.addLog(
             `${target.name}は${damage}ダメージを受けた！`
@@ -672,10 +672,10 @@ grassDragonRoar(enemy) {
 }
 
 
-// 大樹の再生：自身のHPを30回復
+// 大樹の再生：自身のHPを50回復
 grassDragonHeal(enemy) {
 
-    const healed = enemy.heal(30);
+    const healed = enemy.heal(50);
 
     this.addLog(
         `${enemy.name}の大樹の再生！ HPが${healed}回復した！`
@@ -712,7 +712,7 @@ ruinsLaser(enemy) {
 }
 
 
-// プレス：全員に20ダメージ
+// プレス：全員に40ダメージ
 ruinsPress(enemy) {
 
     const targets = this.player.getAliveParty();
@@ -723,7 +723,7 @@ ruinsPress(enemy) {
 
     targets.forEach(target => {
 
-        const damage = target.takeDamage(20);
+        const damage = target.takeDamage(40);
 
         this.addLog(
             `${target.name}は${damage}ダメージを受けた！`
@@ -769,7 +769,7 @@ whiteGhostHollow(enemy) {
 }
 
 
-// 絶対冷気：全員に20ダメージ
+// 絶対冷気：全員に40ダメージ
 whiteGhostCold(enemy) {
 
     const targets = this.player.getAliveParty();
@@ -780,7 +780,7 @@ whiteGhostCold(enemy) {
 
     targets.forEach(target => {
 
-        const damage = target.takeDamage(30);
+        const damage = target.takeDamage(40);
 
         this.addLog(
             `${target.name}は${damage}ダメージを受けた！`
