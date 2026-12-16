@@ -348,6 +348,102 @@ startBossEntrance(enemy) {
     return true;
 }
 
+   // ホワイトゴーストの登場演出を開始
+startGhostEntrance(enemy) {
+
+    // ホワイトゴースト以外は対象外
+    if (!enemy || enemy.id !== "whiteGhost") {
+        return false;
+    }
+
+    // 登場演出の情報を設定
+    this.currentEnemies = [enemy];
+
+    this.bossEntrance.active = true;
+    this.bossEntrance.enemyId = enemy.id;
+    this.bossEntrance.startTime = performance.now();
+
+    // アニメーション開始
+    this.drawGhostEntranceFrame();
+
+    return true;
+}
+
+   // ホワイトゴーストの登場アニメーション
+drawGhostEntranceFrame() {
+
+    const animation = this.bossEntrance;
+
+    // 演出が終了していたら何もしない
+    if (!animation.active) {
+        return;
+    }
+
+    const image = this.images["enemy_whiteGhost"];
+
+    // 画像がまだ読み込まれていない場合
+    if (!image || !image.complete || image.naturalWidth === 0) {
+        requestAnimationFrame(() => {
+            this.drawGhostEntranceFrame();
+        });
+        return;
+    }
+
+    // アニメーションの経過時間
+    const elapsed = performance.now() - animation.startTime;
+
+    // 0～1の進行度
+    const progress = Math.min(
+        elapsed / animation.duration,
+        1
+    );
+
+    // 徐々に透明度を上げる
+    const opacity = progress;
+
+    // 敵画像のサイズ
+    const width = 180;
+    const height = 180;
+
+    // 画面中央の位置
+    const x = (this.width - width) / 2;
+    const y = this.height - height - 90;
+
+    // 背景を描画
+    this.drawBackground();
+
+    // 透明度を設定してゴーストを描画
+    this.ctx.save();
+
+    this.ctx.globalAlpha = opacity;
+
+    this.ctx.drawImage(
+        image,
+        x,
+        y,
+        width,
+        height
+    );
+
+    this.ctx.restore();
+
+    // 演出が終わっていなければ次のフレームへ
+    if (progress < 1) {
+
+        requestAnimationFrame(() => {
+            this.drawGhostEntranceFrame();
+        });
+
+    } else {
+
+        // 登場演出終了
+        animation.active = false;
+
+        // 通常の敵描画に戻す
+        this.drawEnemies(this.currentEnemies);
+    }
+}
+
 
    // ボスが上から降りてくるアニメーション
 drawBossEntranceFrame() {
