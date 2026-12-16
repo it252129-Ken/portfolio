@@ -156,6 +156,14 @@ this.enemyShinyImages = {
       // 現在表示する敵の一覧
 　        this.currentEnemies = [];
 
+       // ボス登場演出の管理
+       this.bossEntrance = {
+        active: false,
+        enemyId: null,
+        startTime: 0,
+        duration: 2000
+    };
+
 
         // 画像読み込み
         this.loadImages();
