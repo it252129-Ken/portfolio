@@ -148,6 +148,7 @@ export default class SkillSystem {
                 message: "MPが足りません。"
             };
         }
+       
 
         // 攻撃スキル
         if (skill.type === "attack") {
@@ -218,6 +219,53 @@ export default class SkillSystem {
                     `${user.name}は${skill.name}を使用！ ` +
                     `${target.name}に${totalDamage}ダメージ！ ` +
                     `(${hitMessages.join(" / ")})`
+            };
+        }
+
+
+               // 全体回復魔法
+        if (skill.type === "allHeal") {
+
+            if (!Array.isArray(target)) {
+                return {
+                    success: false,
+                    message: "回復対象がいません。"
+                };
+            }
+
+            // 生存している味方全員を回復
+            const healMessages = [];
+
+            // MP消費
+            user.useMp(skill.mpCost);
+
+            let totalHeal = 0;
+
+            target.forEach(member => {
+
+                if (!member || !member.isAlive()) {
+                    return;
+                }
+
+                const actualHeal = member.heal(
+                    skill.power
+                );
+
+                totalHeal += actualHeal;
+
+                healMessages.push(
+                    `${member.name}のHPが${actualHeal}回復！`
+                );
+            });
+
+            return {
+                success: true,
+                skill: skill.name,
+                damage: 0,
+                heal: totalHeal,
+                message:
+                    `${user.name}は${skill.name}を使用！ ` +
+                    healMessages.join(" ")
             };
         }
 
