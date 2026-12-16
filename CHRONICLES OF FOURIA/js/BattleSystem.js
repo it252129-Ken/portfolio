@@ -780,7 +780,7 @@ whiteGhostCold(enemy) {
 
     targets.forEach(target => {
 
-        const damage = target.takeDamage(20);
+        const damage = target.takeDamage(30);
 
         this.addLog(
             `${target.name}は${damage}ダメージを受けた！`
