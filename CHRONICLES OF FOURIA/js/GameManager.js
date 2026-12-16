@@ -314,6 +314,25 @@ if (this.currentEnemies[0].isBoss) {
     // 背景を描画
     this.battleRenderer.setBackground(map.id);
 
+
+// ボス登場演出
+if (
+    this.currentEnemies.length === 1 &&
+    this.currentEnemies[0].id === "grassdragon"
+) {
+
+    this.battleRenderer.startBossEntrance(
+        this.currentEnemies[0]
+    );
+
+} else {
+
+    // 通常の敵や他のボスは通常描画
+    this.battleRenderer.drawEnemies(
+        this.currentEnemies
+    );
+}
+
     // 敵2体を描画
     this.battleRenderer.drawEnemies(
         this.currentEnemies
