@@ -646,19 +646,25 @@ const shinyNames = {
 };
 
 
-// 色違いなら名前を変更
-if (enemy.isShiny) {
-    enemy.name = shinyNames[enemy.id];
+    // 色違いなら名前とHPを変更
+    if (enemy.isShiny) {
 
-   // 色違いゴーレムに鉄壁を設定
-if (enemy.id === "golem") {
-    enemy.hasIronWall = true;
-}
+        enemy.name = shinyNames[enemy.id];
 
-    console.log(
-        `✨ ${enemy.name}が出現しました！`
-    );
-}
+        // HPを1.5倍にする
+        enemy.hp = Math.floor(enemy.hp * 1.5);
+        enemy.maxHp = enemy.hp;
+
+        // 色違いゴーレムに鉄壁を設定
+        if (enemy.id === "golem") {
+            enemy.hasIronWall = true;
+        }
+
+        console.log(
+            `✨ ${enemy.name}が出現しました！ HP：${enemy.hp}`
+        );
+    }
+
    
 
     // 抽選結果をコンソールに表示
