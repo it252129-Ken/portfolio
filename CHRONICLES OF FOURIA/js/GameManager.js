@@ -276,11 +276,24 @@ if (isBossEncounter) {
     // 戦闘画面を表示
     this.uiManager.showBattleScreen();
 
-   // 前回の戦いのロゴを消す
-   this.uiManager.updateBattleMessage("");
+   // 前回の戦闘表示をリセット
+this.uiManager.updateBattleMessage("");
+this.uiManager.updateBattleLog([]);
 
-   this.uiManager.updateBattleLog([]);
+// 敵の登場メッセージ
+const enemyNames = this.currentEnemies
+    .map(enemy => enemy.name)
+    .join("、");
 
+this.uiManager.updateBattleMessage(
+    `${enemyNames}が現れた！`
+);
+
+// 2秒後にメッセージを消す
+setTimeout(() => {
+    this.uiManager.updateBattleMessage("");
+}, 2000);
+   
    
 // マップに対応した通常戦闘BGM
 const musicName = {
