@@ -388,16 +388,21 @@ hideTargetSelection() {
 
     updateBattleMessage(message) {
 
-        const element = document.getElementById(
-            "battle-message"
+    const element = document.getElementById(
+        "battle-message"
+    );
+
+    if (element) {
+
+        element.textContent = message;
+
+        // メッセージが空なら枠ごと非表示
+        element.classList.toggle(
+            "hidden",
+            !message
         );
-
-        if (element) {
-
-            element.textContent = message;
-        }
     }
-
+}
 
     /* =========================
        結果画面更新
