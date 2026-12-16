@@ -314,52 +314,36 @@ if (this.currentEnemies[0].isBoss) {
     // 背景を描画
     this.battleRenderer.setBackground(map.id);
 
-
 // ボス登場演出
-if (
-    this.currentEnemies.length === 1 &&
-    this.currentEnemies[0].id === "grassdragon"
-) {
+if (this.currentEnemies.length === 1) {
 
-    this.battleRenderer.startBossEntrance(
-        this.currentEnemies[0]
-    );
+    const boss = this.currentEnemies[0];
+
+    // ボスごとに演出を変更
+    if (boss.id === "grassdragon") {
+
+        this.battleRenderer.startBossEntrance(boss);
+
+    } else if (boss.id === "whiteGhost") {
+
+        this.battleRenderer.startGhostEntrance(boss);
+
+    } else {
+
+        // その他のボスは通常描画
+        this.battleRenderer.drawEnemies(
+            this.currentEnemies
+        );
+    }
 
 } else {
 
-    // 通常の敵や他のボスは通常描画
+    // 通常の敵は通常描画
     this.battleRenderer.drawEnemies(
         this.currentEnemies
     );
 }
 
-    // 敵2体を描画
-    this.battleRenderer.drawEnemies(
-        this.currentEnemies
-    );
-
-    // マップ名を表示
-    this.uiManager.updateMapName(map.name);
-
-    // 戦闘画面を更新
-    this.updateBattleUI();
-
-    // 出現メッセージ
-if (this.currentEnemies[0].isBoss) {
-
-    // ボス出現
-    this.uiManager.updateBattleMessage(
-        `ボス「${this.currentEnemies[0].name}」が現れた！`
-    );
-
-} else {
-
-    // 通常モンスター出現
-    this.uiManager.updateBattleMessage(
-        `${this.currentEnemies[0].name}と${this.currentEnemies[1].name}が現れた！`
-    );
-
-}
 
     return true;
 }
