@@ -276,6 +276,9 @@ if (isBossEncounter) {
     // 戦闘画面を表示
     this.uiManager.showBattleScreen();
 
+   // 前回の戦いのロゴを消す
+   this.uiManager.updateBattleMessage("");
+
    
 // マップに対応した通常戦闘BGM
 const musicName = {
