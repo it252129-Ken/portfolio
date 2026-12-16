@@ -283,8 +283,20 @@ if (isBossEncounter) {
         snow: "snow",
         castle: "castle"
     };
+   
+// ボスかどうかでBGMを切り替える
+if (this.currentEnemies[0].isBoss) {
 
+    // ボス専用BGM
+    this.audioManager.playBGM("boss");
+
+} else {
+
+    // 通常戦闘BGM
     this.audioManager.playBGM(musicName[map.id]);
+
+}
+   
 
     // 背景を描画
     this.battleRenderer.setBackground(map.id);
