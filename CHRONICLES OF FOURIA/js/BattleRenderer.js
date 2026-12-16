@@ -696,6 +696,97 @@ startDiosEntrance(enemy) {
 }
 
 
+
+   
+// 魔王ディオスの登場アニメーション
+drawDiosEntranceFrame() {
+
+    const animation = this.bossEntrance;
+
+    // 演出が終了していたら何もしない
+    if (!animation.active) {
+        return;
+    }
+
+    const image = this.images["enemy_dios"];
+
+    // 画像がまだ読み込まれていない場合
+    if (!image || !image.complete || image.naturalWidth === 0) {
+        requestAnimationFrame(() => {
+            this.drawDiosEntranceFrame();
+        });
+        return;
+    }
+
+    // アニメーションの経過時間
+    const elapsed = performance.now() - animation.startTime;
+
+    // 0～1の進行度
+    const progress = Math.min(
+        elapsed / animation.duration,
+        1
+    );
+
+    // ゆっくり降りてくる動き
+    const easeOut = 1 - Math.pow(1 - progress, 3);
+
+    // 敵画像のサイズ
+    const width = 180;
+    const height = 180;
+
+    // 画面中央のX座標
+    const x = (this.width - width) / 2;
+
+    // 降下開始位置と終了位置
+    const startY = -height;
+    const endY = this.height - height - 90;
+
+    // 現在のY座標
+    const y = startY + (endY - startY) * easeOut;
+
+    // Canvasをクリア
+    this.clear();
+
+    // 背景を描画
+    this.drawBackground();
+
+    // 画面を薄暗くする
+    this.ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+    this.ctx.fillRect(
+        0,
+        0,
+        this.width,
+        this.height
+    );
+
+    // 魔王ディオスを描画
+    this.ctx.drawImage(
+        image,
+        x,
+        y,
+        width,
+        height
+    );
+
+    // 演出が終わっていなければ次のフレームへ
+    if (progress < 1) {
+
+        requestAnimationFrame(() => {
+            this.drawDiosEntranceFrame();
+        });
+
+    } else {
+
+        // 登場演出終了
+        animation.active = false;
+
+        // 通常の敵描画に戻す
+        this.drawEnemies(this.currentEnemies);
+    }
+}
+
+
+
 /* =========================
    敵キャラクター複数描画
 ========================= */
