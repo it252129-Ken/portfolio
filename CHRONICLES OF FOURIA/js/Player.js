@@ -42,7 +42,7 @@ export default class Player {
             "剣士",
             180,
             30,
-            990,
+            80,
             15
         );
 
@@ -52,7 +52,7 @@ export default class Player {
             "魔法使い",
             120,
             100,
-            25,
+            35,
             10
         );
 
@@ -62,7 +62,7 @@ export default class Player {
             "僧侶",
             140,
             80,
-            20,
+            25,
             12
         );
 
@@ -72,7 +72,7 @@ export default class Player {
             "弓使い",
             150,
             50,
-            35,
+            45,
             10
         );
 
