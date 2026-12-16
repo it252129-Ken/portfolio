@@ -279,6 +279,8 @@ if (isBossEncounter) {
    // 前回の戦いのロゴを消す
    this.uiManager.updateBattleMessage("");
 
+   this.uiManager.updateBattleLog([]);
+
    
 // マップに対応した通常戦闘BGM
 const musicName = {
