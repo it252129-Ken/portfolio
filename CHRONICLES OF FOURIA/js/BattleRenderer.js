@@ -445,6 +445,7 @@ drawGhostEntranceFrame() {
         // 通常の敵描画に戻す
         this.drawEnemies(this.currentEnemies);
     }
+}
 
 
    
