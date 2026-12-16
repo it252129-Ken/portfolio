@@ -346,6 +346,11 @@ if (this.currentEnemies.length === 1) {
 
         this.battleRenderer.startGhostEntrance(boss);
 
+       } else if (boss.id === "ruinsMaster") {
+
+    this.battleRenderer.startDesertEntrance(boss);
+
+
     } else {
 
         // その他のボスは通常描画
