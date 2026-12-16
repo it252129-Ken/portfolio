@@ -71,7 +71,7 @@ export default class SkillSystem {
                 owner: "priest",
                 mpCost: 30,
                 power: 100
-            }
+            },
                
             // 僧侶の全体回復魔法
             areaHeal: {
