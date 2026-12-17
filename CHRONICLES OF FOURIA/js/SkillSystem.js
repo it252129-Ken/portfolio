@@ -30,7 +30,7 @@ export default class SkillSystem {
                 type: "attack",
                 owner: "archer",
                 mpCost: 15,
-                power: 15,
+                power: 20,
                 hitCount: 3,
                 fixedDamage: true
             },
