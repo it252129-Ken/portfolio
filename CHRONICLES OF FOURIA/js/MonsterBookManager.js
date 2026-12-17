@@ -98,4 +98,30 @@ export default class MonsterBookManager {
 
     }
 
+   /* =========================
+   図鑑一覧を取得
+========================= */
+
+getMonsterList() {
+
+    return this.monsters.map(monster => {
+
+        const normalDiscovered =
+            this.discoveredMonsters.has(monster.id);
+
+        const shinyDiscovered =
+            this.discoveredMonsters.has(
+                `${monster.id}_shiny`
+            );
+
+        return {
+            ...monster,
+            normalDiscovered,
+            shinyDiscovered
+        };
+
+    });
+
+}
+
 }
