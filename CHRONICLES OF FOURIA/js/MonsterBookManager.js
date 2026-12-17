@@ -11,6 +11,46 @@ export default class MonsterBookManager {
         // 発見したモンスターを保存
         this.discoveredMonsters = new Set();
 
+        // モンスター一覧
+        this.monsters = [
+
+            // 緑の平原
+            { id: "kinoko", name: "キノコ" },
+            { id: "greenSlime", name: "グリーンスライム" },
+            { id: "hana", name: "フラワーモンスター" },
+            { id: "treant", name: "トレント" },
+            { id: "troll", name: "トロール" },
+
+            // 灼熱の火山
+            { id: "mummy", name: "マミー" },
+            { id: "golem", name: "ゴーレム" },
+            { id: "zombie", name: "ゾンビ" },
+            { id: "skeleton", name: "スケルトン" },
+
+            // 氷結の雪山
+            { id: "yeti", name: "イエティ" },
+            { id: "brown", name: "ブラウンモンスター" },
+            { id: "kaeru", name: "キングフロッグ" },
+            { id: "crystalDragon", name: "クリスタルドラゴン" },
+            { id: "lamia", name: "ラミア" },
+
+            // 暗黒の古城
+            { id: "daemon", name: "デーモン" },
+            { id: "dragon", name: "ドラゴン" },
+            { id: "darkKnight", name: "ダークナイト" },
+            { id: "gargoyle", name: "ガーゴイル" },
+            { id: "shinigami", name: "死神" },
+            { id: "medusa", name: "メデューサ" },
+            { id: "mimic", name: "ミミック" },
+
+            // ボスモンスター
+            { id: "grassdragon", name: "グラスドラゴン", isBoss: true },
+            { id: "ruinsMaster", name: "遺跡の主", isBoss: true },
+            { id: "whiteGhost", name: "ホワイトゴースト", isBoss: true },
+            { id: "dios", name: "魔王ディオス", isBoss: true }
+
+        ];
+
     }
 
 
@@ -22,16 +62,13 @@ export default class MonsterBookManager {
 
         if (!enemy) return;
 
-        // 通常種と色違いを別々に管理
         const monsterKey = enemy.isShiny
             ? `${enemy.id}_shiny`
             : enemy.id;
 
         this.discoveredMonsters.add(monsterKey);
 
-        console.log(
-            `図鑑登録：${enemy.name}`
-        );
+        console.log(`図鑑登録：${enemy.name}`);
 
     }
 
@@ -46,9 +83,7 @@ export default class MonsterBookManager {
             ? `${enemy.id}_shiny`
             : enemy.id;
 
-        return this.discoveredMonsters.has(
-            monsterKey
-        );
+        return this.discoveredMonsters.has(monsterKey);
 
     }
 
