@@ -24,6 +24,8 @@ function initializeGame() {
 
    setupShopButtons();
 
+   setupMonsterBookButtons();
+
     setupBattleButtons();
 
     setupResultButtons();
@@ -229,6 +231,48 @@ function setupShopButtons() {
         });
     }
 }
+
+
+
+/* =========================
+   モンスター図鑑のボタン
+========================= */
+
+function setupMonsterBookButtons() {
+
+    // 図鑑を開くボタン
+    const openButton = document.getElementById(
+        "monster-book-button"
+    );
+
+    // 図鑑から戻るボタン
+    const backButton = document.getElementById(
+        "monster-book-back-button"
+    );
+
+    // 図鑑を開く
+    if (openButton) {
+
+        openButton.addEventListener("click", () => {
+
+            gameManager.openMonsterBook();
+
+            console.log("MONSTER BOOK OPEN");
+        });
+    }
+
+    // マップ選択画面へ戻る
+    if (backButton) {
+
+        backButton.addEventListener("click", () => {
+
+            gameManager.closeMonsterBook();
+
+            console.log("MONSTER BOOK CLOSE");
+        });
+    }
+}
+
 
 
 /* =========================
