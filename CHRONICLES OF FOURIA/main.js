@@ -544,6 +544,18 @@ function useSkillFromMenu() {
     }
 
 
+   // 全体攻撃スキルの場合
+if (selectedSkill.type === "allAttack") {
+
+    // 敵全員を対象にしてスキルを使用
+    gameManager.executeSkill(
+        selectedSkill.id
+    );
+
+    return;
+}
+
+
     // 回復魔法の場合
     if (selectedSkill.type === "heal") {
 
