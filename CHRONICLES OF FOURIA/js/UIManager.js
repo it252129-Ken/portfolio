@@ -103,26 +103,38 @@ renderMonsterBook(monsterBookManager) {
 
     monsters.forEach(monster => {
 
-        // モンスターの項目
-        const item = document.createElement("div");
+    // モンスター項目
+    const item = document.createElement("div");
 
-        item.className = "monster-book-item";
+    item.className = "monster-book-item";
 
-        // 発見済みなら名前を表示
-        const name = monster.normalDiscovered
+    // 通常種
+    const normalItem = document.createElement("div");
+
+    normalItem.textContent =
+        monster.normalDiscovered
             ? monster.name
             : "？？？";
 
-        item.textContent = name;
+    // 色違い
+    const shinyItem = document.createElement("div");
 
-        // ボスの場合は区別する
-        if (monster.isBoss) {
-            item.textContent += " 【BOSS】";
-        }
+    shinyItem.textContent =
+        monster.shinyDiscovered
+            ? `${monster.name}（色違い）`
+            : "？？？（色違い）";
 
-        list.appendChild(item);
+    // ボス表示
+    if (monster.isBoss) {
+        normalItem.textContent += " 【BOSS】";
+    }
 
-    });
+    item.appendChild(normalItem);
+    item.appendChild(shinyItem);
+
+    list.appendChild(item);
+
+  });
 
 }
 
