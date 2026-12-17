@@ -861,24 +861,33 @@ executeSkill(skillId, targetId = null, enemyTarget = null) {
 
        let target = null;
 
-    // 攻撃スキルの場合
-    if (skill.type === "attack") {
+   // 攻撃スキルの場合
+if (skill.type === "attack") {
 
-        // 選択された敵を対象にする
-        target = enemyTarget;
+    // 選択された敵を対象にする
+    target = enemyTarget;
 
-        if (!target || !target.isAlive()) {
-            return false;
-        }
-
+    if (!target || !target.isAlive()) {
+        return false;
     }
-    // 全体回復スキルの場合
-    else if (skill.type === "allHeal") {
 
-        // パーティー全員を対象にする
-        target = this.player.getParty();
+}
+// 全体攻撃スキルの場合
+else if (skill.type === "allAttack") {
 
-    }
+    // 生存している敵全員を対象にする
+    target = this.currentEnemies.filter(
+        enemy => enemy.isAlive()
+    );
+
+}
+// 全体回復スキルの場合
+else if (skill.type === "allHeal") {
+
+    // パーティー全員を対象にする
+    target = this.player.getParty();
+
+}
     // 通常の回復スキルの場合
     else {
 
