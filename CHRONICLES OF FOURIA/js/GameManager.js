@@ -796,10 +796,17 @@ executeAttack(target) {
 
     const success = this.battleSystem.attack(target);
 
-    this.battleRenderer.drawEnemies(this.currentEnemies);
-    this.updateBattleUI();
+// 敵を倒した場合は図鑑に登録
+if (success && !target.isAlive()) {
 
-    return success;
+    this.registerDefeatedMonster(target);
+
+  }
+
+   this.battleRenderer.drawEnemies(this.currentEnemies);
+   this.updateBattleUI();
+
+  return success;
 }
 
 
