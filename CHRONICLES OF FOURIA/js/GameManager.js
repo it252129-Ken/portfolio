@@ -771,6 +771,19 @@ const shinyNames = {
 }
 
 
+   /* =========================
+   モンスター図鑑への登録
+========================= */
+
+registerDefeatedMonster(enemy) {
+
+    if (!enemy) return;
+
+    this.monsterBookManager.registerMonster(enemy);
+
+}
+
+
 /* =========================
    通常攻撃
 ========================= */
