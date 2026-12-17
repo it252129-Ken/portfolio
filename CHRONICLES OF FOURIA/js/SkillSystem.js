@@ -18,7 +18,7 @@ export default class SkillSystem {
                 type: "attack",
                 owner: "swordsman",
                 mpCost: 10,
-                power: 25,
+                power: 1.5,
                 hitCount: 2,
                 fixedDamage: true
             },
