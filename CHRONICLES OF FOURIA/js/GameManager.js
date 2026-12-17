@@ -922,18 +922,37 @@ else if (skill.type === "allHeal") {
         result.message
     );
 
-    // 攻撃スキルで敵を倒した場合
-    if (
-        skill.type === "attack" &&
-        !target.isAlive()
-    ) {
+    // 攻撃で倒した敵を図鑑に登録
+if (skill.type === "attack") {
+
+    if (!target.isAlive()) {
 
         this.battleSystem.addLog(
             `${target.name}を倒した！`
         );
-        // モンスター図鑑に登録
-    this.registerDefeatedMonster(target);
+
+        this.registerDefeatedMonster(target);
     }
+
+}
+
+// 全体攻撃で倒した敵を図鑑に登録
+else if (skill.type === "allAttack") {
+
+    target.forEach(enemy => {
+
+        if (!enemy.isAlive()) {
+
+            this.battleSystem.addLog(
+                `${enemy.name}を倒した！`
+            );
+
+            this.registerDefeatedMonster(enemy);
+        }
+
+    });
+
+}
 
     // 現在の攻撃対象を更新
     this.battleSystem.updateCurrentEnemy();
