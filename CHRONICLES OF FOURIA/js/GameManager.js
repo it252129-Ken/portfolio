@@ -134,6 +134,42 @@ openShop() {
 }
 
 
+   /* =========================
+   モンスター図鑑を開く
+========================= */
+
+openMonsterBook() {
+
+    if (this.gameState !== "map") {
+        return false;
+    }
+
+    this.gameState = "monsterBook";
+
+    this.uiManager.showMonsterBookScreen();
+
+    return true;
+}
+
+
+/* =========================
+   モンスター図鑑を閉じる
+========================= */
+
+closeMonsterBook() {
+
+    if (this.gameState !== "monsterBook") {
+        return false;
+    }
+
+    this.gameState = "map";
+
+    this.uiManager.showMapScreen();
+
+    return true;
+}
+
+
 /* =========================
    ショップを閉じる
 ========================= */
