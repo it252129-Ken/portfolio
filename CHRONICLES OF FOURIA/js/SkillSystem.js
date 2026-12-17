@@ -35,6 +35,27 @@ export default class SkillSystem {
                 fixedDamage: true
             },
 
+             // 勇者の全体攻撃スキル
+            braveSlash: {
+                id: "braveSlash",
+                name: "ブレイブスラッシュ",
+                type: "allAttack",
+                owner: "swordsman",
+                mpCost: 30,
+                power: 1.5
+            },
+
+            // 弓兵の全体攻撃スキル
+            arrowRain: {
+                id: "arrowRain",
+                name: "アローレイン",
+                type: "allAttack",
+                owner: "archer",
+                mpCost: 35,
+                power: 1.2
+            },
+
+
             // 魔法使いの攻撃魔法
             fire: {
                 id: "fire",
@@ -221,7 +242,75 @@ export default class SkillSystem {
                     `(${hitMessages.join(" / ")})`
             };
         }
+       
+        // 全体攻撃スキル
+        if (skill.type === "allAttack") {
 
+            if (!Array.isArray(target)) {
+                return {
+                    success: false,
+                    message: "攻撃対象がいません。"
+                };
+            }
+
+            // 生存している敵がいるか確認
+            const aliveEnemies = target.filter(
+                enemy => enemy && enemy.isAlive()
+            );
+
+            if (aliveEnemies.length === 0) {
+                return {
+                    success: false,
+                    message: "攻撃対象がいません。"
+                };
+            }
+
+            // MP消費
+            user.useMp(skill.mpCost);
+
+            let totalDamage = 0;
+            const attackMessages = [];
+
+            // 敵全員に攻撃
+            aliveEnemies.forEach(enemy => {
+
+                // 攻撃力 × スキル倍率 - 敵の防御力
+                const damage = Math.max(
+                    1,
+                    Math.floor(
+                        user.attack * skill.power -
+                        enemy.defense
+                    )
+                );
+
+                const actualDamage = Math.min(
+                    enemy.hp,
+                    damage
+                );
+
+                enemy.hp = Math.max(
+                    0,
+                    enemy.hp - damage
+                );
+
+                totalDamage += actualDamage;
+
+                attackMessages.push(
+                    `${enemy.name}に${actualDamage}ダメージ！`
+                );
+
+            });
+
+            return {
+                success: true,
+                skill: skill.name,
+                damage: totalDamage,
+                heal: 0,
+                message:
+                    `${user.name}は${skill.name}を使用！ ` +
+                    attackMessages.join(" ")
+            };
+        }
 
                // 全体回復魔法
         if (skill.type === "allHeal") {
