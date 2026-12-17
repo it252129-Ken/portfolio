@@ -916,6 +916,8 @@ executeSkill(skillId, targetId = null, enemyTarget = null) {
         this.battleSystem.addLog(
             `${target.name}を倒した！`
         );
+        // モンスター図鑑に登録
+    this.registerDefeatedMonster(target);
     }
 
     // 現在の攻撃対象を更新
