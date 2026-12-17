@@ -150,8 +150,14 @@ openMonsterBook() {
 
     this.gameState = "monsterBook";
 
-    this.uiManager.showMonsterBookScreen();
+   // モンスター図鑑一覧を表示
+    this.uiManager.renderMonsterBook(
+        this.monsterBookManager
+    );
 
+    // 図鑑画面を開く
+    this.uiManager.showMonsterBookScreen();
+   
     return true;
 }
 
