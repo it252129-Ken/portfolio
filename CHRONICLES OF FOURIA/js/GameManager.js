@@ -14,6 +14,7 @@ import UIManager from "./UIManager.js";
 import BattleRenderer from "./BattleRenderer.js";
 import AudioManager from "./AudioManager.js";
 import ShopManager from "./ShopManager.js";
+import MonsterBookManager from "./MonsterBookManager.js";
 
 
 export default class GameManager {
@@ -27,7 +28,10 @@ export default class GameManager {
         this.player = new Player();
 
        // ショップ管理
-this.shopManager = new ShopManager(this.player);
+       this.shopManager = new ShopManager(this.player);
+
+       // モンスター図鑑管理
+       this.monsterBookManager = new MonsterBookManager();
 
         // マップ管理
         this.mapManager = new MapManager();
