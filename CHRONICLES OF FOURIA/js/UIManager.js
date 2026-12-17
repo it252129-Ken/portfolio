@@ -82,6 +82,51 @@ showMonsterBookScreen() {
 }
 
 
+   /* =========================
+   モンスター図鑑一覧表示
+========================= */
+
+renderMonsterBook(monsterBookManager) {
+
+    const list = document.getElementById(
+        "monster-book-list"
+    );
+
+    if (!list) return;
+
+    // 一覧を初期化
+    list.innerHTML = "";
+
+    // モンスター情報を取得
+    const monsters =
+        monsterBookManager.getMonsterList();
+
+    monsters.forEach(monster => {
+
+        // モンスターの項目
+        const item = document.createElement("div");
+
+        item.className = "monster-book-item";
+
+        // 発見済みなら名前を表示
+        const name = monster.normalDiscovered
+            ? monster.name
+            : "？？？";
+
+        item.textContent = name;
+
+        // ボスの場合は区別する
+        if (monster.isBoss) {
+            item.textContent += " 【BOSS】";
+        }
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
 
     /* =========================
        ショップ画面更新
