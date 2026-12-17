@@ -12,6 +12,7 @@ export default class UIManager {
             title: document.getElementById("title-screen"),
             map: document.getElementById("map-screen"),
             shop: document.getElementById("shop-screen"),
+            monsterBook: document.getElementById("monster-book-screen"),
             battle: document.getElementById("battle-screen"),
             result: document.getElementById("result-screen")
         };
@@ -68,6 +69,16 @@ export default class UIManager {
 showShopScreen() {
 
     this.showScreen("shop");
+}
+
+
+   /* =========================
+   モンスター図鑑画面
+========================= */
+
+showMonsterBookScreen() {
+
+    this.showScreen("monsterBook");
 }
 
 
