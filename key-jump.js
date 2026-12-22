@@ -607,22 +607,27 @@ function placeEditorGoal(event) {
 
 
 
-// =========================
-// エディターに敵を配置
-// =========================
+
 function placeEditorEnemy(event) {
 
     const rect = canvas.getBoundingClientRect();
 
-    const mouseX = (event.clientX - rect.left) * (canvas.width / rect.width);
-    const mouseY = (event.clientY - rect.top) * (canvas.height / rect.height);
+    const mouseX =
+        (event.clientX - rect.left) *
+        (canvas.width / rect.width);
+
+    const mouseY =
+        (event.clientY - rect.top) *
+        (canvas.height / rect.height);
 
     const column = Math.floor(
-        (mouseX - editorGrid.startX) / editorGrid.cellSize
+        (mouseX - editorGrid.startX) /
+        editorGrid.cellSize
     );
 
     const row = Math.floor(
-        (mouseY - editorGrid.startY) / editorGrid.cellSize
+        (mouseY - editorGrid.startY) /
+        editorGrid.cellSize
     );
 
     // グリッド外なら配置しない
@@ -635,12 +640,34 @@ function placeEditorEnemy(event) {
         return;
     }
 
-    // 敵を配置
-    editorEnemies.push({
-        column: column,
-        row: row
-    });
+    // 同じマスに敵がいるか確認
+    const existingEnemy = editorEnemies.some(
+        enemy =>
+            enemy.column === column &&
+            enemy.row === row
+    );
+
+    if (existingEnemy) {
+
+        // 敵を削除
+        editorEnemies = editorEnemies.filter(
+            enemy =>
+                enemy.column !== column ||
+                enemy.row !== row
+        );
+
+    } else {
+
+        // 敵を配置
+        editorEnemies.push({
+            column: column,
+            row: row
+        });
+
+    }
+
 }
+
 
 
 
