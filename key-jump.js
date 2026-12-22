@@ -433,7 +433,39 @@ function updateCourseEditor() {
 }
 
 
-    // クリックしたマスに足場があるか確認
+function placeEditorPlatform(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    const canvasX =
+        (event.clientX - rect.left) *
+        (canvas.width / rect.width);
+
+    const canvasY =
+        (event.clientY - rect.top) *
+        (canvas.height / rect.height);
+
+    const column = Math.floor(
+        (canvasX - editorGrid.startX) /
+        editorGrid.cellSize
+    );
+
+    const row = Math.floor(
+        (canvasY - editorGrid.startY) /
+        editorGrid.cellSize
+    );
+
+    // グリッドの範囲外なら何もしない
+    if (
+        column < 0 ||
+        column >= editorGrid.columns ||
+        row < 0 ||
+        row >= editorGrid.rows
+    ) {
+        return;
+    }
+
+    // 同じマスに足場があるか確認
     const existingPlatform = editorPlatforms.some(
         platform =>
             platform.column === column &&
@@ -442,7 +474,7 @@ function updateCourseEditor() {
 
     if (existingPlatform) {
 
-        // 同じマスの足場を削除
+        // 足場を削除
         editorPlatforms = editorPlatforms.filter(
             platform =>
                 platform.column !== column ||
@@ -451,29 +483,14 @@ function updateCourseEditor() {
 
     } else {
 
-        // 足場がなければ新しく配置
+        // 足場を配置
         editorPlatforms.push({
             column: column,
             row: row
         });
 
     }
-
-
-
-canvas.addEventListener("pointerdown", (event) => {
-
-    // コースエディター画面以外では反応しない
-    if (scene !== Scene.CourseEditor) {
-        return;
-    }
-
-    // 足場を配置
-    placeEditorPlatform(event);
-
-});
-
-
+}
 
 
 // =========================
