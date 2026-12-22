@@ -60,7 +60,7 @@ const ENEMY_COUNT = 4;
 const enemies = [
 
     {
-        position: { x: 400, y: 930 },
+        position: { x: 360, y: 930 },
         width: 30,
         height: 30,
         speed: 160,
@@ -90,7 +90,7 @@ const enemies = [
     },
 
     {
-        position: { x: 1400, y: 210 },
+        position: { x: 1480, y: 210 },
         width: 30,
         height: 30,
         speed: 140,
@@ -100,6 +100,7 @@ const enemies = [
     }
 
 ];
+
 
 
 
@@ -505,11 +506,11 @@ function resetPlayer() {
 function resetEnemies() {
 
     const initialEnemies = [
-        { x: 400, y: 930, direction: -1 },
-        { x: 900, y: 930, direction: -1 },
-        { x: 1400, y: 570, direction: 1 },
-        { x: 1400, y: 210, direction: -1 }
-    ];
+    { x: 360, y: 930, direction: -1 },
+    { x: 900, y: 930, direction: -1 },
+    { x: 1400, y: 570, direction: 1 },
+    { x: 1480, y: 210, direction: -1 }
+];
 
     for (let i = 0; i < ENEMY_COUNT; i++) {
 
@@ -700,10 +701,10 @@ function updatePlayer(deltaTime) {
 }
 
 
+
 // =========================
 // 敵の更新
 // =========================
-
 
 function updateEnemies(deltaTime) {
 
@@ -717,20 +718,16 @@ function updateEnemies(deltaTime) {
         // 横移動
         // =========================
 
-        const nextX =
+        let nextX =
             enemy.position.x +
             enemy.speed *
             enemy.direction *
             deltaTime;
 
-        let checkX;
-
-        if (enemy.direction > 0) {
-            checkX = nextX + enemy.width;
-        }
-        else {
-            checkX = nextX;
-        }
+        // 移動先の壁判定
+        const checkX = enemy.direction > 0
+            ? nextX + enemy.width - 1
+            : nextX;
 
         const hitWall =
             isWall(checkX, enemy.position.y + 1) ||
@@ -743,12 +740,43 @@ function updateEnemies(deltaTime) {
 
             enemy.direction *= -1;
 
-        }
-        else {
+            nextX =
+                enemy.position.x +
+                enemy.speed *
+                enemy.direction *
+                deltaTime;
 
-            enemy.position.x = nextX;
+        }
+
+        // =========================
+        // 足場の端の判定
+        // =========================
+
+        if (enemy.isGround) {
+
+            const checkFootX = enemy.direction > 0
+                ? nextX + enemy.width + 1
+                : nextX - 1;
+
+            const checkFootY =
+                enemy.position.y + enemy.height + 1;
+
+            // 足場がなければ反転
+            if (!isWall(checkFootX, checkFootY)) {
+
+                enemy.direction *= -1;
+
+                nextX =
+                    enemy.position.x +
+                    enemy.speed *
+                    enemy.direction *
+                    deltaTime;
+
+            }
 
         }
+
+        enemy.position.x = nextX;
 
         // =========================
         // 重力
@@ -767,11 +795,13 @@ function updateEnemies(deltaTime) {
 
         if (enemy.velocityY >= 0) {
 
-            const bottom =
+            const oldBottom = oldY + enemy.height;
+
+            const newBottom =
                 enemy.position.y + enemy.height;
 
             const tileY =
-                Math.floor(bottom / TILE_SIZE);
+                Math.floor(newBottom / TILE_SIZE);
 
             const leftTile =
                 Math.floor(enemy.position.x / TILE_SIZE);
@@ -802,13 +832,15 @@ function updateEnemies(deltaTime) {
                         tileY * TILE_SIZE;
 
                     if (
-                        oldY + enemy.height <= groundY + 2
+                        oldBottom <= groundY + 2 &&
+                        newBottom >= groundY
                     ) {
 
                         enemy.position.y =
                             groundY - enemy.height;
 
                         enemy.velocityY = 0;
+
                         enemy.isGround = true;
 
                         landed = true;
@@ -832,6 +864,7 @@ function updateEnemies(deltaTime) {
     }
 
 }
+
 
 
 
