@@ -544,14 +544,67 @@ function placeEditorStart(event) {
 
 }
 
+
+// =========================
+// ゴール地点の配置
+// =========================
+
+function placeEditorGoal(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    const canvasX =
+        (event.clientX - rect.left) *
+        (canvas.width / rect.width);
+
+    const canvasY =
+        (event.clientY - rect.top) *
+        (canvas.height / rect.height);
+
+    const column = Math.floor(
+        (canvasX - editorGrid.startX) /
+        editorGrid.cellSize
+    );
+
+    const row = Math.floor(
+        (canvasY - editorGrid.startY) /
+        editorGrid.cellSize
+    );
+
+    // グリッドの範囲外なら何もしない
+    if (
+        column < 0 ||
+        column >= editorGrid.columns ||
+        row < 0 ||
+        row >= editorGrid.rows
+    ) {
+        return;
+    }
+
+    // ゴール地点を設定
+    editorGoal = {
+        column: column,
+        row: row
+    };
+
+}
+
+
 canvas.addEventListener("pointerdown", (event) => {
 
     if (scene !== Scene.CourseEditor) {
         return;
     }
 
-    // 左クリック：足場を配置・削除
-    if (event.button === 0) {
+    // Shift + 左クリック：ゴール地点を配置
+    if (event.button === 0 && event.shiftKey) {
+
+        placeEditorGoal(event);
+
+    }
+
+    // 通常の左クリック：足場を配置・削除
+    else if (event.button === 0) {
 
         placeEditorPlatform(event);
 
@@ -565,6 +618,8 @@ canvas.addEventListener("pointerdown", (event) => {
     }
 
 });
+
+
 
 // =========================
 // ゲームクリア
@@ -1598,6 +1653,34 @@ if (editorStart !== null) {
     );
 
 }
+
+
+// =========================
+// ゴール地点を描画
+// =========================
+
+if (editorGoal !== null) {
+
+    const x =
+        editorGrid.startX +
+        editorGoal.column * editorGrid.cellSize;
+
+    const y =
+        editorGrid.startY +
+        editorGoal.row * editorGrid.cellSize;
+
+    ctx.fillStyle = "#FF5555";
+
+    ctx.fillRect(
+        x,
+        y,
+        editorGrid.cellSize,
+        editorGrid.cellSize
+    );
+
+}
+
+
 
 
 // =========================
