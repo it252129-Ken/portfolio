@@ -54,6 +54,9 @@ let editorGoal = null;
 // エディターで配置した敵
 let editorEnemies = [];
 
+// 敵配置モード
+let editorEnemyMode = false;
+
 // =========================
 // プレイヤー
 // =========================
@@ -127,9 +130,6 @@ const enemies = [
 
 ];
 
-
-
-
 // =========================
 // キー入力
 // =========================
@@ -178,6 +178,20 @@ window.addEventListener("blur", () => {
 
     }
 
+});
+
+// Eキーを押したとき
+window.addEventListener("keydown", (event) => {
+    if (event.key.toLowerCase() === "e") {
+        editorEnemyMode = true;
+    }
+});
+
+// Eキーを離したとき
+window.addEventListener("keyup", (event) => {
+    if (event.key.toLowerCase() === "e") {
+        editorEnemyMode = false;
+    }
 });
 
 
@@ -1645,6 +1659,35 @@ function drawCourseEditor() {
         );
 
     });
+
+
+// =========================
+// 配置した敵を描画
+// =========================
+editorEnemies.forEach(enemy => {
+
+    const x = editorGrid.startX +
+        enemy.column * editorGrid.cellSize;
+
+    const y = editorGrid.startY +
+        enemy.row * editorGrid.cellSize;
+
+    // 敵の仮表示
+    ctx.fillStyle = "#9B59B6";
+
+    ctx.fillRect(
+        x + 3,
+        y + 3,
+        editorGrid.cellSize - 6,
+        editorGrid.cellSize - 6
+    );
+
+    // 敵の目
+    ctx.fillStyle = "#FFFFFF";
+
+    ctx.fillRect(x + 8, y + 9, 5, 5);
+    ctx.fillRect(x + 18, y + 9, 5, 5);
+});
 
 
     // =========================
