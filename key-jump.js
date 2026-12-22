@@ -550,11 +550,19 @@ canvas.addEventListener("pointerdown", (event) => {
         return;
     }
 
-    console.log("エディターをクリックしました");
+    // 左クリック：足場を配置・削除
+    if (event.button === 0) {
 
-    placeEditorPlatform(event);
+        placeEditorPlatform(event);
 
-    console.log("現在の足場数:", editorPlatforms.length);
+    }
+
+    // 右クリック：スタート地点を配置
+    else if (event.button === 2) {
+
+        placeEditorStart(event);
+
+    }
 
 });
 
