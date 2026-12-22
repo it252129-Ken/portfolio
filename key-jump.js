@@ -85,8 +85,6 @@ const player = {
 // 敵
 // =========================
 
-const ENEMY_COUNT = 4;
-
 const enemies = [
 
     {
@@ -270,12 +268,10 @@ function initializeMap() {
 
 
     // ゴール
-
     mapData[5][46] = 3;
 
 
     // 地面
-
     for (let x = 1; x < MAP_WIDTH - 1; x++) {
 
         if (
@@ -367,6 +363,115 @@ function initializeMap() {
     mapData[6][46] = 1;
 
 }
+
+ // =========================
+ // エディターのコースをゲームマップに変換
+ // =========================
+
+function applyEditorCourse() {
+
+    // 既存のマップを空にする
+    for (let y = 0; y < MAP_HEIGHT; y++) {
+
+        for (let x = 0; x < MAP_WIDTH; x++) {
+
+            mapData[y][x] = 0;
+
+        }
+
+    }
+
+    // 外周の壁を作る
+    for (let y = 0; y < MAP_HEIGHT; y++) {
+
+        for (let x = 0; x < MAP_WIDTH; x++) {
+
+            if (
+                x === 0 ||
+                x === MAP_WIDTH - 1 ||
+                y === 0
+            ) {
+
+                mapData[y][x] = 1;
+
+            }
+
+        }
+
+    }
+
+    // 足場を反映
+    editorPlatforms.forEach(platform => {
+
+        mapData[platform.row][platform.column] = 1;
+
+    });
+
+    // ゴールを反映
+    if (editorGoal !== null) {
+
+        mapData[editorGoal.row][editorGoal.column] = 3;
+
+    }
+
+}
+
+
+
+    // エディターで配置した敵をゲームに反映
+    enemies.length = 0;
+
+    editorEnemies.forEach(editorEnemy => {
+
+        const x =
+            editorEnemy.column * TILE_SIZE + 5;
+
+        const y =
+            editorEnemy.row * TILE_SIZE + 5;
+
+        enemies.push({
+
+            position: {
+                x: x,
+                y: y
+            },
+
+            width: 30,
+            height: 30,
+
+            speed: 160,
+            direction: 1,
+
+            velocityY: 0,
+            isGround: false,
+
+            // リトライ用の初期位置
+            initialPosition: {
+                x: x,
+                y: y
+            }
+
+        });
+
+    });
+
+
+
+    // スタート地点をプレイヤーに反映
+    if (editorStart !== null) {
+
+        player.position.x =
+            editorStart.column * TILE_SIZE + 5;
+
+        player.position.y =
+            editorStart.row * TILE_SIZE + 5;
+
+        player.velocityY = 0;
+        player.isGround = false;
+
+    }
+
+
 
 
 // =========================
@@ -830,31 +935,26 @@ function resetPlayer() {
 // 敵を初期位置へ戻す
 // =========================
 
+
 function resetEnemies() {
 
-    const initialEnemies = [
-    { x: 360, y: 930, direction: -1 },
-    { x: 900, y: 930, direction: -1 },
-    { x: 1400, y: 570, direction: 1 },
-    { x: 1480, y: 210, direction: -1 }
-];
+    enemies.forEach(enemy => {
 
-    for (let i = 0; i < ENEMY_COUNT; i++) {
+        if (enemy.initialPosition) {
 
-        const enemy = enemies[i];
-        const initial = initialEnemies[i];
+            enemy.position.x = enemy.initialPosition.x;
+            enemy.position.y = enemy.initialPosition.y;
 
-        enemy.position.x = initial.x;
-        enemy.position.y = initial.y;
+        }
 
         enemy.velocityY = 0;
-        enemy.isGround = true;
+        enemy.isGround = false;
+        enemy.direction = 1;
 
-        enemy.direction = initial.direction;
+    });
 
-    }
+}
 
-}    
 
 
 // =========================
