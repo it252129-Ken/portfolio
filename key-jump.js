@@ -9,7 +9,8 @@ const ctx = canvas.getContext("2d");
 const Scene = {
     Title: 0,
     GamePlay: 1,
-    GameClear: 2,HowToPlay: 3
+    GameClear: 2,
+    HowToPlay: 3
 };
 
 let scene = Scene.Title;
