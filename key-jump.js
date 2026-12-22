@@ -45,6 +45,12 @@ const editorGrid = {
 // 配置した足場を保存する配列
 let editorPlatforms = [];
 
+// スタート地点
+let editorStart = null;
+
+// ゴール地点
+let editorGoal = null;
+
 
 // =========================
 // プレイヤー
@@ -490,6 +496,52 @@ function placeEditorPlatform(event) {
         });
 
     }
+}
+
+
+
+// =========================
+// スタート地点の配置
+// =========================
+
+function placeEditorStart(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    const canvasX =
+        (event.clientX - rect.left) *
+        (canvas.width / rect.width);
+
+    const canvasY =
+        (event.clientY - rect.top) *
+        (canvas.height / rect.height);
+
+    const column = Math.floor(
+        (canvasX - editorGrid.startX) /
+        editorGrid.cellSize
+    );
+
+    const row = Math.floor(
+        (canvasY - editorGrid.startY) /
+        editorGrid.cellSize
+    );
+
+    // グリッドの範囲外なら何もしない
+    if (
+        column < 0 ||
+        column >= editorGrid.columns ||
+        row < 0 ||
+        row >= editorGrid.rows
+    ) {
+        return;
+    }
+
+    // スタート地点を設定
+    editorStart = {
+        column: column,
+        row: row
+    };
+
 }
 
 canvas.addEventListener("pointerdown", (event) => {
@@ -1490,6 +1542,32 @@ function drawCourseEditor() {
         );
 
     });
+
+
+    // =========================
+// スタート地点を描画
+// =========================
+
+if (editorStart !== null) {
+
+    const x =
+        editorGrid.startX +
+        editorStart.column * editorGrid.cellSize;
+
+    const y =
+        editorGrid.startY +
+        editorStart.row * editorGrid.cellSize;
+
+    ctx.fillStyle = "#00FF66";
+
+    ctx.fillRect(
+        x,
+        y,
+        editorGrid.cellSize,
+        editorGrid.cellSize
+    );
+
+}
 
 
     // 説明
