@@ -397,6 +397,26 @@ function updateHowToPlay() {
 
 
 
+/* =========================
+   コースエディター更新
+========================= */
+
+function updateCourseEditor() {
+
+    // Tキー：タイトルに戻る
+    if (keys["KeyT"]) {
+
+        scene = Scene.Title;
+
+        keys["KeyT"] = false;
+
+        return;
+
+    }
+
+}
+
+
 
 // =========================
 // ゲームクリア
@@ -1278,6 +1298,104 @@ function drawHowToPlay() {
     );
 
 }
+
+
+/* =========================
+   コースエディター描画
+========================= */
+
+function drawCourseEditor() {
+
+    // 背景
+    ctx.fillStyle = "#101827";
+
+    ctx.fillRect(
+        0, 0,
+        canvas.width,
+        canvas.height
+    );
+
+    // タイトル
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textAlign = "center";
+    ctx.font = "bold 35px Arial";
+
+    ctx.fillText(
+        "COURSE EDITOR",
+        canvas.width / 2,
+        50
+    );
+
+    // 編集エリア
+    const startX = 80;
+    const startY = 100;
+
+    const cellSize = 30;
+
+    const columns = 26;
+    const rows = 11;
+
+    // マス目
+    ctx.strokeStyle = "#40516B";
+    ctx.lineWidth = 1;
+
+    for (let x = 0; x <= columns; x++) {
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            startX + x * cellSize,
+            startY
+        );
+
+        ctx.lineTo(
+            startX + x * cellSize,
+            startY + rows * cellSize
+        );
+
+        ctx.stroke();
+
+    }
+
+    for (let y = 0; y <= rows; y++) {
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            startX,
+            startY + y * cellSize
+        );
+
+        ctx.lineTo(
+            startX + columns * cellSize,
+            startY + y * cellSize
+        );
+
+        ctx.stroke();
+
+    }
+
+    // 説明
+    ctx.fillStyle = "#A8E8FF";
+    ctx.font = "18px Arial";
+
+    ctx.fillText(
+        "ここにオリジナルコースを作成します！",
+        canvas.width / 2,
+        470
+    );
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "16px Arial";
+
+    ctx.fillText(
+        "T : TITLE",
+        canvas.width / 2,
+        490
+    );
+
+}
+
 
 // =========================
 // クリア画面
