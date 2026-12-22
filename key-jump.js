@@ -498,10 +498,13 @@ canvas.addEventListener("pointerdown", (event) => {
         return;
     }
 
+    console.log("エディターをクリックしました");
+
     placeEditorPlatform(event);
 
-});
+    console.log("現在の足場数:", editorPlatforms.length);
 
+});
 
 // =========================
 // ゲームクリア
