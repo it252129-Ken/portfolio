@@ -51,6 +51,8 @@ let editorStart = null;
 // ゴール地点
 let editorGoal = null;
 
+// エディターで配置した敵
+let editorEnemies = [];
 
 // =========================
 // プレイヤー
@@ -588,6 +590,44 @@ function placeEditorGoal(event) {
     };
 
 }
+
+
+
+// =========================
+// エディターに敵を配置
+// =========================
+function placeEditorEnemy(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    const mouseX = (event.clientX - rect.left) * (canvas.width / rect.width);
+    const mouseY = (event.clientY - rect.top) * (canvas.height / rect.height);
+
+    const column = Math.floor(
+        (mouseX - editorGrid.startX) / editorGrid.cellSize
+    );
+
+    const row = Math.floor(
+        (mouseY - editorGrid.startY) / editorGrid.cellSize
+    );
+
+    // グリッド外なら配置しない
+    if (
+        column < 0 ||
+        column >= editorGrid.columns ||
+        row < 0 ||
+        row >= editorGrid.rows
+    ) {
+        return;
+    }
+
+    // 敵を配置
+    editorEnemies.push({
+        column: column,
+        row: row
+    });
+}
+
 
 
 canvas.addEventListener("pointerdown", (event) => {
