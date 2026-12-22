@@ -34,12 +34,13 @@ const mapData = [];
 // コースエディター設定
 // =========================
 
+
 const editorGrid = {
-    startX: 80,
-    startY: 100,
-    cellSize: 30,
-    columns: 26,
-    rows: 11
+    startX: 96,
+    startY: 80,
+    cellSize: 16,
+    columns: 48,
+    rows: 25
 };
 
 // 配置した足場を保存する配列
