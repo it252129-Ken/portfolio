@@ -362,6 +362,17 @@ function updateTitle() {
         return;
     }
 
+    // Cキー：コースエディターを開く
+if (keys["KeyC"]) {
+
+    scene = Scene.CourseEditor;
+
+    keys["KeyC"] = false;
+
+    return;
+
+}
+
 }
 
 
@@ -1144,6 +1155,24 @@ function drawTitle() {
         canvas.width / 2,
         445
     );
+
+
+    // COURSE EDIT ボタン
+ctx.fillStyle = "#287BA6";
+ctx.fillRect(330, 410, 300, 55);
+
+ctx.strokeStyle = "#A8E8FF";
+ctx.lineWidth = 2;
+ctx.strokeRect(330, 410, 300, 55);
+
+ctx.fillStyle = "#FFFFFF";
+ctx.font = "bold 25px Arial";
+
+ctx.fillText(
+    "COURSE EDIT",
+    canvas.width / 2,
+    447
+);
 
 }
 
