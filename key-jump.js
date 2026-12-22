@@ -10,7 +10,9 @@ const Scene = {
     Title: 0,
     GamePlay: 1,
     GameClear: 2,
-    HowToPlay: 3
+    HowToPlay: 3,
+    CourseSelect: 4,
+    CourseEditor: 5
 };
 
 let scene = Scene.Title;
