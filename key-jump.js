@@ -467,11 +467,28 @@ function placeEditorPlatform(event) {
         return;
     }
 
-    // 足場を配置
+   // すでに足場があるか確認
+const existingIndex = editorPlatforms.findIndex(
+    platform =>
+        platform.column === column &&
+        platform.row === row
+);
+
+// 足場があれば削除
+if (existingIndex !== -1) {
+
+    editorPlatforms.splice(existingIndex, 1);
+
+}
+// 足場がなければ配置
+else {
+
     editorPlatforms.push({
         column: column,
         row: row
     });
+
+ }
 
 }
 
