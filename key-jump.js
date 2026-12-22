@@ -983,6 +983,10 @@ function update(deltaTime) {
             updateHowToPlay();
             break;
 
+            case Scene.CourseEditor:
+            updateCourseEditor();
+            break;
+
     }
 
 }
@@ -1506,6 +1510,12 @@ function render() {
     else if (scene === Scene.HowToPlay) {
 
         drawHowToPlay();
+
+    }
+
+    else if (scene === Scene.CourseEditor) {
+
+    drawCourseEditor();
 
     }
 
