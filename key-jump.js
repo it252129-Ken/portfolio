@@ -644,14 +644,22 @@ function placeEditorEnemy(event) {
 
 
 
+
 canvas.addEventListener("pointerdown", (event) => {
 
     if (scene !== Scene.CourseEditor) {
         return;
     }
 
+    // Eキーを押しながら左クリック：敵を配置
+    if (event.button === 0 && editorEnemyMode) {
+
+        placeEditorEnemy(event);
+
+    }
+
     // Shift + 左クリック：ゴール地点を配置
-    if (event.button === 0 && event.shiftKey) {
+    else if (event.button === 0 && event.shiftKey) {
 
         placeEditorGoal(event);
 
@@ -672,6 +680,7 @@ canvas.addEventListener("pointerdown", (event) => {
     }
 
 });
+
 
 
 
