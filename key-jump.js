@@ -1633,29 +1633,7 @@ if (editorStart !== null) {
 }
 
 
-    // 説明
-    ctx.fillStyle = "#A8E8FF";
-    ctx.font = "18px Arial";
-
-    ctx.fillText(
-        "ここにオリジナルコースを作成します！",
-        canvas.width / 2,
-        470
-    );
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "16px Arial";
-
-    ctx.fillText(
-        "T : TITLE",
-        canvas.width / 2,
-        490
-    );
-
-}
-
-
-// =========================
+    // =========================
 // ゴール地点を描画
 // =========================
 
@@ -1679,8 +1657,29 @@ if (editorGoal !== null) {
     );
 
 }
+    
 
 
+    // 説明
+    ctx.fillStyle = "#A8E8FF";
+    ctx.font = "18px Arial";
+
+    ctx.fillText(
+        "ここにオリジナルコースを作成します！",
+        canvas.width / 2,
+        470
+    );
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "16px Arial";
+
+    ctx.fillText(
+        "T : TITLE",
+        canvas.width / 2,
+        490
+    );
+
+}
 
 
 // =========================
