@@ -433,64 +433,33 @@ function updateCourseEditor() {
 }
 
 
-function placeEditorPlatform(event) {
-
-    // キャンバス上のクリック位置を取得
-    const rect = canvas.getBoundingClientRect();
-
-    const canvasX =
-        (event.clientX - rect.left) *
-        (canvas.width / rect.width);
-
-    const canvasY =
-        (event.clientY - rect.top) *
-        (canvas.height / rect.height);
-
-    // マス目の列と行を計算
-    const column = Math.floor(
-        (canvasX - editorGrid.startX) /
-        editorGrid.cellSize
+    // クリックしたマスに足場があるか確認
+    const existingPlatform = editorPlatforms.some(
+        platform =>
+            platform.column === column &&
+            platform.row === row
     );
 
-    const row = Math.floor(
-        (canvasY - editorGrid.startY) /
-        editorGrid.cellSize
-    );
+    if (existingPlatform) {
 
-    // マス目の範囲外なら何もしない
-    if (
-        column < 0 ||
-        column >= editorGrid.columns ||
-        row < 0 ||
-        row >= editorGrid.rows
-    ) {
-        return;
+        // 同じマスの足場を削除
+        editorPlatforms = editorPlatforms.filter(
+            platform =>
+                platform.column !== column ||
+                platform.row !== row
+        );
+
+    } else {
+
+        // 足場がなければ新しく配置
+        editorPlatforms.push({
+            column: column,
+            row: row
+        });
+
     }
 
-   // すでに足場があるか確認
-const existingIndex = editorPlatforms.findIndex(
-    platform =>
-        platform.column === column &&
-        platform.row === row
-);
 
-// 足場があれば削除
-if (existingIndex !== -1) {
-
-    editorPlatforms.splice(existingIndex, 1);
-
-}
-// 足場がなければ配置
-else {
-
-    editorPlatforms.push({
-        column: column,
-        row: row
-    });
-
- }
-
-}
 
 canvas.addEventListener("pointerdown", (event) => {
 
