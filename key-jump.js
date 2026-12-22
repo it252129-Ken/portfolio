@@ -31,6 +31,22 @@ const mapData = [];
 
 
 // =========================
+// コースエディター設定
+// =========================
+
+const editorGrid = {
+    startX: 80,
+    startY: 100,
+    cellSize: 30,
+    columns: 26,
+    rows: 11
+};
+
+// 配置した足場を保存する配列
+let editorPlatforms = [];
+
+
+// =========================
 // プレイヤー
 // =========================
 
@@ -415,6 +431,62 @@ function updateCourseEditor() {
     }
 
 }
+
+
+function placeEditorPlatform(event) {
+
+    // キャンバス上のクリック位置を取得
+    const rect = canvas.getBoundingClientRect();
+
+    const canvasX =
+        (event.clientX - rect.left) *
+        (canvas.width / rect.width);
+
+    const canvasY =
+        (event.clientY - rect.top) *
+        (canvas.height / rect.height);
+
+    // マス目の列と行を計算
+    const column = Math.floor(
+        (canvasX - editorGrid.startX) /
+        editorGrid.cellSize
+    );
+
+    const row = Math.floor(
+        (canvasY - editorGrid.startY) /
+        editorGrid.cellSize
+    );
+
+    // マス目の範囲外なら何もしない
+    if (
+        column < 0 ||
+        column >= editorGrid.columns ||
+        row < 0 ||
+        row >= editorGrid.rows
+    ) {
+        return;
+    }
+
+    // 足場を配置
+    editorPlatforms.push({
+        column: column,
+        row: row
+    });
+
+}
+
+canvas.addEventListener("pointerdown", (event) => {
+
+    // コースエディター画面以外では反応しない
+    if (scene !== Scene.CourseEditor) {
+        return;
+    }
+
+    // 足場を配置
+    placeEditorPlatform(event);
+
+});
+
 
 
 
@@ -1378,6 +1450,35 @@ function drawCourseEditor() {
         ctx.stroke();
 
     }
+
+
+    // =========================
+    // 配置した足場を描画
+    // =========================
+
+    editorPlatforms.forEach(platform => {
+
+        const x =
+            editorGrid.startX +
+            platform.column * editorGrid.cellSize;
+
+        const y =
+            editorGrid.startY +
+            platform.row * editorGrid.cellSize;
+
+        // 足場の色
+        ctx.fillStyle = "#58A6FF";
+
+        // 足場を描画
+        ctx.fillRect(
+            x,
+            y,
+            editorGrid.cellSize,
+            editorGrid.cellSize
+        );
+
+    });
+
 
     // 説明
     ctx.fillStyle = "#A8E8FF";
