@@ -1620,14 +1620,16 @@ function drawCourseEditor() {
         50
     );
 
-    // 編集エリア
-    const startX = 80;
-    const startY = 100;
+    
+// 編集エリア
+const startX = editorGrid.startX;
+const startY = editorGrid.startY;
 
-    const cellSize = 30;
+const cellSize = editorGrid.cellSize;
 
-    const columns = 26;
-    const rows = 11;
+const columns = editorGrid.columns;
+const rows = editorGrid.rows;
+
 
     // マス目
     ctx.strokeStyle = "#40516B";
