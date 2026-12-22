@@ -492,6 +492,16 @@ function placeEditorPlatform(event) {
     }
 }
 
+canvas.addEventListener("pointerdown", (event) => {
+
+    if (scene !== Scene.CourseEditor) {
+        return;
+    }
+
+    placeEditorPlatform(event);
+
+});
+
 
 // =========================
 // ゲームクリア
