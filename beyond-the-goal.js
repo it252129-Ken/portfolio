@@ -482,6 +482,7 @@ function createStageObjects() {
         data.switches.forEach(s => switches.push(new SwitchObject(s.x, s.y)));
     }
     obstacles = (data.hazards || []).map(h => ({ ...h }));
+    crates = (data.crates || []).map(c => ({ ...c }));
     meteors = [];
     if (data.meteors) {
         for (let i = 0; i < 7; i++) {
@@ -883,6 +884,46 @@ function drawPlatforms() {
     }
 }
 
+
+// ------------------------------
+// 木箱の描画
+// ------------------------------
+function drawCrates() {
+    for (const crate of crates) {
+        const x = crate.x - cameraX;
+
+        ctx.save();
+
+        // 木箱本体
+        ctx.fillStyle = "#9b6335";
+        ctx.fillRect(x, crate.y, crate.w, crate.h);
+
+        // 枠線
+        ctx.strokeStyle = "#54331f";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(x, crate.y, crate.w, crate.h);
+
+        // 木目
+        ctx.strokeStyle = "#d49a5c";
+        ctx.lineWidth = 3;
+
+        ctx.beginPath();
+        ctx.moveTo(x + 8, crate.y + 8);
+        ctx.lineTo(x + crate.w - 8, crate.y + crate.h - 8);
+
+        ctx.moveTo(x + crate.w - 8, crate.y + 8);
+        ctx.lineTo(x + 8, crate.y + crate.h - 8);
+
+        ctx.stroke();
+
+        ctx.restore();
+    }
+}
+
+
+
+
+
 function drawWall() {
     const wall = stageData[stage].wall;
     if (!wall || wallOpen) return;
@@ -966,6 +1007,7 @@ function drawDarkness() {
 
 function drawGame() {
     drawBackground();
+    drawCrates();
     drawPlatforms();
     drawWall();
     drawHazards();
