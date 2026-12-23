@@ -800,31 +800,27 @@ executeAttack(target) {
         return false;
     }
 
+    // 攻撃する前に現在のキャラクターを取得
+    const character =
+        this.battleSystem.getCurrentCharacter();
+
     const success = this.battleSystem.attack(target);
 
-   // 現在行動しているキャラクターを取得
-const character =
-    this.battleSystem.getCurrentCharacter();
+    // 勇者の通常攻撃だけスラッシュ音を再生
+    if (success && character?.id === "swordsman") {
+        this.audioManager.playSE("slash");
+    }
 
-// 勇者の通常攻撃だけスラッシュ音を再生
-if (success && character.id === "swordsman") {
-    this.audioManager.playSE("slash");
+    // 敵を倒した場合は図鑑に登録
+    if (success && !target.isAlive()) {
+        this.registerDefeatedMonster(target);
+    }
+
+    this.battleRenderer.drawEnemies(this.currentEnemies);
+    this.updateBattleUI();
+
+    return success;
 }
-   
-
-// 敵を倒した場合は図鑑に登録
-if (success && !target.isAlive()) {
-
-    this.registerDefeatedMonster(target);
-
-  }
-
-   this.battleRenderer.drawEnemies(this.currentEnemies);
-   this.updateBattleUI();
-
-  return success;
-}
-
 
     /* =========================
        防御
