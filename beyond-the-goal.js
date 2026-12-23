@@ -253,7 +253,10 @@ const stageData = {
         switch: { x: 270, y: FLOOR_Y - 30 },
         door: { x: 1780, y: FLOOR_Y - 76 },
         wall: { x: 430, y: 300, w: 28, h: 120 },
-        hazards: []
+        hazards: [],
+crates: [
+    { x: 1040, y: FLOOR_Y - 40, w: 42, h: 40 }
+]
     },
     2: {
         width: 2200,
@@ -327,6 +330,7 @@ let door;
 let switches = [];
 let obstacles = [];
 let meteors = [];
+let crates = [];
 let removedPlatforms = new Set();
 let platformRespawnTimers = new Map();
 let wallOpen = false;
