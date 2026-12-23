@@ -934,6 +934,7 @@ else if (skill.type === "allHeal") {
 // =========================
 
 const seNames = {
+     slash: "slash",
     fire: "fire",
     flameBurst: "flameBurst",
     heal: "heal",
