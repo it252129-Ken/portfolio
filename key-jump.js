@@ -365,25 +365,20 @@ function initializeMap() {
 }
 
  // =========================
- // エディターのコースをゲームマップに変換
- // =========================
+// エディターのコースをゲームマップに変換
+// =========================
 
 function applyEditorCourse() {
 
-    // 既存のマップを空にする
+    // マップを空にする
     for (let y = 0; y < MAP_HEIGHT; y++) {
-
         for (let x = 0; x < MAP_WIDTH; x++) {
-
             mapData[y][x] = 0;
-
         }
-
     }
 
-    // 外周の壁を作る
+    // 外周の壁
     for (let y = 0; y < MAP_HEIGHT; y++) {
-
         for (let x = 0; x < MAP_WIDTH; x++) {
 
             if (
@@ -391,30 +386,63 @@ function applyEditorCourse() {
                 x === MAP_WIDTH - 1 ||
                 y === 0
             ) {
-
                 mapData[y][x] = 1;
-
             }
 
         }
-
     }
 
     // 足場を反映
     editorPlatforms.forEach(platform => {
-
         mapData[platform.row][platform.column] = 1;
-
     });
 
     // ゴールを反映
     if (editorGoal !== null) {
-
         mapData[editorGoal.row][editorGoal.column] = 3;
+    }
+
+    // 敵を反映
+    enemies.length = 0;
+
+    editorEnemies.forEach(editorEnemy => {
+
+        const x = editorEnemy.column * TILE_SIZE + 5;
+        const y = editorEnemy.row * TILE_SIZE + 5;
+
+        enemies.push({
+            position: { x, y },
+            width: 30,
+            height: 30,
+            speed: 160,
+            direction: 1,
+            velocityY: 0,
+            isGround: false,
+            initialPosition: { x, y }
+        });
+
+    });
+
+    // スタート地点を反映
+    if (editorStart !== null) {
+
+        player.position.x =
+            editorStart.column * TILE_SIZE + 5;
+
+        player.position.y =
+            editorStart.row * TILE_SIZE + 5;
+
+        player.velocityY = 0;
+        player.isGround = false;
 
     }
 
 }
+
+
+
+
+
 
 
 
@@ -1182,7 +1210,7 @@ function updateEnemies(deltaTime) {
 
     const gravity = 900;
 
-    for (let i = 0; i < ENEMY_COUNT; i++) {
+   for (let i = 0; i < enemies.length; i++) {
 
         const enemy = enemies[i];
 
@@ -1369,7 +1397,7 @@ function checkCollision(a, b) {
 
 function checkEnemyCollision() {
 
-    for (let i = 0; i < ENEMY_COUNT; i++) {
+   for (let i = 0; i < enemies.length; i++) {
 
         const enemy = enemies[i];
 
@@ -1503,7 +1531,7 @@ function drawPlayer(scale) {
 
 function drawEnemies(scale) {
 
-    for (let i = 0; i < ENEMY_COUNT; i++) {
+    for (let i = 0; i < enemies.length; i++) {
 
         const enemy = enemies[i];
 
