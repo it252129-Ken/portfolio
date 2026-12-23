@@ -255,7 +255,7 @@ const stageData = {
         wall: { x: 430, y: 300, w: 28, h: 120 },
         hazards: [],
 crates: [
-    { x: 1040, y: FLOOR_Y - 40, w: 42, h: 40 }
+    { x: 350, y: FLOOR_Y - 40, w: 42, h: 40 }
 ]
     },
     2: {
@@ -637,14 +637,26 @@ function checkCrateCollision() {
 
         if (!overlapsY) continue;
 
-        // 右から押す
-        if (
-            player.vx > 0 &&
-            playerRight > crate.x &&
-            player.x < crate.x
-        ) {
-            crate.x = playerRight;
-        }
+            // 右から押す
+if (
+    player.vx > 0 &&
+    playerRight > crate.x &&
+    player.x < crate.x
+) {
+    const wall = stageData[stage].wall;
+
+    const maxX = wall && !wallOpen
+        ? wall.x - crate.w
+        : stageData[stage].width - crate.w;
+
+    crate.x = Math.min(playerRight, maxX);
+
+    // 木箱が壁に到達したらプレイヤーも止める
+    if (playerRight > crate.x) {
+        player.x = crate.x - player.width;
+        player.vx = 0;
+    }
+}
 
         // 左から押す
         else if (
