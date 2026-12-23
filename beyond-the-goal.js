@@ -586,6 +586,45 @@ function checkWallCollision() {
     }
 }
 
+
+// ------------------------------
+// 木箱との衝突・押す処理
+// ------------------------------
+function checkCrateCollision() {
+    for (const crate of crates) {
+
+        const playerRight = player.x + player.width;
+        const playerBottom = player.y + player.height;
+
+        const overlapsY =
+            playerBottom > crate.y + 5 &&
+            player.y < crate.y + crate.h - 5;
+
+        if (!overlapsY) continue;
+
+        // 右から押す
+        if (
+            player.vx > 0 &&
+            playerRight > crate.x &&
+            player.x < crate.x
+        ) {
+            crate.x = playerRight;
+        }
+
+        // 左から押す
+        else if (
+            player.vx < 0 &&
+            player.x < crate.x + crate.w &&
+            playerRight > crate.x + crate.w
+        ) {
+            crate.x = player.x - crate.w;
+        }
+    }
+}
+
+
+
+
 function respawn() {
     playSound(audio.falling);
     player.reset(stageData[stage].spawn);
@@ -765,6 +804,7 @@ function updateGame(dt) {
 
     player.update(dt);
     checkPlatformCollision();
+    checkCrateCollision();
     checkWallCollision();
 
     if (player.y > SCREEN_HEIGHT + 250) respawn();
