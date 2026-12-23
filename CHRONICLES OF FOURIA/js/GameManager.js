@@ -74,7 +74,7 @@ this.bossData = {
     volcano: {
         id: "ruinsMaster",
         name: "遺跡の主",
-        hp: 1000,
+        hp: 1400,
         attack: 55,
         defense: 25,
         exp: 700,
@@ -84,7 +84,7 @@ this.bossData = {
     snow: {
         id: "whiteGhost",
         name: "ホワイトゴースト",
-        hp: 1200,
+        hp: 1600,
         attack: 65,
         defense: 30,
         exp: 900,
@@ -94,7 +94,7 @@ this.bossData = {
     castle: {
         id: "dios",
         name: "魔王ディオス",
-        hp: 1600,
+        hp: 1800,
         attack: 80,
         defense: 35,
         exp: 1500,
