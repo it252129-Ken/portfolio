@@ -25,6 +25,19 @@ export default class AudioManager {
            castleBoss: "Resource/Music/ディオス戦.mp3"
         };
 
+       // =========================
+       // 効果音ファイルの登録
+       // =========================
+
+       this.se = {
+      slash: "Resource/Music/スラッシュ.mp3",
+    heal: "Resource/Music/ヒール.mp3",
+    fire: "Resource/Music/ファイア.mp3",
+    flameBurst: "Resource/Music/フレイムバースト.mp3",
+    holyHeal: "Resource/Music/ホリーヒール.mp3",
+    arrow: "Resource/Music/矢を放つ.mp3"
+        };
+
         // 音楽再生用オブジェクト
         this.audio = new Audio();
 
@@ -64,6 +77,32 @@ export default class AudioManager {
             console.log("音楽を再生できませんでした:", error);
         });
     }
+
+   // =========================
+// 効果音再生
+// =========================
+
+playSE(seName) {
+
+    // 効果音ファイルを取得
+    const sePath = this.se[seName];
+
+    if (!sePath) {
+        console.error("効果音が見つかりません:", seName);
+        return;
+    }
+
+    // 効果音を再生
+    const seAudio = new Audio(sePath);
+
+    // 効果音の音量
+    seAudio.volume = 0.6;
+
+    seAudio.play().catch(error => {
+        console.log("効果音を再生できませんでした:", error);
+    });
+}
+
 
 
     // 音楽停止
