@@ -322,6 +322,9 @@ if (isBossEncounter) {
     // 戦闘画面を表示
     this.uiManager.showBattleScreen();
 
+   // 新しい敵とパーティーの情報を画面に反映
+this.updateBattleUI();
+
    // 前回の戦闘表示をリセット
 this.uiManager.updateBattleMessage("");
 this.uiManager.updateBattleLog([]);
