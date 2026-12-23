@@ -545,20 +545,54 @@ function updateHowToPlay() {
    コースエディター更新
 ========================= */
 
+// =========================
+// コースエディター更新
+// =========================
+
 function updateCourseEditor() {
 
-    // Tキー：タイトルに戻る
+    // Tキーでタイトルへ戻る
     if (keys["KeyT"]) {
 
         scene = Scene.Title;
-
         keys["KeyT"] = false;
 
         return;
 
     }
 
+    // Pキーでプレイテスト
+    if (keys["KeyP"]) {
+
+        // スタートとゴールが配置されているか確認
+        if (editorStart === null || editorGoal === null) {
+
+            console.log("スタートとゴールを配置してください！");
+
+        }
+        else {
+
+            // 作成したコースをゲームに反映
+            applyEditorCourse();
+
+            // プレイヤーの状態をリセット
+            resetPlayer();
+
+            // ゲーム開始
+            scene = Scene.GamePlay;
+
+            spacePressedLastFrame = false;
+
+        }
+
+        keys["KeyP"] = false;
+
+        return;
+
+    }
+
 }
+
 
 
 function placeEditorPlatform(event) {
@@ -923,8 +957,21 @@ function isSafeTile(x, y) {
 
 function resetPlayer() {
 
-    player.position.x = 60;
-    player.position.y = 850;
+    if (editorStart !== null && scene === Scene.GamePlay) {
+
+        player.position.x =
+            editorStart.column * TILE_SIZE + 5;
+
+        player.position.y =
+            editorStart.row * TILE_SIZE + 5;
+
+    }
+    else {
+
+        player.position.x = 60;
+        player.position.y = 850;
+
+    }
 
     player.velocityY = 0;
     player.isGround = false;
@@ -1881,25 +1928,25 @@ if (editorGoal !== null) {
 }
     
 
+// 説明
+ctx.fillStyle = "#A8E8FF";
+ctx.font = "18px Arial";
 
-    // 説明
-    ctx.fillStyle = "#A8E8FF";
-    ctx.font = "18px Arial";
+ctx.fillText(
+    "P : PLAY TEST",
+    canvas.width / 2,
+    470
+);
 
-    ctx.fillText(
-        "ここにオリジナルコースを作成します！",
-        canvas.width / 2,
-        470
-    );
+ctx.fillStyle = "#FFFFFF";
+ctx.font = "16px Arial";
 
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "16px Arial";
-
-    ctx.fillText(
-        "T : TITLE",
-        canvas.width / 2,
-        490
-    );
+ctx.fillText(
+    "T : TITLE",
+    canvas.width / 2,
+    490
+);
+    
 
 }
 
