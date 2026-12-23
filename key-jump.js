@@ -575,11 +575,11 @@ function updateCourseEditor() {
             // 作成したコースをゲームに反映
             applyEditorCourse();
 
-            // プレイヤーの状態をリセット
-            resetPlayer();
-
             // ゲーム開始
             scene = Scene.GamePlay;
+
+             // プレイヤーの状態をリセット
+            resetPlayer();
 
             spacePressedLastFrame = false;
 
