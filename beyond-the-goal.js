@@ -556,18 +556,53 @@ function getActivePlatforms() {
 
 function checkPlatformCollision() {
     player.grounded = false;
+
     const oldBottom = player.previousY + player.height;
     const newBottom = player.y + player.height;
 
+    let landingPlatform = null;
+
+    // 通常の足場を確認
     for (const p of getActivePlatforms()) {
-        const overlapsX = player.x + player.width > p.x && player.x < p.x + p.w;
-        const crossedTop = oldBottom <= p.y + 8 && newBottom >= p.y && player.vy >= 0;
+        const overlapsX =
+            player.x + player.width > p.x &&
+            player.x < p.x + p.w;
+
+        const crossedTop =
+            oldBottom <= p.y + 8 &&
+            newBottom >= p.y &&
+            player.vy >= 0;
+
         if (overlapsX && crossedTop) {
-            player.y = p.y - player.height;
-            player.vy = 0;
-            player.grounded = true;
-            break;
+            if (!landingPlatform || p.y < landingPlatform.y) {
+                landingPlatform = p;
+            }
         }
+    }
+
+    // 木箱も足場として確認
+    for (const crate of crates) {
+        const overlapsX =
+            player.x + player.width > crate.x &&
+            player.x < crate.x + crate.w;
+
+        const crossedTop =
+            oldBottom <= crate.y + 8 &&
+            newBottom >= crate.y &&
+            player.vy >= 0;
+
+        if (overlapsX && crossedTop) {
+            if (!landingPlatform || crate.y < landingPlatform.y) {
+                landingPlatform = crate;
+            }
+        }
+    }
+
+    // 一番上にある足場に着地
+    if (landingPlatform) {
+        player.y = landingPlatform.y - player.height;
+        player.vy = 0;
+        player.grounded = true;
     }
 }
 
