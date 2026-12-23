@@ -802,8 +802,12 @@ executeAttack(target) {
 
     const success = this.battleSystem.attack(target);
 
-// 通常攻撃の効果音
-if (success) {
+   // 現在行動しているキャラクターを取得
+const character =
+    this.battleSystem.getCurrentCharacter();
+
+// 勇者の通常攻撃だけスラッシュ音を再生
+if (success && character.id === "swordsman") {
     this.audioManager.playSE("slash");
 }
    
