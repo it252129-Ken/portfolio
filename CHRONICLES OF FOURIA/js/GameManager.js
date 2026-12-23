@@ -802,6 +802,12 @@ executeAttack(target) {
 
     const success = this.battleSystem.attack(target);
 
+// 通常攻撃の効果音
+if (success) {
+    this.audioManager.playSE("slash");
+}
+   
+
 // 敵を倒した場合は図鑑に登録
 if (success && !target.isAlive()) {
 
@@ -921,6 +927,24 @@ else if (skill.type === "allHeal") {
     this.battleSystem.addLog(
         result.message
     );
+   
+
+   // =========================
+// スキル効果音
+// =========================
+
+const seNames = {
+    fire: "fire",
+    flameBurst: "flameBurst",
+    heal: "heal",
+    holyHeal: "holyHeal",
+   spreadShot: "arrow"
+};
+
+// スキルに対応した効果音を再生
+if (seNames[skillId]) {
+    this.audioManager.playSE(seNames[skillId]);
+}
 
     // 攻撃で倒した敵を図鑑に登録
 if (skill.type === "attack") {
