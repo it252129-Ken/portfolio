@@ -643,7 +643,7 @@ function checkCrateCollision() {
             playerRight > crate.x &&
             player.x < crate.x
         ) {
-            crate.x = player.x - crate.w;
+            crate.x = playerRight;
         }
 
         // 左から押す
@@ -652,11 +652,10 @@ function checkCrateCollision() {
             player.x < crate.x + crate.w &&
             playerRight > crate.x + crate.w
         ) {
-            crate.x = playerRight;
+            crate.x = player.x - crate.w;
         }
     }
 }
-
 
 
 
