@@ -809,10 +809,22 @@ executeAttack(target) {
 
     const success = this.battleSystem.attack(target);
 
-    // 勇者の通常攻撃だけスラッシュ音を再生
-    if (success && character?.id === "swordsman") {
-        this.audioManager.playSE("slash");
+   // 職業ごとの通常攻撃効果音
+   if (success && character) {
+
+    const attackSE = {
+        swordsman: "slash",
+        mage: "mageAttack",
+        archer: "archerAttack",
+        priest: "priestAttack"
+    };
+
+    const seName = attackSE[character.id];
+
+    if (seName) {
+        this.audioManager.playSE(seName);
     }
+}
 
     // 敵を倒した場合は図鑑に登録
     if (success && !target.isAlive()) {
