@@ -241,9 +241,8 @@ const stageData = {
     1: {
         width: 1900,
         spawn: { x: 70, y: FLOOR_Y - 42 },
-        platforms: [
-    [0, FLOOR_Y, 1900, 80]
-],
+       platforms: [[0, FLOOR_Y, 1900, 80]],
+        
         switch: { x: 270, y: FLOOR_Y - 30 },
         door: { x: 1780, y: FLOOR_Y - 76 },
         wall: { x: 430, y: 300, w: 28, h: 120 },
