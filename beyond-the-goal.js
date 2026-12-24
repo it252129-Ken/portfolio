@@ -249,6 +249,8 @@ const stageData = {
 crates: [
     { x: 1500, y: FLOOR_Y - 40, w: 42, h: 40 }
 ]},
+    
+    // 2コース目
     2: {
         width: 2200,
         spawn: { x: 70, y: FLOOR_Y - 42 },
@@ -276,6 +278,8 @@ crates: [
     { x: 1400, y: 370, min: 1330, max: 1450, speed: 125, dir: -1 }
 ]
     },
+    
+    // 3コース目
     3: {
         width: 1850,
         spawn: { x: 70, y: FLOOR_Y - 42 },
@@ -289,6 +293,8 @@ crates: [
         disappearing: [1, 2, 3, 4, 5, 6],
         hazards: []
     },
+    
+    // 4コース目
     4: {
         width: 2100,
         spawn: { x: 70, y: FLOOR_Y - 42 },
@@ -302,6 +308,8 @@ crates: [
         hazards: [],
         meteors: true
     },
+    
+    // 5コース目
     5: {
         width: 2500,
         spawn: { x: 70, y: FLOOR_Y - 42 },
@@ -315,7 +323,10 @@ crates: [
         switch: { x: 1320, y: FLOOR_Y - 30 },
         wall: { x: 1490, y: 280, w: 28, h: 140 },
         goal: { x: 2215, y: FLOOR_Y - 90 },
-        hazards: []
+        hazards: [],
+        meteors: true,
+        meteorStart: 300,
+        meteorEnd: 1100
     }
 };
 
@@ -478,16 +489,21 @@ function createStageObjects() {
     obstacles = (data.hazards || []).map(h => ({ ...h }));
     crates = (data.crates || []).map(c => ({ ...c }));
     meteors = [];
-    if (data.meteors) {
-        for (let i = 0; i < 7; i++) {
-            meteors.push({
-                x: 300 + i * 250,
-                y: -100 - Math.random() * 500,
-                speed: 280 + Math.random() * 180,
-                radius: 9 + Math.random() * 5
-            });
-        }
+
+    // 隕石範囲
+   if (data.meteors) {
+    const startX = data.meteorStart || 300;
+    const endX = data.meteorEnd || data.width;
+
+    for (let i = 0; i < 7; i++) {
+        meteors.push({
+            x: startX + Math.random() * (endX - startX),
+            y: -100 - Math.random() * 500,
+            speed: 280 + Math.random() * 180,
+            radius: 9 + Math.random() * 5
+        });
     }
+}
     removedPlatforms = new Set();
     wallOpen = false;
     switchOrder = 0;
@@ -837,10 +853,15 @@ function updateStageMechanics(dt) {
     for (const m of meteors) {
         m.y += m.speed * dt;
 
-        if (m.y > SCREEN_HEIGHT + 40) {
-            m.y = -30 - Math.random() * 300;
-            m.x = cameraX + Math.random() * SCREEN_WIDTH;
-        }
+       if (m.y > SCREEN_HEIGHT + 40) {
+    const data = stageData[stage];
+
+    const startX = data.meteorStart || 300;
+    const endX = data.meteorEnd || data.width;
+
+    m.y = -30 - Math.random() * 300;
+    m.x = startX + Math.random() * (endX - startX);
+       }
     }
 }
 
