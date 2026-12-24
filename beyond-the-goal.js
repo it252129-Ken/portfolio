@@ -683,14 +683,17 @@ function checkHazardCollisions() {
     }
 
     
-    // ステージ1：床の棘との当たり判定
-    if (stage === 1) {
-        const spikeLeft = 650;
-        const spikeRight = 710;
-        const spikeTop = FLOOR_Y - 25;
+ // ステージ1：床の棘との当たり判定
+if (stage === 1) {
+    const spikePositions = [650, 850, 1050, 1250, 1400];
 
-        const playerRight = player.x + player.width;
-        const playerBottom = player.y + player.height;
+    const playerRight = player.x + player.width;
+    const playerBottom = player.y + player.height;
+
+    for (const spikeX of spikePositions) {
+        const spikeLeft = spikeX;
+        const spikeRight = spikeX + 60;
+        const spikeTop = FLOOR_Y - 25;
 
         const hit =
             playerRight > spikeLeft &&
@@ -700,8 +703,10 @@ function checkHazardCollisions() {
 
         if (hit) {
             respawn();
+            break;
         }
     }
+}
 
 }
 
@@ -1054,30 +1059,34 @@ function drawHazards() {
 }
 
 
-
 function drawSpikes() {
     if (stage !== 1) return;
 
-    const spikeX = 650 - cameraX;
-    const spikeY = FLOOR_Y;
+    // トゲを配置するX座標
+    const spikePositions = [650, 850, 1050, 1250, 1400];
 
     ctx.save();
     ctx.fillStyle = "#e63946";
     ctx.strokeStyle = "#7f1d1d";
     ctx.lineWidth = 2;
 
-    // 棘を3本描画
-    for (let i = 0; i < 3; i++) {
-        const x = spikeX + i * 20;
+    for (const spikePosition of spikePositions) {
+        const spikeX = spikePosition - cameraX;
+        const spikeY = FLOOR_Y;
 
-        ctx.beginPath();
-        ctx.moveTo(x, spikeY);
-        ctx.lineTo(x + 10, spikeY - 25);
-        ctx.lineTo(x + 20, spikeY);
-        ctx.closePath();
+        // 1か所につき3本のトゲを描画
+        for (let i = 0; i < 3; i++) {
+            const x = spikeX + i * 20;
 
-        ctx.fill();
-        ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, spikeY);
+            ctx.lineTo(x + 10, spikeY - 25);
+            ctx.lineTo(x + 20, spikeY);
+            ctx.closePath();
+
+            ctx.fill();
+            ctx.stroke();
+        }
     }
 
     ctx.restore();
