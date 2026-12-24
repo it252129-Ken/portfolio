@@ -318,7 +318,11 @@ crates: [
             [520, 325, 130, 24], [700, 280, 130, 24],
             [880, 325, 130, 24], [1060, 370, 130, 24],
             [1240, FLOOR_Y, 250, 80], [1530, 360, 140, 24],
-            [1720, FLOOR_Y, 580, 80]
+            [1720, FLOOR_Y, 580, 80],
+            [1530, 360, 140, 24],
+            [1720, 340, 120, 24],
+            [1900, 310, 120, 24],
+            [2100, FLOOR_Y, 400, 80]
         ],
         
 switches: [
@@ -348,6 +352,71 @@ let platformRespawnTimers = new Map();
 let wallOpen = false;
 let platformTimer = 0;
 const PLATFORM_RESPAWN_TIME = 5;
+
+
+// 崩れる足場を管理する
+let fragilePlatforms = new Map();
+
+const FRAGILE_PLATFORM_TIME = 3;
+const FRAGILE_RESPAWN_TIME = 4;
+
+// 崩れる足場を決める
+if (stage === 5) {
+    fragilePlatforms.set(7, {
+        timer: FRAGILE_PLATFORM_TIME,
+        respawn: 0,
+        triggered: false
+    });
+
+    fragilePlatforms.set(8, {
+        timer: FRAGILE_PLATFORM_TIME,
+        respawn: 0,
+        triggered: false
+    });
+}
+
+
+// 崩れる足場を更新する
+function updateFragilePlatforms(dt) {
+
+    for (const [index, data] of fragilePlatforms) {
+
+        // 消えている間
+        if (removedPlatforms.has(index)) {
+            data.respawn -= dt;
+
+            if (data.respawn <= 0) {
+                removedPlatforms.delete(index);
+                data.timer = FRAGILE_PLATFORM_TIME;
+                data.triggered = false;
+            }
+
+            continue;
+        }
+
+        // プレイヤーがこの足場に乗っているか
+        const p = stageData[5].platforms[index];
+
+        const onPlatform =
+            player.grounded &&
+            player.x + player.width > p[0] &&
+            player.x < p[0] + p[2] &&
+            Math.abs(player.y + player.height - p[1]) < 3;
+
+        if (onPlatform) {
+            data.triggered = true;
+        }
+
+        if (data.triggered) {
+            data.timer -= dt;
+
+            if (data.timer <= 0) {
+                removedPlatforms.add(index);
+                data.respawn = FRAGILE_RESPAWN_TIME;
+            }
+        }
+    }
+}
 
 class Player {
     constructor() {
@@ -483,6 +552,7 @@ class Door {
 }
 
 function createStageObjects() {
+    fragilePlatforms = new Map();
     const data = stageData[stage];
     player = new Player();
     player.reset(data.spawn);
@@ -924,6 +994,7 @@ function updateGame(dt) {
     if (player.y > SCREEN_HEIGHT + 250) respawn();
 
     updateStageMechanics(dt);
+    updateFragilePlatforms(dt);
     checkHazardCollisions();
     updateSwitches();
     updateDoor(dt);
