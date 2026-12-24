@@ -245,9 +245,7 @@ const stageData = {
         
         door: { x: 1780, y: FLOOR_Y - 76 },
         wall: { x: 1680, y: 300, w: 28, h: 120 },
-        hazards: [
-    { x: 650, y: FLOOR_Y, min: 650, max: 650, speed: 0, dir: 1 }
-],
+        hazards: [],
 crates: [
     { x: 1500, y: FLOOR_Y - 40, w: 42, h: 40 }
 ]},
