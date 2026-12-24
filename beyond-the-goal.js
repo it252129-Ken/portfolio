@@ -245,10 +245,10 @@ const stageData = {
         
         switch: { x: 270, y: FLOOR_Y - 30 },
         door: { x: 1780, y: FLOOR_Y - 76 },
-        wall: { x: 430, y: 300, w: 28, h: 120 },
+        wall: { x: 1680, y: 300, w: 28, h: 120 },
         hazards: [],
 crates: [
-    { x: 350, y: FLOOR_Y - 40, w: 42, h: 40 }
+    { x: 1500, y: FLOOR_Y - 40, w: 42, h: 40 }
 ]
     },
     2: {
