@@ -320,7 +320,14 @@ crates: [
             [1240, FLOOR_Y, 250, 80], [1530, 360, 140, 24],
             [1720, FLOOR_Y, 580, 80]
         ],
-        switch: { x: 1320, y: FLOOR_Y - 30 },
+        
+switches: [
+    { x: 180, y: FLOOR_Y - 30 },
+    { x: 930, y: 295 },
+    { x: 585, y: 295 },
+    { x: 1320, y: FLOOR_Y - 30 }
+],
+        
         wall: { x: 1490, y: 280, w: 28, h: 140 },
         goal: { x: 2215, y: FLOOR_Y - 90 },
         hazards: [],
@@ -756,12 +763,38 @@ function updateSwitches() {
         }
     }
 
-    if (stage === 5 && switches[0] && !switches[0].pressed &&
-        distanceToObject(switches[0].x, switches[0].y) < 65) {
-        switches[0].press();
-        wallOpen = true;
-        playSound(audio.open);
+
+    // ステージ5：4つのスイッチを正しい順番で押す
+if (stage === 5) {
+    for (let i = 0; i < switches.length; i++) {
+        const sw = switches[i];
+
+        if (!sw.pressed && distanceToObject(sw.x, sw.y) < 65) {
+
+            if (i === switchOrder) {
+                // 正解
+                sw.press();
+                switchOrder++;
+
+                // 4つすべて押したら壁を開く
+                if (switchOrder === switches.length) {
+                    wallOpen = true;
+                    playSound(audio.open);
+                }
+
+            } else {
+                // 不正解：すべてリセット
+                switchOrder = 0;
+                switches.forEach(s => s.reset());
+                playSound(audio.button);
+            }
+
+            break;
+        }
     }
+}
+
+   
 }
 
 
