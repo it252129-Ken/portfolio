@@ -502,7 +502,7 @@ function startGame() {
     stopAllAudio();
     playSound(audio.state);
     currentScene = SCENE_GAME;
-    stage = 1;
+    stage = 5;
     clearEffect = false;
     clearBrightness = 0;
     clearTimer = 0;
