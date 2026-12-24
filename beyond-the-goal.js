@@ -19,7 +19,7 @@ const SCENE_GAME = 1;
 const SCENE_CLEAR = 2;
 
 let currentScene = SCENE_TITLE;
-let stage = 5;
+let stage = 1;
 let cameraX = 0;
 let lastTime = 0;
 let clearTimer = 0;
@@ -595,7 +595,7 @@ function startGame() {
     stopAllAudio();
     playSound(audio.state);
     currentScene = SCENE_GAME;
-    stage = 5;
+    stage = 1;
     clearEffect = false;
     clearBrightness = 0;
     clearTimer = 0;
