@@ -738,7 +738,7 @@ function updateDoor(dt) {
         isKeyPressed("KeyE") &&
         !changingStage
     ) {
-        if ((stage === 1 || stage === 2) && !wallOpen) {
+        if (stage === 2 && !wallOpen) {
             playSound(audio.button);
             return;
         }
