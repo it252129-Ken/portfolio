@@ -1096,6 +1096,84 @@ function drawSpikes() {
 }
 
 
+
+function drawBlueFlames() {
+    if (stage !== 5) return;
+
+    // 青い炎の配置場所（X座標・足場の高さ）
+    const flamePositions = [
+        { x: 100, y: FLOOR_Y },
+        { x: 400, y: 370 },
+        { x: 580, y: 325 },
+        { x: 760, y: 280 },
+        { x: 930, y: 325 },
+        { x: 1110, y: 370 },
+        { x: 1320, y: FLOOR_Y },
+        { x: 1600, y: 360 },
+        { x: 1800, y: FLOOR_Y }
+    ];
+
+    for (let i = 0; i < flamePositions.length; i++) {
+        const flame = flamePositions[i];
+
+        const x = flame.x - cameraX;
+        const y = flame.y;
+
+        // 炎の揺れ
+        const flicker = Math.sin(stageTime * 8 + i * 2) * 3;
+        const height = 25 + flicker;
+
+        ctx.save();
+
+        // 青い光
+        const glow = ctx.createRadialGradient(
+            x, y - 12, 2,
+            x, y - 12, 38
+        );
+
+        glow.addColorStop(0, "rgba(80,220,255,0.65)");
+        glow.addColorStop(1, "rgba(0,100,255,0)");
+
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(x, y - 12, 38, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 炎の外側
+        ctx.fillStyle = "#168cff";
+        ctx.beginPath();
+        ctx.moveTo(x - 12, y);
+        ctx.quadraticCurveTo(
+            x - 18, y - height * 0.6,
+            x, y - height
+        );
+        ctx.quadraticCurveTo(
+            x + 18, y - height * 0.6,
+            x + 12, y
+        );
+        ctx.closePath();
+        ctx.fill();
+
+        // 炎の内側
+        ctx.fillStyle = "#7deaff";
+        ctx.beginPath();
+        ctx.moveTo(x - 6, y);
+        ctx.quadraticCurveTo(
+            x - 9, y - height * 0.5,
+            x, y - height * 0.7
+        );
+        ctx.quadraticCurveTo(
+            x + 9, y - height * 0.5,
+            x + 6, y
+        );
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+    }
+}
+
+
 function drawSwitches() {
     switches.forEach(sw => sw.draw());
 }
@@ -1144,6 +1222,7 @@ function drawGame() {
     drawBackground();
     drawCrates();
     drawPlatforms();
+    drawBlueFlames();
     drawWall();
     drawSpikes();
     drawHazards();
