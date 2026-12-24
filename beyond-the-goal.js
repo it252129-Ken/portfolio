@@ -1134,7 +1134,7 @@ function drawHUD() {
 }
 
 function drawDarkness() {
-    const darkness = [0, 0.08, 0.16, 0.25, 0.32, 0.38][stage];
+    const darkness = [0, 0.08, 0.16, 0.25, 0.32, 0.50][stage];
     if (darkness <= 0) return;
     ctx.fillStyle = `rgba(0,0,0,${darkness})`;
     ctx.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
