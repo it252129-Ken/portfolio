@@ -245,11 +245,12 @@ const stageData = {
         
         door: { x: 1780, y: FLOOR_Y - 76 },
         wall: { x: 1680, y: 300, w: 28, h: 120 },
-        hazards: [],
+        hazards: [
+    { x: 650, y: FLOOR_Y, min: 650, max: 650, speed: 0, dir: 1 }
+],
 crates: [
     { x: 1500, y: FLOOR_Y - 40, w: 42, h: 40 }
-]
-    },
+]},
     2: {
         width: 2200,
         spawn: { x: 70, y: FLOOR_Y - 42 },
@@ -682,6 +683,28 @@ function checkHazardCollisions() {
             m.y = -100;
         }
     }
+
+    
+    // ステージ1：床の棘との当たり判定
+    if (stage === 1) {
+        const spikeLeft = 650;
+        const spikeRight = 710;
+        const spikeTop = FLOOR_Y - 25;
+
+        const playerRight = player.x + player.width;
+        const playerBottom = player.y + player.height;
+
+        const hit =
+            playerRight > spikeLeft &&
+            player.x < spikeRight &&
+            playerBottom > spikeTop &&
+            player.y < FLOOR_Y;
+
+        if (hit) {
+            respawn();
+        }
+    }
+
 }
 
 // ------------------------------
@@ -1032,6 +1055,37 @@ function drawHazards() {
     }
 }
 
+
+
+function drawSpikes() {
+    if (stage !== 1) return;
+
+    const spikeX = 650 - cameraX;
+    const spikeY = FLOOR_Y;
+
+    ctx.save();
+    ctx.fillStyle = "#e63946";
+    ctx.strokeStyle = "#7f1d1d";
+    ctx.lineWidth = 2;
+
+    // 棘を3本描画
+    for (let i = 0; i < 3; i++) {
+        const x = spikeX + i * 20;
+
+        ctx.beginPath();
+        ctx.moveTo(x, spikeY);
+        ctx.lineTo(x + 10, spikeY - 25);
+        ctx.lineTo(x + 20, spikeY);
+        ctx.closePath();
+
+        ctx.fill();
+        ctx.stroke();
+    }
+
+    ctx.restore();
+}
+
+
 function drawSwitches() {
     switches.forEach(sw => sw.draw());
 }
@@ -1081,6 +1135,7 @@ function drawGame() {
     drawCrates();
     drawPlatforms();
     drawWall();
+    drawSpikes();
     drawHazards();
     drawSwitches();
     if (stage !== 5) door.draw();
