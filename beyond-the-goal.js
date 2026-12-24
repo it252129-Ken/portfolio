@@ -685,7 +685,7 @@ function checkHazardCollisions() {
     
  // ステージ1：床の棘との当たり判定
 if (stage === 1) {
-    const spikePositions = [650, 850, 1050, 1250, 1350];
+    const spikePositions = [650, 850, 1050, 1250, 1250];
 
     const playerRight = player.x + player.width;
     const playerBottom = player.y + player.height;
