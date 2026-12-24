@@ -243,7 +243,6 @@ const stageData = {
         spawn: { x: 70, y: FLOOR_Y - 42 },
        platforms: [[0, FLOOR_Y, 1900, 80]],
         
-        switch: { x: 270, y: FLOOR_Y - 30 },
         door: { x: 1780, y: FLOOR_Y - 76 },
         wall: { x: 1680, y: 300, w: 28, h: 120 },
         hazards: [],
@@ -690,13 +689,6 @@ function checkHazardCollisions() {
 // ------------------------------
 function updateSwitches() {
     if (!isKeyPressed("KeyQ")) return;
-
-    if (stage === 1 && switches[0] && !switches[0].pressed &&
-        distanceToObject(switches[0].x, switches[0].y) < 65) {
-        switches[0].press();
-        wallOpen = true;
-        playSound(audio.open);
-    }
 
     if (stage === 2) {
         for (let i = 0; i < switches.length; i++) {
