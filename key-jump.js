@@ -441,11 +441,6 @@ function applyEditorCourse() {
 
 
 
-
-
-
-
-
     // エディターで配置した敵をゲームに反映
     enemies.length = 0;
 
@@ -500,8 +495,6 @@ function applyEditorCourse() {
     }
 
 
-
-
 // =========================
 // 初期化
 // =========================
@@ -543,7 +536,7 @@ if (keys["KeyC"]) {
 
     return;
 
-}
+   }
 
 }
 
