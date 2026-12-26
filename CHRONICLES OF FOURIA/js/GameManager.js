@@ -57,6 +57,14 @@ export default class GameManager {
         // 戦闘結果
         this.battleResult = null;
 
+       // コースごとの通常戦闘勝利回数
+this.bossDefeatCounts = {
+    grassland: 0,
+    volcano: 0,
+    snow: 0,
+    castle: 0
+};
+
        
 // ボス専用データ
 this.bossData = {
@@ -261,11 +269,9 @@ startBattle() {
     // プレイヤーを全回復
     this.player.fullRecover();
 
-    // ボス出現率（10%）
-const bossSpawnRate = 0.10;
-
-// ボスが出現するか抽選
-const isBossEncounter = Math.random() < bossSpawnRate;
+    // 通常戦闘の勝利回数が5回以上ならボス出現
+const isBossEncounter =
+    this.bossDefeatCounts[map.id] >= 5;
 
 if (isBossEncounter) {
 
@@ -1045,6 +1051,37 @@ else if (skill.type === "allAttack") {
             );
 
         }
+
+
+             // 現在のコースID
+    const mapId = map ? map.id : null;
+
+    // ボスを倒した場合
+    if (
+        mapId &&
+        this.currentEnemies.some(enemy => enemy.isBoss)
+    ) {
+
+        // カウントをリセット
+        this.bossDefeatCounts[mapId] = 0;
+
+        console.log(
+            `${map.name}のボス撃破！勝利回数をリセットしました。`
+        );
+
+    }
+
+    // 通常モンスターを倒した場合
+    else if (mapId) {
+
+        this.bossDefeatCounts[mapId]++;
+
+        console.log(
+            `${map.name}の通常戦闘勝利回数：${this.bossDefeatCounts[mapId]}/5`
+        );
+
+    }
+      
 
         // 敗北
         else {
