@@ -47,6 +47,37 @@ export default class AudioManager {
    surprise: "Resource/Music/驚き.mp3"
         };
 
+
+// =========================
+// キャラクターボイス
+// =========================
+
+this.voices = {
+    swordsman: [
+        "Resource/Music/勇者1.mp3",
+        "Resource/Music/勇者2.mp3",
+        "Resource/Music/勇者3.mp3"
+    ],
+
+    mage: [
+        "Resource/Music/魔法使い1.mp3",
+        "Resource/Music/魔法使い2.mp3",
+        "Resource/Music/魔法使い3.mp3"
+    ],
+
+    priest: [
+        "Resource/Music/僧侶1.mp3",
+        "Resource/Music/僧侶2.mp3",
+        "Resource/Music/僧侶3.mp3"
+    ],
+
+    archer: [
+        "Resource/Music/弓兵1.mp3",
+        "Resource/Music/弓兵2.mp3",
+        "Resource/Music/弓兵3.mp3"
+    ]
+};
+
         // 音楽再生用オブジェクト
         this.audio = new Audio();
 
@@ -112,6 +143,33 @@ playSE(seName) {
 
     seAudio.play().catch(error => {
         console.log("効果音を再生できませんでした:", error);
+    });
+}
+
+   // =========================
+// キャラクターボイス再生
+// =========================
+
+playCharacterVoice(characterId) {
+
+    const voiceList = this.voices[characterId];
+
+    if (!voiceList || voiceList.length === 0) {
+        console.error("キャラクターボイスが見つかりません:", characterId);
+        return;
+    }
+
+    // 3種類からランダムに選択
+    const randomIndex = Math.floor(Math.random() * voiceList.length);
+
+    const voicePath = voiceList[randomIndex];
+
+    // ボイスを再生
+    const voiceAudio = new Audio(voicePath);
+    voiceAudio.volume = 0.8;
+
+    voiceAudio.play().catch(error => {
+        console.log("ボイスを再生できませんでした:", error);
     });
 }
 
