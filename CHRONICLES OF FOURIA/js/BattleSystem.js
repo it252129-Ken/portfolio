@@ -238,6 +238,7 @@ skipDeadCharacters() {
     }
 
     this.checkBattleEnd();
+   this.updateActiveCharacter();
 }
 
 
