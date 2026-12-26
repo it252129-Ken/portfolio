@@ -102,6 +102,48 @@ export default class BattleSystem {
     }
 
 
+
+   /* =========================
+   行動中キャラクターの表示
+========================= */
+
+updateActiveCharacter() {
+
+    const characterElements = document.querySelectorAll(
+        ".character-sprite"
+    );
+
+    // すべてのキャラクターからactiveを解除
+    characterElements.forEach(element => {
+        element.classList.remove("active");
+    });
+
+    const character = this.getCurrentCharacter();
+
+    if (!character) return;
+
+    // キャラクター名とHTML要素を対応させる
+    const characterMap = {
+        "剣士": ".swordsman-sprite",
+        "魔法使い": ".mage-sprite",
+        "僧侶": ".priest-sprite",
+        "弓兵": ".archer-sprite"
+    };
+
+    const selector = characterMap[character.name];
+
+    if (!selector) return;
+
+    const element = document.querySelector(selector);
+
+    if (element) {
+        // アニメーションを再実行できるようにする
+        void element.offsetWidth;
+        element.classList.add("active");
+    }
+}
+
+
    /* =========================
    行動順を進める
 ========================= */
