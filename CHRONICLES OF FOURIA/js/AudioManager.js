@@ -55,6 +55,9 @@ export default class AudioManager {
 
         // 現在再生している曲
         this.currentMusic = null;
+
+       // 移動中の足音
+       this.walkAudio = null;
     }
 
 
@@ -110,6 +113,44 @@ playSE(seName) {
     seAudio.play().catch(error => {
         console.log("効果音を再生できませんでした:", error);
     });
+}
+
+   /* =========================
+   足音のループ再生
+========================= */
+
+playWalkSE() {
+
+    // すでに再生中なら何もしない
+    if (this.walkAudio && !this.walkAudio.paused) {
+        return;
+    }
+
+    this.walkAudio = new Audio(this.se.walk);
+
+    // 繰り返し再生
+    this.walkAudio.loop = true;
+
+    // 音量
+    this.walkAudio.volume = 0.6;
+
+    this.walkAudio.play().catch(error => {
+        console.log("足音を再生できませんでした:", error);
+    });
+}
+
+
+/* =========================
+   足音の停止
+========================= */
+
+stopWalkSE() {
+
+    if (!this.walkAudio) return;
+
+    this.walkAudio.pause();
+    this.walkAudio.currentTime = 0;
+    this.walkAudio = null;
 }
 
 
