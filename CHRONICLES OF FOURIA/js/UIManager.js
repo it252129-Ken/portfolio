@@ -8,14 +8,15 @@ export default class UIManager {
 
     constructor() {
 
-        this.screens = {
-            title: document.getElementById("title-screen"),
-            map: document.getElementById("map-screen"),
-            shop: document.getElementById("shop-screen"),
-            monsterBook: document.getElementById("monster-book-screen"),
-            battle: document.getElementById("battle-screen"),
-            result: document.getElementById("result-screen")
-        };
+       this.screens = {
+    title: document.getElementById("title-screen"),
+    map: document.getElementById("map-screen"),
+    shop: document.getElementById("shop-screen"),
+    monsterBook: document.getElementById("monster-book-screen"),
+    travel: document.getElementById("travel-screen"),
+    battle: document.getElementById("battle-screen"),
+    result: document.getElementById("result-screen")
+};
 
     }
 
@@ -196,6 +197,70 @@ renderMonsterBook(monsterBookManager) {
             messageElement.textContent = message;
         }
     }
+
+
+/* =========================
+   コース移動演出画面
+========================= */
+
+showTravelScreen(mapId) {
+
+    // コースごとの背景画像
+    const backgrounds = {
+        grassland: "Resource/Maps/Map1.png",
+        volcano: "Resource/Maps/Map2.png",
+        snow: "Resource/Maps/Map3.png",
+        castle: "Resource/Maps/Map4.png"
+    };
+
+    const background = document.getElementById(
+        "travel-background"
+    );
+
+    const effects = document.getElementById(
+        "travel-effects"
+    );
+
+    const alert = document.getElementById(
+        "travel-alert"
+    );
+
+    // 背景を設定
+    if (background) {
+        background.style.backgroundImage =
+            `url("${backgrounds[mapId]}")`;
+    }
+
+    // 速度エフェクトを表示
+    if (effects) {
+        effects.style.display = "block";
+    }
+
+    // 「！」を最初は非表示
+    if (alert) {
+        alert.classList.add("hidden");
+    }
+
+    // 移動画面を表示
+    this.showScreen("travel");
+}
+
+
+/* =========================
+   発見マーク表示
+========================= */
+
+showTravelAlert() {
+
+    const alert = document.getElementById(
+        "travel-alert"
+    );
+
+    if (alert) {
+        alert.classList.remove("hidden");
+    }
+}
+   
 
 
 
