@@ -245,8 +245,7 @@ closeShop() {
             return false;
         }
 
-        // ステージ選択効果音
-    this.audioManager.playSE("stageSelect");
+       
 
         return true;
     }
@@ -327,6 +326,9 @@ if (isBossEncounter) {
     );
 
     this.gameState = "battle";
+   
+   // コース開始効果音
+this.audioManager.playSE("stageSelect");
 
     // 戦闘画面を表示
     this.uiManager.showBattleScreen();
