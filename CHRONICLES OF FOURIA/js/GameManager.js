@@ -251,8 +251,9 @@ closeShop() {
     }
 
 
-  /* =========================
-   戦闘開始
+ 
+/* =========================
+   コース移動演出開始
 ========================= */
 
 startBattle() {
@@ -268,51 +269,94 @@ startBattle() {
         return false;
     }
 
+    // 移動演出中にする
+    this.gameState = "travel";
+
+    // コース開始効果音
+    this.audioManager.playSE("stageSelect");
+
+    // 移動画面を表示
+    this.uiManager.showTravelScreen(map.id);
+
+    // 5秒後に「！」を表示
+    setTimeout(() => {
+
+        if (this.gameState !== "travel") return;
+
+        this.uiManager.showTravelAlert();
+
+        // 「！」表示後、0.7秒待って戦闘開始
+        setTimeout(() => {
+
+            if (this.gameState !== "travel") return;
+
+            this.beginBattle();
+
+        }, 700);
+
+    }, 5000);
+
+    return true;
+}
+
+
+/* =========================
+   実際の戦闘開始
+========================= */
+
+beginBattle() {
+
+    const map = this.mapManager.getCurrentMap();
+
+    if (!map) return false;
+
+    if (this.gameState !== "travel") {
+        return false;
+    }
+
     // プレイヤーを全回復
     this.player.fullRecover();
 
     // 通常戦闘の勝利回数が5回以上ならボス出現
-const isBossEncounter =
-    this.bossDefeatCounts[map.id] >= 5;
+    const isBossEncounter =
+        this.bossDefeatCounts[map.id] >= 5;
 
-if (isBossEncounter) {
+    if (isBossEncounter) {
 
-    // 現在のマップに対応するボスデータ
-    const boss = this.bossData[map.id];
+        const boss = this.bossData[map.id];
 
-    if (!boss) {
-        console.error("ボスデータがありません:", map.id);
-        return false;
+        if (!boss) {
+            console.error("ボスデータがありません:", map.id);
+            return false;
+        }
+
+        const bossEnemy = new Enemy(
+            boss.id,
+            boss.name,
+            boss.hp,
+            0,
+            boss.attack,
+            boss.defense,
+            boss.exp,
+            boss.gold
+        );
+
+        bossEnemy.isBoss = true;
+
+        this.currentEnemies = [bossEnemy];
+
+        console.log(`BOSS ENCOUNTER! ${boss.name}`);
+
+    } else {
+
+        // 通常モンスターを2体生成
+        this.currentEnemies = this.createEnemies(map.id);
+
+        if (this.currentEnemies.length !== 2) {
+            console.error("敵を2体生成できませんでした");
+            return false;
+        }
     }
-
-    // ボスを1体だけ生成
-    const bossEnemy = new Enemy(
-        boss.id,
-        boss.name,
-        boss.hp,
-        0,
-        boss.attack,
-        boss.defense,
-        boss.exp,
-        boss.gold
-    );
-
-    bossEnemy.isBoss = true;
-
-    this.currentEnemies = [bossEnemy];
-
-    console.log(`BOSS ENCOUNTER! ${boss.name}`);
-
-} else {
-
-    // 通常モンスターを2体生成
-    this.currentEnemies = this.createEnemies(map.id);
-
-    if (this.currentEnemies.length !== 2) {
-        console.error("敵を2体生成できませんでした");
-        return false;
-    }
-}
 
     // 戦闘システムを作成
     this.battleSystem = new BattleSystem(
@@ -326,132 +370,117 @@ if (isBossEncounter) {
     );
 
     this.gameState = "battle";
-   
-   // コース開始効果音
-this.audioManager.playSE("stageSelect");
 
     // 戦闘画面を表示
     this.uiManager.showBattleScreen();
 
-   // 新しい敵とパーティーの情報を画面に反映
-this.updateBattleUI();
+    // パーティーと敵の情報を画面に反映
+    this.updateBattleUI();
 
-   // 前回の戦闘表示をリセット
-this.uiManager.updateBattleMessage("");
-this.uiManager.updateBattleLog([]);
-
-// 敵の登場メッセージ
-// 魔王ディオスだけは登場演出終了後に表示する
-if (this.currentEnemies[0].id !== "dios") {
-
-    const enemyNames = this.currentEnemies
-        .map(enemy => enemy.name)
-        .join("、");
-
-    this.uiManager.updateBattleMessage(
-        `${enemyNames}が現れた！`
-    );
-
-} else {
-
-    // 魔王ディオスの登場中はメッセージを空にする
+    // 前回の戦闘表示をリセット
     this.uiManager.updateBattleMessage("");
-}
+    this.uiManager.updateBattleLog([]);
 
-// 2秒後にメッセージを消す
-setTimeout(() => {
-    this.uiManager.updateBattleMessage("");
-}, 2000);
-   
-   
-// マップに対応した通常戦闘BGM
-const musicName = {
-    grassland: "grassland",
-    volcano: "desert",
-    snow: "snow",
-    castle: "castle"
-};
+    // 敵の登場メッセージ
+    if (this.currentEnemies[0].id !== "dios") {
 
-// マップに対応したボス専用BGM
-const bossMusicName = {
-    grassland: "grasslandBoss",
-    volcano: "volcanoBoss",
-    snow: "snowBoss",
-    castle: "castleBoss"
-};
+        const enemyNames = this.currentEnemies
+            .map(enemy => enemy.name)
+            .join("、");
 
-// ボスかどうかでBGMを切り替える
-if (this.currentEnemies[0].isBoss) {
+        this.uiManager.updateBattleMessage(
+            `${enemyNames}が現れた！`
+        );
 
-    // マップに対応したボスBGM
-    this.audioManager.playBGM(
-        bossMusicName[map.id]
-    );
+    } else {
 
-} else {
+        this.uiManager.updateBattleMessage("");
+    }
 
-    // 通常戦闘BGM
-    this.audioManager.playBGM(
-        musicName[map.id]
-    );
+    // 2秒後にメッセージを消す
+    setTimeout(() => {
+        this.uiManager.updateBattleMessage("");
+    }, 2000);
 
-}
+    // マップに対応した通常戦闘BGM
+    const musicName = {
+        grassland: "grassland",
+        volcano: "desert",
+        snow: "snow",
+        castle: "castle"
+    };
 
+    // マップに対応したボス専用BGM
+    const bossMusicName = {
+        grassland: "grasslandBoss",
+        volcano: "volcanoBoss",
+        snow: "snowBoss",
+        castle: "castleBoss"
+    };
+
+    // ボスかどうかでBGMを切り替える
+    if (this.currentEnemies[0].isBoss) {
+
+        this.audioManager.playBGM(
+            bossMusicName[map.id]
+        );
+
+    } else {
+
+        this.audioManager.playBGM(
+            musicName[map.id]
+        );
+    }
 
     // 背景を描画
     this.battleRenderer.setBackground(map.id);
 
-// ボス登場演出
-if (this.currentEnemies.length === 1) {
+    // ボス登場演出
+    if (this.currentEnemies.length === 1) {
 
-    const boss = this.currentEnemies[0];
+        const boss = this.currentEnemies[0];
 
-    // ボスごとに演出を変更
-    if (boss.id === "grassdragon") {
+        if (boss.id === "grassdragon") {
 
-        this.battleRenderer.startBossEntrance(boss);
+            this.battleRenderer.startBossEntrance(boss);
 
-    } else if (boss.id === "whiteGhost") {
+        } else if (boss.id === "whiteGhost") {
 
-        this.battleRenderer.startGhostEntrance(boss);
+            this.battleRenderer.startGhostEntrance(boss);
 
-       } else if (boss.id === "ruinsMaster") {
+        } else if (boss.id === "ruinsMaster") {
 
-    this.battleRenderer.startDesertEntrance(boss);
+            this.battleRenderer.startDesertEntrance(boss);
 
-       } else if (boss.id === "dios") {
+        } else if (boss.id === "dios") {
 
-    // 魔王ディオス専用の登場演出
-this.battleRenderer.onDiosEntranceComplete = () => {
+            this.battleRenderer.onDiosEntranceComplete = () => {
 
-    // 登場メッセージを表示
-    this.uiManager.updateBattleMessage(
-        "魔王ディオスが現れた！"
-    );
+                this.uiManager.updateBattleMessage(
+                    "魔王ディオスが現れた！"
+                );
 
-};
+            };
 
-this.battleRenderer.startDiosEntrance(boss);
+            this.battleRenderer.startDiosEntrance(boss);
+
+        } else {
+
+            this.battleRenderer.drawEnemies(
+                this.currentEnemies
+            );
+        }
 
     } else {
 
-        // その他のボスは通常描画
         this.battleRenderer.drawEnemies(
             this.currentEnemies
         );
     }
 
-} else {
-
-    // 通常の敵は通常描画
-    this.battleRenderer.drawEnemies(
-        this.currentEnemies
-    );
-}
-
-
     return true;
 }
+
 
 
 /* =========================
