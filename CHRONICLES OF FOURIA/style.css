@@ -1135,3 +1135,24 @@ this.items = [
     background-size: auto 110px;
 }
 
+
+   /* =========================
+   キャラクター画像の設定
+========================= */
+
+.swordsman-sprite {
+    background-image: url("Resource/Characters/勇者.png");
+}
+
+.mage-sprite {
+    background-image: url("Resource/Characters/魔法使い.png");
+}
+
+.priest-sprite {
+    background-image: url("Resource/Characters/僧侶.png");
+}
+
+.archer-sprite {
+    background-image: url("Resource/Characters/弓兵.png");
+}
+
