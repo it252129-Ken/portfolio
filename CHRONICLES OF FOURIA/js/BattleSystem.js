@@ -44,6 +44,8 @@ export default class BattleSystem {
 
         this.skipDeadCharacters();
 
+       this.updateActiveCharacter();
+
         return true;
     }
 
