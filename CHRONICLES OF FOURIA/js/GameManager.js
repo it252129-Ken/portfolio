@@ -245,6 +245,9 @@ closeShop() {
             return false;
         }
 
+        // ステージ選択効果音
+    this.audioManager.playSE("stageSelect");
+
         return true;
     }
 
