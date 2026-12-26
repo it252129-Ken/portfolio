@@ -1155,3 +1155,101 @@ button:active {
 .character-sprite.active {
     animation: character-action 0.6s ease-in-out infinite;
 }
+
+
+
+
+/* =========================
+   スキル選択画面
+========================= */
+
+#skill-selection {
+    margin: 15px auto;
+    padding: 18px;
+    width: 90%;
+    max-width: 420px;
+
+    background: #172b3d;
+    border: 2px solid #55a9f0;
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+#skill-selection h3 {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+/* スキル一覧 */
+
+#skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* スキルボタン共通 */
+
+.skill-select-button {
+    padding: 12px;
+    border: 2px solid currentColor;
+    border-radius: 8px;
+
+    background: #243b50;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.skill-select-button:hover {
+    filter: brightness(1.4);
+    transform: scale(1.03);
+}
+
+/* 剣技：金色 */
+
+.skill-sword {
+    color: #f0b84b;
+}
+
+/* 炎・攻撃魔法：赤色 */
+
+.skill-magic {
+    color: #f06445;
+}
+
+/* 回復魔法：緑色 */
+
+.skill-heal {
+    color: #55c987;
+}
+
+/* 弓技：青色 */
+
+.skill-archer {
+    color: #55a9f0;
+}
+
+/* 聖属性魔法：紫色 */
+
+.skill-holy {
+    color: #d8c8ff;
+}
+
+/* キャンセルボタン */
+
+#skill-cancel-button {
+    margin-top: 15px;
+    padding: 9px 22px;
+
+    color: white;
+    background: #555;
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
