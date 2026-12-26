@@ -1136,18 +1136,13 @@ button:active {
     background-image: url("./Resource/Character/弓兵.png");
 }
 
-
 /* 行動中のキャラクターアニメーション */
 @keyframes character-action {
     0% {
         transform: translateY(0);
     }
 
-    30% {
-        transform: translateY(-12px);
-    }
-
-    60% {
+    50% {
         transform: translateY(-12px);
     }
 
@@ -1158,5 +1153,6 @@ button:active {
 
 /* 行動中 */
 .character-sprite.active {
-    animation: character-action 0.6s ease;
+    animation: character-action 0.6s ease-in-out infinite;
 }
+
