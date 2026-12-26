@@ -9,6 +9,9 @@ import GameManager from "./js/GameManager.js";
 // ゲーム管理インスタンス
 let gameManager = null;
 
+// 現在表示しているスキル一覧
+let currentSkillList = [];
+
 
 /* =========================
    ゲーム初期化
@@ -27,6 +30,8 @@ function initializeGame() {
    setupMonsterBookButtons();
 
     setupBattleButtons();
+
+   setupSkillSelection();
 
     setupResultButtons();
 
@@ -467,8 +472,56 @@ gameManager.uiManager.updateBattleMessage(
 
 
 
+
 /* =========================
-   スキル選択
+   スキル選択画面の設定
+========================= */
+
+function setupSkillSelection() {
+
+    const skillList = document.getElementById("skill-list");
+    const cancelButton = document.getElementById("skill-cancel-button");
+    const skillWindow = document.getElementById("skill-selection");
+
+    if (!skillList || !cancelButton || !skillWindow) {
+        console.error("スキル選択画面のHTMLが見つかりません。");
+        return;
+    }
+
+    // スキルをクリックしたとき
+    skillList.addEventListener("click", (event) => {
+
+        const button = event.target.closest(".skill-select-button");
+
+        if (!button) return;
+
+        const index = Number(button.dataset.skillIndex);
+
+        if (!Number.isInteger(index)) return;
+
+        const selectedSkill = currentSkillList[index];
+
+        if (!selectedSkill) return;
+
+        skillWindow.classList.add("hidden");
+
+        executeSelectedSkill(selectedSkill);
+    });
+
+    // キャンセルボタン
+    cancelButton.addEventListener("click", () => {
+
+        skillWindow.classList.add("hidden");
+
+        gameManager.uiManager.updateBattleMessage(
+            "スキル選択をキャンセルしました。"
+        );
+    });
+}
+
+
+/* =========================
+   スキル選択画面を表示
 ========================= */
 
 function useSkillFromMenu() {
@@ -479,12 +532,10 @@ function useSkillFromMenu() {
         return;
     }
 
-    const character =
-        battleSystem.getCurrentCharacter();
+    const character = battleSystem.getCurrentCharacter();
 
     if (!character) return;
 
-    // 使用可能なスキル一覧
     const skills = gameManager.skillSystem.getSkills(
         character.id
     );
@@ -498,65 +549,76 @@ function useSkillFromMenu() {
         return;
     }
 
-    // スキル一覧を表示
-    const skillMessage = skills.map(
-        (skill, index) => {
+    const skillWindow = document.getElementById("skill-selection");
+    const skillList = document.getElementById("skill-list");
 
-            return `${index + 1}. ${skill.name} (MP ${skill.mpCost})`;
+    if (!skillWindow || !skillList) return;
+
+    currentSkillList = skills;
+
+    skillList.innerHTML = "";
+
+    skills.forEach((skill, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "skill-select-button";
+        button.dataset.skillIndex = index;
+
+        // キャラクターごとに色を設定
+        let colorClass = "";
+
+        if (skill.id === "holyHeal") {
+            colorClass = "skill-holy";
         }
-    ).join("\n");
+        else if (skill.owner === "swordsman") {
+            colorClass = "skill-sword";
+        }
+        else if (skill.owner === "mage") {
+            colorClass = "skill-magic";
+        }
+        else if (skill.owner === "priest") {
+            colorClass = "skill-heal";
+        }
+        else if (skill.owner === "archer") {
+            colorClass = "skill-archer";
+        }
 
-    const answer = window.prompt(
-        `${character.name}のスキル\n\n${skillMessage}\n\n番号を入力してください。`
-    );
+        button.classList.add(colorClass);
 
-    // キャンセル
-    if (answer === null) return;
+        button.textContent =
+            `${skill.name}　(MP ${skill.mpCost})`;
 
-    const skillIndex = Number(answer) - 1;
+        skillList.appendChild(button);
+    });
 
-    if (
-        !Number.isInteger(skillIndex) ||
-        skillIndex < 0 ||
-        skillIndex >= skills.length
-    ) {
-
-        gameManager.uiManager.updateBattleMessage(
-            "正しいスキル番号を入力してください。"
-        );
-
-        return;
-    }
-
-    const selectedSkill = skills[skillIndex];
-
-
-   
-    // 全体回復魔法の場合
-    if (selectedSkill.type === "allHeal") {
-
-        // パーティー全員を対象にしてスキルを使用
-        gameManager.executeSkill(
-            selectedSkill.id
-        );
-
-        return;
-    }
-
-
-   // 全体攻撃スキルの場合
-if (selectedSkill.type === "allAttack") {
-
-    // 敵全員を対象にしてスキルを使用
-    gameManager.executeSkill(
-        selectedSkill.id
-    );
-
-    return;
+    skillWindow.classList.remove("hidden");
 }
 
 
-    // 回復魔法の場合
+/* =========================
+   選択したスキルを実行
+========================= */
+
+function executeSelectedSkill(selectedSkill) {
+
+    // 全体回復魔法
+    if (selectedSkill.type === "allHeal") {
+
+        gameManager.executeSkill(selectedSkill.id);
+
+        return;
+    }
+
+    // 全体攻撃スキル
+    if (selectedSkill.type === "allAttack") {
+
+        gameManager.executeSkill(selectedSkill.id);
+
+        return;
+    }
+
+    // 回復魔法
     if (selectedSkill.type === "heal") {
 
         const party = gameManager.player.getParty();
@@ -597,13 +659,12 @@ if (selectedSkill.type === "allAttack") {
         return;
     }
 
-    // 攻撃魔法の場合
+    // 攻撃魔法・単体攻撃スキル
     if (selectedSkill.type === "attack") {
 
         gameManager.uiManager.showTargetSelection(
             gameManager.currentEnemies,
 
-            // 敵を選択したとき
             (enemy) => {
 
                 gameManager.executeSkill(
@@ -613,7 +674,6 @@ if (selectedSkill.type === "allAttack") {
                 );
             },
 
-            // キャンセルしたとき
             () => {
 
                 gameManager.uiManager.updateBattleMessage(
@@ -625,6 +685,7 @@ if (selectedSkill.type === "allAttack") {
         return;
     }
 }
+
 
 
 
