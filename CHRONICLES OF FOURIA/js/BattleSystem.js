@@ -137,6 +137,7 @@ if (this.lastVoiceCharacterIndex !== this.currentCharacterIndex) {
     };
 
     const voiceId = voiceMap[character.name];
+   console.log("現在のキャラクター名:", character.name);
 
     if (voiceId && this.gameManager?.audioManager) {
         this.gameManager.audioManager.playCharacterVoice(voiceId);
