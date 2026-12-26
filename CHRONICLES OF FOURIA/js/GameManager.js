@@ -1022,86 +1022,88 @@ else if (skill.type === "allAttack") {
 }
 
 
-    /* =========================
-       戦闘終了時の処理
-    ========================= */
+  
+/* =========================
+   戦闘終了時の処理
+========================= */
 
-    onBattleEnd(result) {
+onBattleEnd(result) {
 
-        if (this.gameState !== "battle") {
-            return;
-        }
+    if (this.gameState !== "battle") {
+        return;
+    }
 
-        this.gameState = "result";
+    this.gameState = "result";
 
-        this.battleResult = result;
+    this.battleResult = result;
 
-        const map = this.mapManager.getCurrentMap();
+    const map = this.mapManager.getCurrentMap();
 
-        // 勝利
-        if (result === "victory") {
+    // 勝利
+    if (result === "victory") {
 
-            this.mapManager.clearCurrentMap();
+        this.mapManager.clearCurrentMap();
 
-           // 勝利BGMを再生
-           this.audioManager.playBGM("victory", false);
+        // 勝利BGMを再生
+        this.audioManager.playBGM("victory", false);
 
-            this.uiManager.updateBattleMessage(
-                "VICTORY!"
-            );
-
-        }
-
-
-             // 現在のコースID
-    const mapId = map ? map.id : null;
-
-    // ボスを倒した場合
-    if (
-        mapId &&
-        this.currentEnemies.some(enemy => enemy.isBoss)
-    ) {
-
-        // カウントをリセット
-        this.bossDefeatCounts[mapId] = 0;
-
-        console.log(
-            `${map.name}のボス撃破！勝利回数をリセットしました。`
+        this.uiManager.updateBattleMessage(
+            "VICTORY!"
         );
+
+        // 現在のコースID
+        const mapId = map ? map.id : null;
+
+        if (mapId) {
+
+            // ボスを倒した場合
+            if (
+                this.currentEnemies.some(enemy => enemy.isBoss)
+            ) {
+
+                // カウントをリセット
+                this.bossDefeatCounts[mapId] = 0;
+
+                console.log(
+                    `${map.name}のボス撃破！勝利回数をリセットしました。`
+                );
+
+            }
+
+            // 通常モンスターを倒した場合
+            else {
+
+                this.bossDefeatCounts[mapId]++;
+
+                console.log(
+                    `${map.name}の通常戦闘勝利回数：${this.bossDefeatCounts[mapId]}/5`
+                );
+
+            }
+        }
 
     }
 
-    // 通常モンスターを倒した場合
-    else if (mapId) {
+    // 敗北
+    else {
 
-        this.bossDefeatCounts[mapId]++;
+        // 敗北BGMを再生
+        this.audioManager.playBGM("defeat", false);
 
-        console.log(
-            `${map.name}の通常戦闘勝利回数：${this.bossDefeatCounts[mapId]}/5`
-        );
-
-    }
-      
-
-        // 敗北
-        else {
-
-            // 敗北BGMを再生
-           this.audioManager.playBGM("defeat", false);
-           
-            this.uiManager.updateBattleMessage(
-                "GAME OVER"
-            );
-        }
-
-        // 結果画面を表示
-        this.uiManager.showResultScreen();
-
-        this.uiManager.updateResult(
-            result,
-            map ? map.name : ""
+        this.uiManager.updateBattleMessage(
+            "GAME OVER"
         );
     }
+
+    // 結果画面を表示
+    this.uiManager.showResultScreen();
+
+    this.uiManager.updateResult(
+        result,
+        map ? map.name : ""
+    );
+}
+
 
 
     /* =========================
