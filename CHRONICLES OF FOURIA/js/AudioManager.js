@@ -42,7 +42,9 @@ export default class AudioManager {
     mageAttack: "Resource/Music/魔法通常.mp3",
     archerAttack: "Resource/Music/弓通常.mp3",
     priestAttack: "Resource/Music/僧侶通常.mp3",
-   stageSelect: "Resource/Music/さあ、いくぞ！.mp3"
+   stageSelect: "Resource/Music/さあ、いくぞ！.mp3",
+   walk: "Resource/Music/歩く.mp3",
+   surprise: "Resource/Music/驚き.mp3"
         };
 
         // 音楽再生用オブジェクト
