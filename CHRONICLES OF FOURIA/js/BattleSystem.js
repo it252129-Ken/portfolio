@@ -121,8 +121,29 @@ updateActiveCharacter() {
     });
 
     const character = this.getCurrentCharacter();
-
     if (!character) return;
+
+   // =========================
+// ターン開始時のボイス再生
+// =========================
+
+if (this.lastVoiceCharacterIndex !== this.currentCharacterIndex) {
+
+    const voiceMap = {
+        "剣士": "swordsman",
+        "魔法使い": "mage",
+        "僧侶": "priest",
+        "弓兵": "archer"
+    };
+
+    const voiceId = voiceMap[character.name];
+
+    if (voiceId && this.gameManager?.audioManager) {
+        this.gameManager.audioManager.playCharacterVoice(voiceId);
+    }
+
+    this.lastVoiceCharacterIndex = this.currentCharacterIndex;
+}
 
     // キャラクター名とHTML要素を対応させる
     const characterMap = {
