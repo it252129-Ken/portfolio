@@ -1155,4 +1155,3 @@ button:active {
 .character-sprite.active {
     animation: character-action 0.6s ease-in-out infinite;
 }
-
