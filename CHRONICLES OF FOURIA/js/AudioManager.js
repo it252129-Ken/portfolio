@@ -39,6 +39,7 @@ export default class AudioManager {
    mpError: "Resource/Music/Mpなし.mp3",
 
              // 職業別の通常攻撃
+   swordsmanAttack: "Resource/Music/勇者通常.mp3",
     mageAttack: "Resource/Music/魔法通常.mp3",
     archerAttack: "Resource/Music/弓通常.mp3",
     priestAttack: "Resource/Music/僧侶通常.mp3",
