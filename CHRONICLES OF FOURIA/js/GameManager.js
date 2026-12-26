@@ -277,6 +277,9 @@ startBattle() {
 
     // 移動画面を表示
     this.uiManager.showTravelScreen(map.id);
+   
+   // 歩く音を再生
+   this.audioManager.playSE("walk");
 
     // 5秒後に「！」を表示
     setTimeout(() => {
@@ -284,6 +287,9 @@ startBattle() {
         if (this.gameState !== "travel") return;
 
         this.uiManager.showTravelAlert();
+
+       // 驚きの効果音
+       this.audioManager.playSE("surprise");
 
         // 「！」表示後、0.7秒待って戦闘開始
         setTimeout(() => {
