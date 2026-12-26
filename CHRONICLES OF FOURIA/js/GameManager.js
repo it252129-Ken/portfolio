@@ -278,8 +278,8 @@ startBattle() {
     // 移動画面を表示
     this.uiManager.showTravelScreen(map.id);
    
-   // 歩く音を再生
-   this.audioManager.playSE("walk");
+ // 歩く音をループ再生
+this.audioManager.playWalkSE();
 
     // 5秒後に「！」を表示
     setTimeout(() => {
@@ -369,6 +369,9 @@ beginBattle() {
         this.player,
         this
     );
+
+   // 足音を停止
+this.audioManager.stopWalkSE();
 
     // 戦闘開始
     this.battleSystem.startBattle(
