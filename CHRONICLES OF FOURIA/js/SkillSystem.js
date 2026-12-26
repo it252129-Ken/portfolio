@@ -6,7 +6,7 @@
 
 export default class SkillSystem {
 
-    constructor() {
+    constructor(audioManager) {
         this.audioManager = audioManager;
 
         // スキル情報
