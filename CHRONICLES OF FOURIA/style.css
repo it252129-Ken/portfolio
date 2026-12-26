@@ -1106,38 +1106,32 @@ button:active {
 
 
 
-   /* =========================
-   パーティキャラクター
+ /* =========================
+   パーティキャラクター画像
 ========================= */
 
 .character-sprite {
-    width: 100px;
-    height: 110px;
+    width: 120px;
+    height: 140px;
     margin: 0 auto 10px;
 
     background-repeat: no-repeat;
-    background-position: 0 0;
-    background-size: auto 110px;
+    background-position: center;
+    background-size: contain;
 }
 
-
-   /* =========================
-   キャラクター画像の設定
-========================= */
-
 .swordsman-sprite {
-    background-image: url("Resource/Characters/勇者.png");
+    background-image: url("./Resource/Characters/勇者.png");
 }
 
 .mage-sprite {
-    background-image: url("Resource/Characters/魔法使い.png");
+    background-image: url("./Resource/Characters/魔法使い.png");
 }
 
 .priest-sprite {
-    background-image: url("Resource/Characters/僧侶.png");
+    background-image: url("./Resource/Characters/僧侶.png");
 }
 
 .archer-sprite {
-    background-image: url("Resource/Characters/弓兵.png");
+    background-image: url("./Resource/Characters/弓兵.png");
 }
-
