@@ -1120,3 +1120,18 @@ this.items = [
 
 }
 
+
+   /* =========================
+   パーティキャラクター
+========================= */
+
+.character-sprite {
+    width: 100px;
+    height: 110px;
+    margin: 0 auto 10px;
+
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: auto 110px;
+}
+
