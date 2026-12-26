@@ -7,6 +7,7 @@
 export default class SkillSystem {
 
     constructor() {
+        this.audioManager = audioManager;
 
         // スキル情報
         this.skills = {
@@ -162,13 +163,17 @@ export default class SkillSystem {
             };
         }
 
-        // MP不足
-        if (user.mp < skill.mpCost) {
-            return {
-                success: false,
-                message: "MPが足りません。"
-            };
-        }
+       // MP不足
+if (user.mp < skill.mpCost) {
+
+    // MP不足の効果音
+    this.audioManager?.playSE("mpError");
+
+    return {
+        success: false,
+        message: "MPが足りません。"
+    };
+}
        
 
         // 攻撃スキル
