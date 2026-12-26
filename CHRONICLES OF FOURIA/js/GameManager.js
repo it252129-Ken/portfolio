@@ -46,7 +46,7 @@ export default class GameManager {
        this.battleRenderer = new BattleRenderer();
 
         // スキル管理
-        this.skillSystem = new SkillSystem();
+        this.skillSystem = new SkillSystem(this.audioManager);
 
         // 戦闘管理
         this.battleSystem = null;
