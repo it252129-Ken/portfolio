@@ -862,7 +862,7 @@ executeAttack(target) {
    if (success && character) {
 
     const attackSE = {
-        swordsman: "slash",
+        swordsman: "swordsmanAttack",
         mage: "mageAttack",
         archer: "archerAttack",
         priest: "priestAttack"
