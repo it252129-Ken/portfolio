@@ -36,6 +36,7 @@ export default class AudioManager {
     flameBurst: "Resource/Music/フレイムバースト.mp3",
     holyHeal: "Resource/Music/ホリーヒール.mp3",
     arrow: "Resource/Music/矢を放つ.mp3",
+   mpError: "Resource/Music/Mpなし.mp3",
 
              // 職業別の通常攻撃
     mageAttack: "Resource/Music/魔法通常.mp3",
