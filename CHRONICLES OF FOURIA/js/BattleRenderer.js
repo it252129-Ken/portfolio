@@ -48,16 +48,16 @@ export default class BattleRenderer {
         this.characterImages = {
 
             swordsman:
-                "Resource/Characters/勇者.png",
+                "Resource/Character/勇者.png",
 
             mage:
-                "Resource/Characters/魔法使い.png",
+                "Resource/Character/魔法使い.png",
 
             priest:
-                "Resource/Characters/僧侶.png",
+                "Resource/Character/僧侶.png",
 
             archer:
-                "Resource/Characters/弓兵.png"
+                "Resource/Character/弓兵.png"
         };
 
 
