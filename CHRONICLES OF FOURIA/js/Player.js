@@ -69,7 +69,7 @@ export default class Player {
         // 弓使い
         const archer = new Character(
             "archer",
-            "弓使い",
+            "弓兵",
             150,
             60,
             45,
